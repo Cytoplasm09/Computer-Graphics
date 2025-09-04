@@ -1,0 +1,140 @@
+# Assignment 00: Images
+
+This readme will serve as your submission for this [Assignment 00](https://gfx.cse.taylor.edu/courses/cos350/assignments/A00_Images.md.html?scale).
+
+Please show your work.
+While not strictly required, depending on the mistake, I can possibly give you partial credit if an answer is incorrect.
+Without knowing how you arrived at an answer, a wrong answer without work shown will receive a 0.
+
+Make sure that your final answer is clear, especially when you are showing your work!
+A simple way is to place the final answer in an [alert](https://docs.gitlab.com/user/markdown/#alerts).
+For example:
+
+>>> [!note] Answer
+Here is an equation for a line.
+
+$$ y = mx + b $$
+>>>
+
+Assignments are designed to be doable by hand, but you are encouraged to write code to solve these.
+Writing code will give you practice at implementing the solution while also deepening your understanding of the material.
+
+See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to see how to include math, images, code, etc. in your submission.
+
+
+
+
+## Problem 1: Image Storage
+
+1. (3pts) What is the maximum number of images could your program handle at one time for each format above?
+
+2. (3pts) Most of todays digital cameras have sensors whose dynamic range is about 12bits for each color channel.  Which of the previous formats will store your image without loss of information?
+
+3. (3pts) For efficiency reasons, you are unable to store all the photographs at their highest quality.  You can save memory in one of the two ways: drop color precision or drop image resolution.  For each of these simplifications, describe what kind of artifacts you will introduce.  In the case of the color depth, describe the changes to image quality when changing between 96bpp, 48bpp, 24bpp-gamma, 24bpp-linear.
+
+
+
+## Problem 2: Transfer Function
+
+1. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.2$.  
+    Hint: the $\gamma$ and data type of image matches display.
+
+2. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.0$.
+
+3. (3pts) Image is stored linearly (no gamma-correction).
+
+
+
+## Problem 3: Image Compositing
+
+1.  (3pts)
+    Write the color and coverage results of $A\textbf{ over }B$ for the following cases in pre-multiplied form (same as above, i.e., $(c'_{(A\textbf{ over }B)}, \alpha_{(A\textbf{ over }B)})$).  Note: the given colors are in RGBA format, and they are not pre-multiplied.
+
+    1. $A=(1.0,1.0,1.0,1.0)$, $B=(0.5,0.5,0.5,0.5)$
+    2. $A=(0.5,0.5,0.5,0.5)$, $B=(0.5,0.5,0.5,0.5)$
+    3. $A=(0.0,0.0,0.0,0.0)$, $B=(0.5,0.5,0.5,0.5)$
+    4. $A=(0.0,0.0,0.0,0.0)$, $B=(0.5,0.5,0.5,0.0)$
+
+
+2. (3pts)
+    Suppose that for each pixel, the area covered by $A$ does _not_ overlap with the one covered by $B$.  Given this specific set up, answer the following questions.
+
+    1. Write the expression for the resulting pre-multiplied color and coverage.
+    2. What are the restrictions of the possible values of $\alpha_A$ and $\alpha_B$?
+    3. Is $\textbf{over}$ commutative?  In other words, does $A\textbf{ over }B = B\textbf{ over }A$?
+
+
+3. (3pts)
+    Using the expression you derived above, compute the pre-multiplied color and coverage results of $A \textbf{ over } B$ where $A = (1.0, 0.0, 0.0, 0.5)$ and $B = (0.0, 0.0, 1.0, 0.5)$ (colors are not pre-multiplied) and either...
+
+    1. their coverages are statistically independent (i.e., they overlap).
+    2. their coverages do _not_ overlap.
+
+
+
+## Problem 4: Physical Vector Graphic
+
+Include two images here.
+
+1. One photo should be from the same point of view as the viewing eye when you were drawing.  The image and the world should line up.  This _could_ make seeing your artwork difficult.
+
+2. One photo should be from a _slightly_ different point of view, so you can see your image well.  Note: you should be able to see the pretty or interesting subject in this photo.
+
+
+For example:
+
+![](images/image0.png)
+![](images/image1.png)
+
+
+
+## Problem 5: Digital Vector Graphic
+
+Include your vector graphic file and image here.
+
+For example:
+
+```
+1126 609
+25
+108 288 614 283
+614 283 641 297
+641 297 1041 293
+1041 293 1050 394
+1050 394 644 392
+644 392 610 415
+641 297 610 415
+1041 293 644 392
+610 415 89 407
+89 407 110 288
+457 406 460 358
+460 358 520 358
+520 358 523 404
+541 285 547 409
+108 305 544 305
+101 334 542 335
+99 352 544 355
+91 389 460 388
+165 287 156 409
+219 288 205 408
+284 289 267 408
+334 285 323 412
+384 285 381 413
+434 285 434 411
+493 287 497 356
+```
+
+![](images/image2.png)
+
+
+
+
+
+
+
+# Additional Info
+
+Please indicate what help you received outside what was provided in the course.
+Include any web resources, books, peers, or AI.
+
+
