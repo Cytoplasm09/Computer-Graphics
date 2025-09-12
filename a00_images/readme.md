@@ -28,16 +28,29 @@ See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to
 
 1. (3pts) What is the maximum number of images could your program handle at one time for each format above?
 
-$4096^2=16777216 pixels$
-$786 MB = 1024^2 bytes * 768 = 805306368 bytes$
+$4096^2=16,777,216~pixels$
 
+$786 MB = 1024^2~bytes * 768 = 805,306,368~bytes$
 
+$number~of~images = 805,306,368~bytes / (16,777,216~pixels * \_\_bpp / 8~bits~per~byte)$
+
+>>> [!note] Answer
 Single precision, floating point HDR images: 4 images
-High-precision color images: 8 images
-Standard color images: 16 images
-Standard color images: encoded after gamma correction of 2.2:
 
-2. (3pts) Most of todays digital cameras have sensors whose dynamic range is about 12bits for each color channel.  Which of the previous formats will store your image without loss of information?
+High-precision color images: 8 images
+
+Standard color images: 16 images
+
+Standard color images: encoded after gamma correction of 2.2: 16 images
+>>>
+
+2. (3pts) Most of todays digital cameras have sensors whos
+
+For a format to store all 3 color channels with all 12bits of data, you would need at the mininmum a bpp of $3*12~bits$ which is 36 bpp.
+
+>>> [!note] Answer
+The only formats that will store the image without loss are the single predcision, floating point HDR image and high-precision color image.
+>>>
 
 3. (3pts) For efficiency reasons, you are unable to store all the photographs at their highest quality.  You can save memory in one of the two ways: drop color precision or drop image resolution.  For each of these simplifications, describe what kind of artifacts you will introduce.  In the case of the color depth, describe the changes to image quality when changing between 96bpp, 48bpp, 24bpp-gamma, 24bpp-linear.
 
