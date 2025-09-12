@@ -44,32 +44,40 @@ Standard color images: 16 images
 Standard color images: encoded after gamma correction of 2.2: 16 images
 >>>
 
-2. (3pts) Most of todays digital cameras have sensors whos
+2. (3pts) Most of todays digital cameras have sensors whose dynamic range is about 12bits for each color channel. Which of the previous formats will store your image without loss of information?
 
-For a format to store all 3 color channels with all 12bits of data, you would need at the mininmum a bpp of $3*12~bits$ which is 36 bpp.
+For a format to store all 3 color channels with all 12bits of data, you would need at the minimum a bpp of $3~color~channels*12~bits$ which is 36 bpp.
 
 >>> [!note] Answer
-The only formats that will store the image without loss are the <mark>single predcision, floating point HDR image</mark> and <mark>high-precision color image</mark>.
+The only formats that will store the image without loss are the <mark>single precision, floating point HDR image</mark> and <mark>high-precision color image</mark>.
 >>>
 
 3. (3pts) For efficiency reasons, you are unable to store all the photographs at their highest quality.  You can save memory in one of the two ways: drop color precision or drop image resolution.  For each of these simplifications, describe what kind of artifacts you will introduce.  In the case of the color depth, describe the changes to image quality when changing between 96bpp, 48bpp, 24bpp-gamma, 24bpp-linear.
 
->>> [!Note] Answer
-If you were to drop the resolution, you would start to notice pixilation and you would lose a lot of detail. Depending on the sampling type, you might also notice colors popping due to the conversion picking a bad sampling point.
+>>> [!note] Answer
+If you were to drop the resolution, you would start to notice pixelation, and you would lose a lot of detail. Depending on the sampling type, you might also notice colors popping due to the conversion picking a bad sampling point.
 
-If you were to drop the color precision, you would start to notice color banding, since there isn't enough of a variaty of colors to represent the image. Chaning from 96bpp to 48bpp would not cause any noticable difference since you still have enough bits to store 12 bits for each color channel. Changing from 48bpp to 24bpp-gamma you would notice change
+If you were to drop the color precision, you would start to notice color banding or posterization, since there isn't enough of a variety of colors to represent the image. Caning from 96bpp to 48bpp would not cause any noticeable difference since you still have enough bits to store 12 bits for each color channel. If the image contained HDR data you might see some clipping or flattening some of that brightness since it doesn't fit in the 16bits given for each channel. Changing from 48bpp to 24bpp-gamma you would start to nice some color banding, since you run out of bits to store the color data. You might also notice clipping in the shadows or highlights where there isn't enough dynamic range or bits to represent those colors. Changing from 24bpp-linear to 24bpp-gamma, you would still see the color banding and clipping but the image would also appear to have more contrast, since the highlights would be brighter and the shadows would be darker, due to the gamma correction.
 >>> 
 
 
 
 ## Problem 2: Transfer Function
 
+Operation: $(value/255)^&#x3B3; * 255$
+
 1. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.2$.  
     Hint: the $\gamma$ and data type of image matches display.
 
+0, 51, 102, 153, 204, 255
+
 2. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.0$.
 
+
+
 3. (3pts) Image is stored linearly (no gamma-correction).
+
+
 
 
 
