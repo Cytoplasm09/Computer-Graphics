@@ -69,17 +69,20 @@ Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} *
 1. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.2$.  
     Hint: the $\gamma$ and data type of image matches display.
 
+>>> [!note] Answer
 [0, 51, 102, 153, 204, 255]
-
+>>>
 2. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.0$.
 
+>>> [!note] Answer
 [0, 59, 110, 160, 208, 255]
-
+>>>
 
 3. (3pts) Image is stored linearly (no gamma-correction).
 
+>>> [!note] Answer
 [0, 122, 168, 202, 230, 255]
-
+>>>
 
 
 
