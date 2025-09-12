@@ -63,19 +63,22 @@ If you were to drop the color precision, you would start to notice color banding
 
 
 ## Problem 2: Transfer Function
+Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} * 255$
 
-Operation: $(value/255)^&#x3B3; * 255$
 
 1. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.2$.  
     Hint: the $\gamma$ and data type of image matches display.
 
-0, 51, 102, 153, 204, 255
+[0, 51, 102, 153, 204, 255]
 
 2. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.0$.
 
+[0, 59, 110, 160, 208, 255]
 
 
 3. (3pts) Image is stored linearly (no gamma-correction).
+
+[0, 122, 168, 202, 230, 255]
 
 
 
