@@ -63,7 +63,8 @@ If you were to drop the color precision, you would start to notice color banding
 
 
 ## Problem 2: Transfer Function
-Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} * 255$
+Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} * 255$ \
+Used transfer_function.py to compute values.
 
 
 1. (3pts) Image is stored with non-linear gamma-correction using $\gamma = 2.2$.  
@@ -97,9 +98,14 @@ Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} *
     3. $A=(0.0,0.0,0.0,0.0)$, $B=(0.5,0.5,0.5,0.5)$
     4. $A=(0.0,0.0,0.0,0.0)$, $B=(0.5,0.5,0.5,0.0)$
 
+    Used image_compositing.py to compute values.
+
     >>> [!note] Answer
-    a. (1.0, 1.0, 1.0)
-    b. ()
+    a. (1.0, 1.0, 1.0), $\alpha$=1.0 \
+    b. (0.375, 0.375, 0.375), $\alpha$=0.75 \
+    c. (0.25, 0.25, 0.25), $\alpha$=0.5 \
+    d. (0.0, 0.0, 0.0), $\alpha$=0.0
+    >>>
 
 
 2. (3pts)
@@ -109,12 +115,21 @@ Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} *
     2. What are the restrictions of the possible values of $\alpha_A$ and $\alpha_B$?
     3. Is $\textbf{over}$ commutative?  In other words, does $A\textbf{ over }B = B\textbf{ over }A$?
 
+    >>> [!note] Answer
+    a. $c'_A+c'_B,~ \alpha_A+\alpha_B$ \
+    b. $\alpha_A$ and $\alpha_B$ must both be between 0 and 1 and they can't add up to more than 1. This is because they represent a proportion of how much of each image is on the pixek, and you can't have more than 100% of a pixel. It must be between 0 and 1 so that it represents some percentage of the color. \
+    c. Yes, since they do not overlap, it does not matter with one is on top as they won't interfere with each other.
+    >>>
 
 3. (3pts)
     Using the expression you derived above, compute the pre-multiplied color and coverage results of $A \textbf{ over } B$ where $A = (1.0, 0.0, 0.0, 0.5)$ and $B = (0.0, 0.0, 1.0, 0.5)$ (colors are not pre-multiplied) and either...
 
     1. their coverages are statistically independent (i.e., they overlap).
     2. their coverages do _not_ overlap.
+
+    >>> [!note] Answer
+    1. (0.5, 0.0, 0.25) $\alpha$=0.75
+    2. (0.5, 0.0, 0.5) $\alpha$=1
 
 
 
