@@ -97,6 +97,10 @@ Operation: $Gamma~Corrected~Value = (\tfrac{value}{255})^{\tfrac{\gamma}{2.2}} *
     3. $A=(0.0,0.0,0.0,0.0)$, $B=(0.5,0.5,0.5,0.5)$
     4. $A=(0.0,0.0,0.0,0.0)$, $B=(0.5,0.5,0.5,0.0)$
 
+    >>> [!note] Answer
+    a. (1.0, 1.0, 1.0)
+    b. ()
+
 
 2. (3pts)
     Suppose that for each pixel, the area covered by $A$ does _not_ overlap with the one covered by $B$.  Given this specific set up, answer the following questions.
