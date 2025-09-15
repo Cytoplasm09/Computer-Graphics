@@ -116,8 +116,8 @@ Used transfer_function.py to compute values.
     3. Is $\textbf{over}$ commutative?  In other words, does $A\textbf{ over }B = B\textbf{ over }A$?
 
     >>> [!note] Answer
-    a. $c'_A+c'_B,~ \alpha_A+\alpha_B$ \
-    b. $\alpha_A$ and $\alpha_B$ must both be between 0 and 1 and they can't add up to more than 1. This is because they represent a proportion of how much of each image is on the pixek, and you can't have more than 100% of a pixel. It must be between 0 and 1 so that it represents some percentage of the color. \
+    a. $color=c'_A+c'_B,~ coverage=\alpha_A+\alpha_B$ \
+    b. $\alpha_A$ and $\alpha_B$ must both be between 0 and 1, and they can't add up to more than 1. This is because they represent a proportion of how much of each image is on the pixek, and you can't have more than 100% of a pixel. It must be between 0 and 1 so that it represents some percentage of the color. \
     c. Yes, since they do not overlap, it does not matter with one is on top as they won't interfere with each other.
     >>>
 
@@ -154,36 +154,35 @@ For example:
 
 Include your vector graphic file and image here.
 
-For example:
 
 ```
-1126 609
+4032 3024
 25
-108 288 614 283
-614 283 641 297
-641 297 1041 293
-1041 293 1050 394
-1050 394 644 392
-644 392 610 415
-641 297 610 415
-1041 293 644 392
-610 415 89 407
-89 407 110 288
-457 406 460 358
-460 358 520 358
-520 358 523 404
-541 285 547 409
-108 305 544 305
-101 334 542 335
-99 352 544 355
-91 389 460 388
-165 287 156 409
-219 288 205 408
-284 289 267 408
-334 285 323 412
-384 285 381 413
-434 285 434 411
-493 287 497 356
+1235 1095  864 1095
+864 1095 1070 969
+1070 969 1443 969
+2183 1082 2029 1012
+2029 1012 1673 1170
+1673 1170 1673 1301
+1673 1301 2337 1301
+1673 1170 1494 1107
+1494 1107 1327 1170
+1327 1170 1327 1283
+1327 1283 1673 1283
+1449 1170 1449 1283
+1574 1170 1574 1283
+1673 1170 984 1170
+984 1170 1396 1049
+1396 1049 1526 823
+1526 823 3226 823
+3226 823 3331 919
+3331 919 2331 919
+1553 980 1763 980
+1763 980 1765 880
+1765 880 1553 980
+1913 980 2133 980
+2133 980 2132 880
+2132 880 1913 980
 ```
 
 ![](images/image2.png)
@@ -199,4 +198,4 @@ For example:
 Please indicate what help you received outside what was provided in the course.
 Include any web resources, books, peers, or AI.
 
-Used ChatGPT to help explain some concepts such as pre-multiplied vs not pre-multiplied and to quickly format data into markdown and math.
+Used ChatGPT to help explain some concepts such as pre-multiplied vs not pre-multiplied and to quickly format/parse data into markdown and math.
