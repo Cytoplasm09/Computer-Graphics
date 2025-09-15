@@ -1,8 +1,8 @@
 module images
 
 import stbi
-import colors
-import maths
+import colors { Color_u8 }
+import maths { Size2i }
 
 /*******************************************************
  * PNG loading and saving functions
@@ -12,11 +12,11 @@ import maths
 pub fn Image.load_png(filename string) Image {
     png := stbi.load(filename, desired_channels:3) or { panic(err) }
     size := png.width * png.height
-    mut pixels := []colors.Color_u8{ len:size, cap:size }
+    mut pixels := []Color_u8{ len:size, cap:size }
     unsafe {
         pixels.data = png.data
     }
-    mut image := Image.new( maths.Size2i{ png.width, png.height } )
+    mut image := Image.new( Size2i{ png.width, png.height } )
     for y in 0 .. png.height {
         for x in 0 .. png.width {
             pixel := pixels[y * png.width + x]
@@ -35,7 +35,7 @@ pub fn Image4.load_png(filename string) Image4 {
     unsafe {
         pixels.data = png.data
     }
-    mut image := Image4.new( maths.Size2i{ png.width, png.height } )
+    mut image := Image4.new( Size2i{ png.width, png.height } )
     for y in 0 .. png.height {
         for x in 0 .. png.width {
             pixel := pixels[y * png.width + x]
@@ -49,7 +49,7 @@ pub fn Image4.load_png(filename string) Image4 {
 // saves the `Image` (RGB) to a PNG file
 pub fn (image Image) save_png(filename string) {
     size := image.width() * image.height()
-    mut pixels := []colors.Color_u8{ len:size, cap:size }
+    mut pixels := []Color_u8{ len:size, cap:size }
     for y in 0 .. image.height() {
         for x in 0 .. image.width() {
             pixels[y * image.width() + x] = image.get_xy(x, y).as_color_u8(1.0)

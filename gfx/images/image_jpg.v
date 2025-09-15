@@ -1,8 +1,8 @@
 module images
 
 import stbi
-import colors
-import maths
+import colors { Color_u8 }
+import maths { Size2i }
 
 /*******************************************************
  * JPG loading and saving functions
@@ -13,11 +13,11 @@ import maths
 pub fn Image.load_jpg(filename string) Image {
     jpg := stbi.load(filename, desired_channels:3) or { panic(err) }
     size := jpg.width * jpg.height
-    mut pixels := []colors.Color_u8{ len:size, cap:size }
+    mut pixels := []Color_u8{ len:size, cap:size }
     unsafe {
         pixels.data = jpg.data
     }
-    mut image := Image.new( maths.Size2i{ jpg.width, jpg.height } )
+    mut image := Image.new( Size2i{ jpg.width, jpg.height } )
     for y in 0 .. jpg.height {
         for x in 0 .. jpg.width {
             pixel := pixels[y * jpg.width + x]
@@ -32,7 +32,7 @@ pub fn Image.load_jpg(filename string) Image {
 // saves the `Image` (RGB) to a JPG file
 pub fn (image Image) save_jpg(filename string) {
     size := image.width() * image.height()
-    mut pixels := []colors.Color_u8{ len:size, cap:size }
+    mut pixels := []Color_u8{ len:size, cap:size }
     for y in 0 .. image.height() {
         for x in 0 .. image.width() {
             pixels[y * image.width() + x] = image.get_xy(x, y).as_color_u8(1.0)
