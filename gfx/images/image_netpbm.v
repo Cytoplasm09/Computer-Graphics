@@ -1,9 +1,10 @@
-module image
+module images
 
 import os
 import strings
 import maths
 import utils
+import colors
 
 /**************************************************
  * NetPBM loading and saving functions
@@ -119,13 +120,13 @@ pub fn Image4.load_netpbm(params Load_NetPBM_Params) Image4 {
                 }
             }
             if depth == 1 && !has_alpha {
-                image.set_xy(x, y, Color4{ vs[0], vs[0], vs[0], 1 })
+                image.set_xy(x, y, colors.Color4{ vs[0], vs[0], vs[0], 1 })
             } else if depth == 2 && has_alpha {
-                image.set_xy(x, y, Color4{ vs[0], vs[0], vs[0], vs[1] })
+                image.set_xy(x, y, colors.Color4{ vs[0], vs[0], vs[0], vs[1] })
             } else if depth == 3 && !has_alpha {
-                image.set_xy(x, y, Color4{ vs[0], vs[1], vs[2], 1 })
+                image.set_xy(x, y, colors.Color4{ vs[0], vs[1], vs[2], 1 })
             } else if depth == 4 && has_alpha {
-                image.set_xy(x, y, Color4{ vs[0], vs[1], vs[2], vs[3] })
+                image.set_xy(x, y, colors.Color4{ vs[0], vs[1], vs[2], vs[3] })
             }
         }
     }
@@ -139,7 +140,7 @@ pub fn Image4.load_netpbm(params Load_NetPBM_Params) Image4 {
             for x in 0 .. width {
                 ci := image.get_xy(x, y)
                 cm := image_mask.get_xy(x, y)
-                image.set_xy(x, y, Color4{ ci.r, ci.g, ci.b, cm.r })
+                image.set_xy(x, y, colors.Color4{ ci.r, ci.g, ci.b, cm.r })
             }
         }
     }
@@ -169,7 +170,7 @@ struct Save_NetPBM_Params {
     with_alpha bool
 
     // color to use as background when not writing alpha
-    background Color = Color.black()
+    background colors.Color = colors.Color.black()
 }
 
 // saves the `Image` (RGB) to a [NetPBM](https://en.wikipedia.org/wiki/Netpbm) file

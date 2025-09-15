@@ -1,7 +1,8 @@
-module image
+module images
 
 import maths
 import math
+import colors
 
 
 // `Image` stores red, green, and blue values for each pixel.
@@ -12,7 +13,7 @@ pub struct Image {
 pub:
     size maths.Size2i @[required]
 mut:
-    data [][]Color      // row-major ordering
+    data [][]colors.Color      // row-major ordering
 }
 
 // `Image4` stores red, green, blue, and alpha values for each pixel.
@@ -22,7 +23,7 @@ mut:
 pub struct Image4 {
     size maths.Size2i @[required]
 mut:
-    data [][]Color4     // row-major ordering
+    data [][]colors.Color4     // row-major ordering
 }
 
 
@@ -68,7 +69,7 @@ pub fn Image4.render_image0(size maths.Size2i) Image4 {
             else if rad > radii[3] { r,g,b,a = 0.0, 0.0, 0.0, 1.0 }
             else if rad > radii[4] { r,g,b,a = 0.2, 0.2, 0.8, 0.5 }
             else                   { r,g,b,a = 1.0, 1.0, 1.0, (x+y)%2 }
-            image.set_xy(x, y, Color4{ r, g, b, a })
+            image.set_xy(x, y, colors.Color4{ r, g, b, a })
         }
     }
     return image
@@ -91,7 +92,7 @@ pub fn Image4.render_image1(size maths.Size2i, alpha bool) Image4 {
             if checker == 0 { r,g,b = 1.0, 0.1, 0.1 }
             else            { r,g,b = 0.1, 1.0, 0.1 }
             a = if alpha { math.pow(v, 2.0) } else { 1.0 }
-            image.set_xy(x, y, Color4{ r, g, b, a })
+            image.set_xy(x, y, colors.Color4{ r, g, b, a })
         }
     }
     return image
@@ -110,9 +111,9 @@ pub fn Image4.render_image2(size maths.Size2i, alpha bool) Image4 {
             u := f64(x) / f64(w)
             f := (1.0 - f64(x) / f64(w4))
             c0 := image.get_xy(x, y)
-            image.set_xy(x, y, Color4{ c0.r + m0 * f * math.cos(u * math.pi * 2.0), c0.g, c0.b + m1 * f * math.sin(v * math.pi * 5.0), c0.a })
+            image.set_xy(x, y, colors.Color4{ c0.r + m0 * f * math.cos(u * math.pi * 2.0), c0.g, c0.b + m1 * f * math.sin(v * math.pi * 5.0), c0.a })
             c1 := image.get_xy(w - 1 - x, y)
-            image.set_xy(w - 1 - x, y, Color4{ c1.r + m1 * math.abs(f) * math.cos(u * math.pi * 7.0), c1.g, c1.b + m0 * math.abs(f) * math.sin(v * math.pi * 3.0), c1.a })
+            image.set_xy(w - 1 - x, y, colors.Color4{ c1.r + m1 * math.abs(f) * math.cos(u * math.pi * 7.0), c1.g, c1.b + m0 * math.abs(f) * math.sin(v * math.pi * 3.0), c1.a })
         }
     }
 
@@ -120,7 +121,7 @@ pub fn Image4.render_image2(size maths.Size2i, alpha bool) Image4 {
     for _ in 0 .. 1000 {
         p := maths.Point2i.rand(min, max)
         c := image.get(p)
-        image.set(p, Color4{ c.r, c.g, c.b + (1.0 / 255.0), c.a })
+        image.set(p, colors.Color4{ c.r, c.g, c.b + (1.0 / 255.0), c.a })
     }
     return image
 }
@@ -159,9 +160,9 @@ pub fn (image Image4) height() int {
 
 // clears `image` to be fully black
 pub fn (mut image Image) clear() {
-    image.data = [][] Color {
+    image.data = [][] colors.Color {
         len: image.size.height,
-        init: [] Color {
+        init: [] colors.Color {
             len: image.size.width
         }
     }
@@ -169,9 +170,9 @@ pub fn (mut image Image) clear() {
 
 // clears `image` to be fully opaque black
 pub fn (mut image Image4) clear() {
-    image.data = [][] Color4 {
+    image.data = [][] colors.Color4 {
         len: image.size.height,
-        init: [] Color4 {
+        init: [] colors.Color4 {
             len: image.size.width
         }
     }
@@ -185,92 +186,92 @@ pub fn (mut image Image4) clear() {
 
 // returns `Color` of pixel in `image` at given `point`
 // NOTE: returns black if `point` is outside the `image`
-pub fn (image Image) get(point maths.Point2i) Color {
-    return if image.is_within(point) { image.data[point.y][point.x] } else { Color.black() }
+pub fn (image Image) get(point maths.Point2i) colors.Color {
+    return if image.is_within(point) { image.data[point.y][point.x] } else { colors.Color.black() }
 }
 
 // returns `Color` of pixel in `image` at given (`x`,`y`)
 // NOTE: returns black if (`x`,`y`) is outside the `image`
-pub fn (image Image) get_xy(x int, y int) Color {
-    return if image.is_within_xy(x,y) { image.data[y][x] } else { Color.black() }
+pub fn (image Image) get_xy(x int, y int) colors.Color {
+    return if image.is_within_xy(x,y) { image.data[y][x] } else { colors.Color.black() }
 }
 
 // returns `Color4` of pixel in `image` at given `point`
 // NOTE: returns fully opaque black if `point` is outside the `image`
 // NOTE: returned color will always be fully opaque
-pub fn (image Image) get_color4(point maths.Point2i) Color4 {
-    return if image.is_within(point) { image.data[point.y][point.x].as_color4() } else { Color4.black() }
+pub fn (image Image) get_color4(point maths.Point2i) colors.Color4 {
+    return if image.is_within(point) { image.data[point.y][point.x].as_color4() } else { colors.Color4.black() }
 }
 
 // returns `Color4` of pixel in `image` at given (`x`, `y`)
 // NOTE: returns fully opaque black if (`x`,`y`) is outside the `image`
 // NOTE: returned color will always be fully opaque
-pub fn (image Image) get_xy_color4(x int, y int) Color4 {
-    return if image.is_within_xy(x,y) { image.data[y][x].as_color4() } else { Color4.black() }
+pub fn (image Image) get_xy_color4(x int, y int) colors.Color4 {
+    return if image.is_within_xy(x,y) { image.data[y][x].as_color4() } else { colors.Color4.black() }
 }
 
 
 // returns `Color4` of pixel in `image` at given `point`
 // NOTE: returns fully opaque black if `point` is outside the `image`
-pub fn (image Image4) get(point maths.Point2i) Color4 {
-    return if image.is_within(point) { image.data[point.y][point.x] } else { Color4.black() }
+pub fn (image Image4) get(point maths.Point2i) colors.Color4 {
+    return if image.is_within(point) { image.data[point.y][point.x] } else { colors.Color4.black() }
 }
 
 // returns `Color4` of pixel in `image` at given (`x`,`y`)
 // NOTE: returns fully opaque black if (`x`,`y`) is outside the `image`
-pub fn (image Image4) get_xy(x int, y int) Color4 {
-    return if image.is_within_xy(x,y) { image.data[y][x] } else { Color4.black() }
+pub fn (image Image4) get_xy(x int, y int) colors.Color4 {
+    return if image.is_within_xy(x,y) { image.data[y][x] } else { colors.Color4.black() }
 }
 
 // returns `Color` of pixel in `image` at given `point`
 // NOTE: returns black if `point` is outside the `image`
 // NOTE: return color will ignore and drop any transparency of pixel
-pub fn (image Image4) get_color(point maths.Point2i) Color {
-    return if image.is_within(point) { image.data[point.y][point.x].as_color() } else { Color.black() }
+pub fn (image Image4) get_color(point maths.Point2i) colors.Color {
+    return if image.is_within(point) { image.data[point.y][point.x].as_color() } else { colors.Color.black() }
 }
 
 // returns `Color` of pixel in `image` at given (`x`,`y`)
 // NOTE: returns black if (`x`,`y`) is outside the `image`
 // NOTE: return color will ignore and drop any transparency of pixel
-pub fn (image Image4) get_xy_color(x int, y int) Color {
-    return if image.is_within_xy(x,y) { image.data[y][x].as_color() } else { Color.black() }
+pub fn (image Image4) get_xy_color(x int, y int) colors.Color {
+    return if image.is_within_xy(x,y) { image.data[y][x].as_color() } else { colors.Color.black() }
 }
 
 // sets `Color` of pixel in `image` at given `point`
 // NOTE: method will return immediately if `point` is outside the `image` (no error)
-pub fn (mut image Image) set(point maths.Point2i, color Color) {
+pub fn (mut image Image) set(point maths.Point2i, color colors.Color) {
     image.set_xy(point.x, point.y, color)
 }
 
 // sets `Color` of pixel in `image` at given (`x`,`y`)
 // NOTE: method will return immediately if `point` is outside the `image` (no error)
-pub fn (mut image Image) set_xy(x int, y int, color Color) {
+pub fn (mut image Image) set_xy(x int, y int, color colors.Color) {
     if !image.is_within_xy(x,y) { return }
     image.data[y][x] = color
 }
 
 // sets `Color4` of pixel in `image` at given `point`
 // NOTE: method will return immediately if `point` is outside the `image` (no error)
-pub fn (mut image Image4) set(point maths.Point2i, color Color4) {
+pub fn (mut image Image4) set(point maths.Point2i, color colors.Color4) {
     image.set_xy(point.x, point.y, color)
 }
 
 // sets `Color4` of pixel in `image` at given (`x`,`y`)
 // NOTE: method will return immediately if `point` is outside the `image` (no error)
-pub fn (mut image Image4) set_xy(x int, y int, color Color4) {
+pub fn (mut image Image4) set_xy(x int, y int, color colors.Color4) {
     if !image.is_within_xy(x,y) { return }
     image.data[y][x] = color
 }
 
 // sets fully opaque `Color` of pixel in `image` at given `point`
 // NOTE: method will return immediately if `point` is outside the `image` (no error)
-pub fn (mut image Image4) set_color(point maths.Point2i, color Color) {
+pub fn (mut image Image4) set_color(point maths.Point2i, color colors.Color) {
     image.set_xy(point.x, point.y, color.as_color4())
 }
 
 // sets fully opaque `Color` of pixel in `image` at given (`x`,`y`)
 // NOTE: method will return immediately if `point` is outside the `image` (no error)
-pub fn (mut image Image4) set_xy_color(x int, y int, color Color) {
+pub fn (mut image Image4) set_xy_color(x int, y int, color colors.Color) {
     if !image.is_within_xy(x,y) { return }
     image.data[y][x] = color.as_color4()
 }

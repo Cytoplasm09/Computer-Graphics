@@ -1,4 +1,4 @@
-module image
+module images
 
 import stbi
 import colors
