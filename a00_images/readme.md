@@ -130,6 +130,7 @@ Used transfer_function.py to compute values.
     >>> [!note] Answer
     1. (0.5, 0.0, 0.25) $\alpha$=0.75
     2. (0.5, 0.0, 0.5) $\alpha$=1
+    >>>
 
 
 
@@ -198,4 +199,4 @@ For example:
 Please indicate what help you received outside what was provided in the course.
 Include any web resources, books, peers, or AI.
 
-
+Used ChatGPT to help explain some concepts such as pre-multiplied vs not pre-multiplied and to quickly format data into markdown and math.
