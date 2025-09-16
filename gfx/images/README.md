@@ -1,5 +1,5 @@
 # Description
 
-`gfx.image` provides functionality for working with images.
+`gfx.images` provides functionality for working with images.
 
-See [gfx.image Module docs](https://gfx.cse.taylor.edu/courses/cos350/docs/gfx.image.html) for documentation on the `gfx.image` module.
+See [gfx.images Module docs](https://gfx.cse.taylor.edu/courses/cos350/vlang/docs/gfx.images.html) for documentation on the `gfx.images` module.
