@@ -13,4 +13,4 @@ The following slides have more information:
 - [2D Geometric Transformations](https://gfx.cse.taylor.edu/courses/cos350/slides/25_LinearAlgebra_2DTransforms.md.html?scale)
 - [3D Geometric Transformations](https://gfx.cse.taylor.edu/courses/cos350/slides/26_LinearAlgebra_3DTransforms.md.html?scale)
 
-See [gfx.maths Module docs](https://gfx.cse.taylor.edu/courses/cos350/docs/gfx.maths.html) for documentation on the `gfx.maths` module.
+See [gfx.maths Module docs](https://gfx.cse.taylor.edu/courses/cos350/vlang/docs/gfx.maths.html) for documentation on the `gfx.maths` module.

@@ -101,6 +101,15 @@ pub fn Color.from_name(name string) ?Color {
     }
 }
 
+// constructor that creates a `Color`
+// by name (ex: `black`, `tu_purple`),
+// by hex values (`#RRGGBB`),
+// by rgb function (`rgb(red, green, blue)`),
+// or by hsl function (`hsl(hue, saturation, lightness)`).
+pub fn Color.from_name_fallback(name string, fallback Color) Color {
+    return Color.from_name(name) or { fallback }
+}
+
 // standard black `Color` <span style="background-color:rgb(0,0,0);border:1px solid white;display:inline-block;width:1em;height:1em;vertical-align:middle;"></span>
 pub fn Color.black() Color { return Color{ r:0.0, g:0.0, b:0.0 } }
 // standard white `Color` <span style="background-color:rgb(255,255,255);border:1px solid black;display:inline-block;width:1em;height:1em;vertical-align:middle;"></span>

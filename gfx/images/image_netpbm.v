@@ -1,9 +1,10 @@
-module image
+module images
 
 import os
 import strings
-import maths
-import utils
+import maths { Size2i }
+import utils { Loader }
+import colors { Color, Color4 }
 
 /**************************************************
  * NetPBM loading and saving functions
@@ -34,7 +35,7 @@ pub fn Image.load_netpbm(filename string) Image {
 // constructor that loads an `Image4` (RGBA) from a [NetPBM](https://en.wikipedia.org/wiki/Netpbm) file
 pub fn Image4.load_netpbm(params Load_NetPBM_Params) Image4 {
     data := os.read_bytes(params.filename) or { panic(err) }
-    mut netpbm := utils.Loader{ data: data }
+    mut netpbm := Loader{ data: data }
     assert netpbm.get() == `P`
     ver_num := netpbm.get_digit_ascii()
     assert 1 <= ver_num && ver_num <= 7
@@ -105,7 +106,7 @@ pub fn Image4.load_netpbm(params Load_NetPBM_Params) Image4 {
     // use read_image4 instead
     //assert has_alpha
 
-    size := maths.Size2i{width, height}
+    size := Size2i{width, height}
     mut image := Image4.new(size)
     for y in 0 .. height {
         for x in 0 .. width {
