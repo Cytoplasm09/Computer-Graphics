@@ -6,9 +6,9 @@ import gfx.colors { Color }
 
 // renders a stepped, vertical color gradient
 fn render_gradient(top Color, bottom Color, num_steps int) Image {
-    mut image := Image.new(size)
+	mut image := Image.new(size)
 
-    /*
+	/*
         foreach row in 0 .. size.height
             foreach col in 0 .. size.width
                 set pixel color in image such that:
@@ -22,6 +22,14 @@ fn render_gradient(top Color, bottom Color, num_steps int) Image {
                 but
               f64(1) / f64(2) = 1.0 / 2.0 = 0.5
     */
+	step_height := size.height / num_steps
 
-    return image
+	for row in 0 .. size.height {
+		for col in 0 .. size.width {
+			image.set_xy(row, col, composite_color_blend(top.as_color4(), bottom.as_color4(),
+				col / size.height).as_color())
+		}
+	}
+
+	return image
 }
