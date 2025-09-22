@@ -22,12 +22,14 @@ fn render_gradient(top Color, bottom Color, num_steps int) Image {
                 but
               f64(1) / f64(2) = 1.0 / 2.0 = 0.5
     */
-	step_height := size.height / num_steps
+	step_height := f64(size.height) / f64(num_steps)
 
 	for row in 0 .. size.height {
+		factor := int(f64(row) / f64(step_height)) / f64(num_steps)
+		blend := composite_color_blend(top.as_color4(), bottom.as_color4(), factor)
+
 		for col in 0 .. size.width {
-			image.set_xy(row, col, composite_color_blend(top.as_color4(), bottom.as_color4(),
-				col / size.height).as_color())
+			image.set_xy(col, row, blend.as_color())
 		}
 	}
 
