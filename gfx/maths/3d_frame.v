@@ -30,19 +30,19 @@ pub:
 // the other axes (`x` and `y`) are chosen randomly, but all axes will be orthonormal.
 pub fn Frame.from_oz(o Point, z VecDirNor) Frame {
     v := Direction.rand()
-    y := v.cross(z).direction()
-    x := y.cross(z).direction()
+    xd := v.cross(z).direction()
+    yd := z.cross(xd).direction()
     zd := z.direction()
-    return Frame{ o:o, x:x, y:y, z:zd }
+    return Frame{ o:o, x:xd, y:yd, z:zd }
 }
 
 // constructor for `Frame` where only the origin (`o`), X-axis (`x`), and Y-axis (`y`) are given.
 // the Z-axis (`z`) is chosen to be perpendicular to `x` and `y`.
 pub fn Frame.from_oxy(o Point, x VecDirNor, y VecDirNor) Frame {
     xd := x.direction()
-    z := x.cross(y).direction()
-    y2 := z.cross(x).direction()  // make sure orthonormal
-    return Frame{ o:o, x:xd, y:y2, z:z }
+    zd := xd.cross(y).direction()
+    yd := zd.cross(xd).direction()  // make sure orthonormal
+    return Frame{ o:o, x:xd, y:yd, z:zd }
 }
 
 // constructor for `Frame`, but the properties are specified indirectly as though it were a camera.
@@ -52,10 +52,10 @@ pub fn Frame.from_oxy(o Point, x VecDirNor, y VecDirNor) Frame {
 // - `up` is the `Direction` that defines which way is up, controlling the roll of camera (same as `frame.y`).
 pub fn Frame.lookat(eye Point, target Point, up VecDir) Frame {
     o := eye
-    z := target.direction_to(eye)  // point away from scene
-    x := up.cross(z).direction()
-    y := z.cross(x).direction()
-    return Frame{ o:o, x:x, y:y, z:z }
+    zd := target.direction_to(eye)  // point away from scene
+    xd := up.cross(zd).direction()
+    yd := zd.cross(xd).direction()
+    return Frame{ o:o, x:xd, y:yd, z:zd }
 }
 
 
