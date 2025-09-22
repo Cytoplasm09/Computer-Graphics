@@ -27,14 +27,14 @@ See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to
 
 Solve the following simple matrix problems, where
 
-$$\begin{array}{llll}
+$$\begin{array}{lllll}
     A = \left[\begin{array}{cc} 1 & 0 \\ 0 & 1 \end{array}\right], &
     B = \left[\begin{array}{cc} 0 & 1 \\ 1 & 0 \end{array}\right], &
     C = \left[\begin{array}{cc} 1 & 2 \\ 3 & 4 \end{array}\right], &
     D = \left[\begin{array}{cc} -2 & 1 \\ 1.5 & -0.5 \end{array}\right], \\
-    \vector{x} = \left[\begin{array}{c} 1.6 \\ -3.1 \end{array}\right], &
-    \vector{y} = \left[\begin{array}{c} -3.2 \\ 6.2 \end{array}\right], &
-    \vector{z} = \left[\begin{array}{c} 0 \\ 1 \end{array}\right] &
+    \bf{x} = \left[\begin{array}{c} 1.6 \\ -3.1 \end{array}\right], &
+    \bf{y} = \left[\begin{array}{c} -3.2 \\ 6.2 \end{array}\right], &
+    \bf{z} = \left[\begin{array}{c} 0 \\ 1 \end{array}\right] &
 \end{array}$$
 
 1. (3pts) $A (BB) (CD)$. (hint: solve parentheses first)
@@ -43,11 +43,11 @@ $$\begin{array}{llll}
 
 3. (3pts) $AC + BC$.
 
-4. (3pts) $ABCDBA\vector{x}$.
+4. (3pts) $ABCDBA\bf{x}$.
 
-5. (3pts) $0.5 * ABCDBA\vector{y}$.
+5. (3pts) $0.5 * ABCDBA\bf{y}$.
 
-6. (3pts) $-ABCDBA\vector{z}$.
+6. (3pts) $-ABCDBA\bf{z}$.
 
 
 
@@ -56,58 +56,58 @@ $$\begin{array}{llll}
 Solve the following geometry problems, where
 
 $$\begin{array}{llll}
-    \point{p} = (1,2), &
-    \point{q} = (6,7), &
-    \point{r} = (-2, 6), &
-    \vector{v} = (4,4) \\
+    \tilde{\bf{p}} = (1,2), &
+    \tilde{\bf{q}} = (6,7), &
+    \tilde{\bf{r}} = (-2, 6), &
+    \bf{v} = (4,4) \\
 \end{array}$$
 
 You can assume that all of these objects are defined with respect to the world coordinate system.
 
-1. (3pts) What are the coordinates and type of adding the vector $\vector{v}$ to the point $\point{p}$ (i.e., $\vector{v} + \point{p}$)?
+1. (3pts) What are the coordinates and type of adding the vector $\bf{v}$ to the point $\tilde{\bf{p}}$ (i.e., $\bf{v} + \tilde{\bf{p}}$)?
 
-2. (3pts) What are the coordinates and type of the difference $\point{p} - \point{q}$?
+2. (3pts) What are the coordinates and type of the difference $\tilde{\bf{p}} - \tilde{\bf{q}}$?
 
-3. (3pts) What is the direction that points from $\point{p}$ to $\point{r}$?
+3. (3pts) What is the direction that points from $\tilde{\bf{p}}$ to $\tilde{\bf{r}}$?
 
 
 
 ## Problem 3: Frames
 
-Suppose that the point $\point{p}$ is defined with respect to the world coordinate system, and the point $\point{q}'$ and vector $\vector{v}'$ are defined wrt the $\frame{f}$ coordinate system (which is defined wrt the world), where
+Suppose that the point $\tilde{\bf{p}}$ is defined with respect to the world coordinate system, and the point $\tilde{\bf{q}}'$ and vector $\bf{v}'$ are defined wrt the $\v{\bf{f}}$ coordinate system (which is defined wrt the world), where
 
 $$\begin{array}{lll}
-    \point{p} = (1,2), &
-    \point{q}' = (2,4), &
-    \vector{v}' = (1, 0) \\
+    \tilde{\bf{p}} = (1,2), &
+    \tilde{\bf{q}}' = (2,4), &
+    \bf{v}' = (1, 0) \\
 \end{array}$$
 $$
-    \frame{f} = \left\{\,\begin{array}{l}
-        \point{f}_o     = (1,0) \\
-        \direction{f}_x = (\sqrt{2}/2, \sqrt{2}/2) \\
-        \direction{f}_y = (-\sqrt{2}/2, \sqrt{2}/2)
+    \v{\bf{f}} = \left\{\,\begin{array}{l}
+        \tilde{\bf{f}}_o     = (1,0) \\
+        \^{\bf{f}}_x = (\sqrt{2}/2, \sqrt{2}/2) \\
+        \^{\bf{f}}_y = (-\sqrt{2}/2, \sqrt{2}/2)
     \end{array}\right.
 $$
 
-1. (3pts) What is the vector defined wrt the world coordinate system that points from $\point{p}$ to $\point{q}'$?
+1. (3pts) What is the vector defined wrt the world coordinate system that points from $\tilde{\bf{p}}$ to $\tilde{\bf{q}}'$?
 
-2. (3pts) What is the point defined wrt $\frame{f}$ from adding $\vector{v}'$ to $\point{p}$?
+2. (3pts) What is the point defined wrt $\v{\bf{f}}$ from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
-3. (3pts) What is the point defined wrt the world from adding $\vector{v}'$ to $\point{p}$?
+3. (3pts) What is the point defined wrt the world from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
 
 
 
 ### Problem 4: Surface Parameters
 
-For the following problems, suppose that each surface is defined wrt to the local frame $\frame{f}$ below, centered at the origin of the local frame, and aligned to the local major axes.
+For the following problems, suppose that each surface is defined wrt to the local frame $\v{\bf{f}}$ below, centered at the origin of the local frame, and aligned to the local major axes.
 
 $$
-    \frame{f} = \left\{\,\begin{array}{l}
-        \point{f}_o     = (1,1,1) \\
-        \direction{f}_x = (0,1,0) \\
-        \direction{f}_y = (-1,0,0) \\
-        \direction{f}_z = (0,0,1)
+    \v{\bf{f}} = \left\{\,\begin{array}{l}
+        \tilde{\bf{f}}_o     = (1,1,1) \\
+        \^{\bf{f}}_x = (0,1,0) \\
+        \^{\bf{f}}_y = (-1,0,0) \\
+        \^{\bf{f}}_z = (0,0,1)
     \end{array}\right.
 $$
 
@@ -116,7 +116,7 @@ $$
 
 2. (3pts) Find the point on a unit sphere (radius $r=1$) parameterized by $(\theta,\phi)=(\pi/2,0)$  The point must be wrt the world frame.
 
-3. (3pts) Find the point on a triangle parameterized by $(\alpha,\beta) = (0.2, 0.4)$, where the three triangle points (defined wrt to the local frame) are $\point{a} = (1,0,0)$, $\point{b} = (0,1,0)$, $\point{c} = (0,0,0)$.  The point must be wrt the world frame.
+3. (3pts) Find the point on a triangle parameterized by $(\alpha,\beta) = (0.2, 0.4)$, where the three triangle points (defined wrt to the local frame) are $\tilde{\bf{a}} = (1,0,0)$, $\tilde{\bf{b}} = (0,1,0)$, $\tilde{\bf{c}} = (0,0,0)$.  The point must be wrt the world frame.
 
 
 
