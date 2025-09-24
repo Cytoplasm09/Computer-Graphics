@@ -5,6 +5,8 @@ import gfx.images { Image }
 import gfx.colors { Color }
 import gfx.geo { Vertex2i }
 
+pub const iterations = 10000000
+
 // render_algorithm renders an image following a simple algorithm
 fn render_algorithm0() Image {
 	/*
@@ -18,7 +20,6 @@ fn render_algorithm0() Image {
     */
 
 	mut image := Image.new(size)
-	iterations := 10000000
 
 	// pick three random locations and colors
 	min := Point2i{0, 0}
