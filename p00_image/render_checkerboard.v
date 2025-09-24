@@ -24,11 +24,7 @@ fn render_checkerboard(even Color, odd Color, count int) Image {
 		for x in 0 .. size.width {
 			col := y / cell_height
 			row := x / cell_width
-			if (row + col) % 2 == 0 {
-				image.set_xy(x, y, even)
-			} else {
-				image.set_xy(x, y, odd)
-			}
+			image.set_xy(x, y, if (row + col % 2 == 0) { even } else { odd })
 		}
 	}
 
