@@ -116,9 +116,25 @@ You can assume that all of these objects are defined with respect to the world c
 
 1. (3pts) What are the coordinates and type of adding the vector $\bf{v}$ to the point $\tilde{\bf{p}}$ (i.e., $\bf{v} + \tilde{\bf{p}}$)?
 
+$(4,4) * (1,2) = (5, 6)$
+>>> [!Note] Answer
+$\bf{v} + \tilde{\bf{p}} = point~(5, 6)$
+>>>
+
 2. (3pts) What are the coordinates and type of the difference $\tilde{\bf{p}} - \tilde{\bf{q}}$?
 
+$(1, 2) - (6, 7) = (-5, -5)$
+>>> [!Note] Answer
+$\tilde{\bf{p}} - \tilde{\bf{q}} = vector~(-5, -5)$
+>>>
+
 3. (3pts) What is the direction that points from $\tilde{\bf{p}}$ to $\tilde{\bf{r}}$?
+
+$(-2, 6) - (1, 2) = vector~(-3, 4)$ \
+normalize: $\tfrac{\bf{v}}{\bf{||v||}}=\tfrac{(-3, 4)}{5} = $
+>>> [!Note] Answer
+$\tilde{\bf{p}}$ to $\tilde{\bf{r}} = direction~(\tfrac{-3}{5}, \tfrac{4}{5})$
+>>>
 
 
 
