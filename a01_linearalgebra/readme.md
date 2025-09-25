@@ -39,19 +39,66 @@ $$\begin{array}{lllll}
 
 1. (3pts) $A (BB) (CD)$. (hint: solve parentheses first)
 
-$$BB = [\begin{matrix}0 & 1 \\ \end{matrix}]
+$$ 
+BB = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
+CD = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right] \\
+A(BB) = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
 $$
+>>> [!Note] Answer
+$A(BB)(CD) = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]$
+>>>
 
 2. (3pts) $AB + BA$.
 
+$$
+AB = \left[\begin{matrix} 0 & 1 \\ 1 & 0\end{matrix}\right]
+BA = \left[\begin{matrix} 0 & 1 \\ 1 & 0\end{matrix}\right]
+$$
+>>> [!Note] Answer
+$AB + BA = \left[\begin{matrix} 0 & 2 \\ 2 & 0\end{matrix}\right]$
+>>>
+
 3. (3pts) $AC + BC$.
+
+$$
+AC = \left[\begin{matrix} 1 & 2 \\ 3 & 4\end{matrix}\right]
+BC = \left[\begin{matrix} 3 & 4 \\ 1 & 2\end{matrix}\right]
+$$
+>>> [!Note] Answer
+$AB + BA = \left[\begin{matrix} 4 & 6 \\ 4 & 6\end{matrix}\right]$
+>>>
 
 4. (3pts) $ABCDBA\bf{x}$.
 
+$$
+BC = \left[\begin{matrix} 3 & 4 \\ 1 & 2\end{matrix}\right]
+DB = \left[\begin{matrix} 1 & -2 \\ -0.5 & 1.5\end{matrix}\right]
+AA(BC)(DB) = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
+AA(BCDB)\bf{x} = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
+$$
+>>> [!Note] Answer
+$ABCDBA\bf{x} = \left[\begin{matrix} 1.6 \\ -3.1\end{matrix}\right]$
+>>>
+
 5. (3pts) $0.5 * ABCDBA\bf{y}$.
+
+   $$
+   ABCDBA = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
+   (ABCDBA)(\bf{y}) = \left[\begin{matrix} -3.2 \\ 6.2 \end{matrix}\right]
+   $$
+>>> [!Note] Answer
+$0.5 * ABCDBA\bf{y} = \left[\begin{matrix} 1.6 \\ -3.1\end{matrix}\right]$
+>>>
 
 6. (3pts) $-ABCDBA\bf{z}$.
 
+   $$
+   ABCDBA = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
+   (ABCDBA)(\bf{z}) = \left[\begin{matrix} 0 \\ 1 \end{matrix}\right]
+   $$
+>>> [!Note] Answer
+$-ABCDBA\bf{z} = \left[\begin{matrix} 0 \\ -1 \end{matrix}\right]$
+>>>
 
 
 ## Problem 2: 2D Objects
