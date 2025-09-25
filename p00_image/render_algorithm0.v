@@ -30,7 +30,7 @@ fn render_algorithm0() Image {
 		Vertex2i{Point2i.rand(min, max), Color.blue()},
 	]
 	mut point := Point2i.rand(min, max)
-	mut color := Color.new(0, 0, 0)
+	mut color := Color.white()
 
 	for i in 0 .. iterations {
 		image.set_xy(point.x, point.y, color)

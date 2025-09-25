@@ -19,10 +19,10 @@ fn composite_color_diff(c0 Color4, c1 Color4) Color4 {
 	*/
 
 	blend_factor := 0.05
-	red := composite_color_blend(Color4{255, 0, 0, 1.0}, c0, blend_factor)
-	white := composite_color_blend(Color4{255, 255, 255, 1.0}, c0, blend_factor)
-	c0_u8 := c0.as_color4_u8(1)
-	c1_u8 := c1.as_color4_u8(1)
+	red := composite_color_blend(Color4.red(), c0, blend_factor)
+	white := composite_color_blend(Color4.white(), c0, blend_factor)
+	c0_u8 := c0.as_color4_u8(1.0)
+	c1_u8 := c1.as_color4_u8(1.0)
 
 	if c0_u8.r != c1_u8.r {
 		return red
@@ -31,9 +31,6 @@ fn composite_color_diff(c0 Color4, c1 Color4) Color4 {
 		return red
 	}
 	if c0_u8.b != c1_u8.b {
-		return red
-	}
-	if c0_u8.a != c1_u8.a {
 		return red
 	}
 
