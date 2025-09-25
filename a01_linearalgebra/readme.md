@@ -39,6 +39,9 @@ $$\begin{array}{lllll}
 
 1. (3pts) $A (BB) (CD)$. (hint: solve parentheses first)
 
+$$BB = [\begin{matrix}0 & 1 \\ \end{matrix}]
+$$
+
 2. (3pts) $AB + BA$.
 
 3. (3pts) $AC + BC$.
