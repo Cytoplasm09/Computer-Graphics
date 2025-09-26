@@ -32,7 +32,7 @@ fn render_algorithm0() Image {
 	mut point := Point2i.rand(min, max)
 	mut color := Color.white()
 
-	for i in 0 .. iterations {
+	for _ in 0 .. iterations {
 		image.set_xy(point.x, point.y, color)
 		corner := corners[maths.rand_int_in_range(0, 3)]
 		point = midpoint(point, corner.point)

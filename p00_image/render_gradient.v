@@ -1,6 +1,5 @@
 module main
 
-import math
 import gfx.images { Image }
 import gfx.colors { Color }
 

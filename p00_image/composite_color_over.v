@@ -1,7 +1,6 @@
 module main
 
 import gfx.colors { Color4 }
-import toml.token
 
 // color_over computes color of c_top over c_bottom
 fn composite_color_over(c_top Color4, c_bottom Color4) Color4 {
