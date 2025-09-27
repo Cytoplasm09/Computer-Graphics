@@ -142,11 +142,13 @@ $\tilde{\bf{p}}$ to $\tilde{\bf{r}} = direction~(\tfrac{-3}{5}, \tfrac{4}{5})$
 
 Suppose that the point $\tilde{\bf{p}}$ is defined with respect to the world coordinate system, and the point $\tilde{\bf{q}}'$ and vector $\bf{v}'$ are defined wrt the $\v{\bf{f}}$ coordinate system (which is defined wrt the world), where
 
-$$\begin{array}{lll}
+$$
+\begin{array}{lll}
     \tilde{\bf{p}} = (1,2), &
     \tilde{\bf{q}}' = (2,4), &
     \bf{v}' = (1, 0) \\
-\end{array}$$
+\end{array}
+$$
 $$
     \v{\bf{f}} = \left\{\,\begin{array}{l}
         \tilde{\bf{f}}_o     = (1,0) \\
@@ -157,13 +159,30 @@ $$
 
 1. (3pts) What is the vector defined wrt the world coordinate system that points from $\tilde{\bf{p}}$ to $\tilde{\bf{q}}'$?
 
-$\tilde{\bf{p}} (wrt~world)= (2 * (\sqrt{2}/2, \sqrt{2}/2), 4 * (-\sqrt{2}/2, \sqrt{2}/2) - (1, 0) =  $
+FORMULA to transform wrt world: $\tilde\p = \tilde\f'_o + p'_x \hat\f'_x + p'_y \hat\f'_y$ \
+$\tilde{\bf{q}}= (1, 0) + (2)(\sqrt{2}/2, \sqrt{2}/2) + (4)(-\sqrt{2}/2, \sqrt{2}/2) = (1, 0) + (\sqrt{2}, \sqrt{2}) + (-2\sqrt{2}, 2\sqrt{2}) = (1-\sqrt{2}, 3\sqrt{2}) = (-0.141, 4.24)$ \
+$\tilde{\bf{q}} - \tilde{\bf{p}} = (1-\sqrt{2}, 3\sqrt{2}) - (1, 2) = (-\sqrt{2}, 3\sqrt{2}-2) = (-1.41, 2.24)$
+>>> [!Note] Answer
+$\tilde{\bf{q}} - \tilde{\bf{p}} = (-\sqrt{2}, 3\sqrt{2}-2) $
+>>>
 
 2. (3pts) What is the point defined wrt $\v{\bf{f}}$ from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
+FORMULA to transform wrt $\v{\bf{f}}$: $p' = (p'-f_O') \cdot f_x', (p'-f_O') \cdot f_y'$ \
+$\tilde{\bf{p}'}=  ((1, 2) - (1, 0)) \cdot (\sqrt{2}/2, \sqrt{2}/2),  ((1, 2) - (1, 0)) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (0, 2) \cdot (\sqrt{2}/2, \sqrt{2}/2), (0, 2) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}, \sqrt{2})$ \
+$\bf{v}' + \tilde{\bf{p}}' = (1, 0) + (\sqrt{2} + 1, \sqrt{2}) = (\sqrt{2} + 1, \sqrt{2}) = (2.41, 1.41)$
+>>> [!Note] Answer
+$\bf{v}' + \tilde{\bf{p}}' = (\sqrt{2} + 1, \sqrt{2}) $
+>>>
+
 3. (3pts) What is the point defined wrt the world from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
-
+FORMULA to transform wrt world: $\v = v'_x \hat\f'_x + v'_y \hat\f'_y$ \
+$\tilde{\bf{v}}= (1)(\sqrt{2}/2, \sqrt{2}/2) + (0)(-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}/2, \sqrt{2}/2) + (0, 0) = (\sqrt{2}/2, \sqrt{2}/2) = (0.707, 0.707)$ \
+$\tilde{\bf{v}} + \tilde{\bf{p}} = (\sqrt{2}/2, \sqrt{2}/2) + (1, 2) = (1+\sqrt{2}/2, 2+\sqrt{2}/2)$
+>>> [!Note] Answer
+$\tilde{\bf{v}} + \tilde{\bf{p}} = (1+\sqrt{2}/2, 2+\sqrt{2}/2) $
+>>>
 
 
 ### Problem 4: Surface Parameters
@@ -196,4 +215,5 @@ $$
 Please indicate what help you received outside what was provided in the course.
 Include any web resources, books, peers, or AI.
 
+Referred a lot to the slides from lectures.
 
