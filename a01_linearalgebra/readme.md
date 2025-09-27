@@ -157,7 +157,7 @@ $$
 
 1. (3pts) What is the vector defined wrt the world coordinate system that points from $\tilde{\bf{p}}$ to $\tilde{\bf{q}}'$?
 
-$\tilde{\bf{p}} (wrt~world)= (,) - (1, 0) $
+$\tilde{\bf{p}} (wrt~world)= (2 * (\sqrt{2}/2, \sqrt{2}/2), 4 * (-\sqrt{2}/2, \sqrt{2}/2) - (1, 0) =  $
 
 2. (3pts) What is the point defined wrt $\v{\bf{f}}$ from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
