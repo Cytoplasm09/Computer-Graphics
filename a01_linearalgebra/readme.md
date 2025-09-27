@@ -131,7 +131,7 @@ $\tilde{\bf{p}} - \tilde{\bf{q}} = vector~(-5, -5)$
 3. (3pts) What is the direction that points from $\tilde{\bf{p}}$ to $\tilde{\bf{r}}$?
 
 $(-2, 6) - (1, 2) = vector~(-3, 4)$ \
-normalize: $\tfrac{\bf{v}}{\bf{||v||}}=\tfrac{(-3, 4)}{5} = $
+normalize: $\tfrac{\bf{v}}{\bf{||v||}}=\tfrac{(-3, 4)}{5}$
 >>> [!note] Answer
 $\tilde{\bf{p}}$ to $\tilde{\bf{r}} = direction~(\tfrac{-3}{5}, \tfrac{4}{5})$
 >>>
@@ -168,8 +168,8 @@ $\tilde{\bf{q}} - \tilde{\bf{p}} = (-\sqrt{2}, 3\sqrt{2}-2) $
 
 2. (3pts) What is the point defined wrt $\v{\bf{f}}$ from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
-FORMULA to transform wrt $\v{\bf{f}}$: $p' = (p'-f_O') \cdot f_x', (p'-f_O') \cdot f_y'$ \
-$\tilde{\bf{p}'}=  ((1, 2) - (1, 0)) \cdot (\sqrt{2}/2, \sqrt{2}/2),  ((1, 2) - (1, 0)) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (0, 2) \cdot (\sqrt{2}/2, \sqrt{2}/2), (0, 2) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}, \sqrt{2})$ \
+FORMULA to transform wrt $\v{\bf{f}}$: $p' = (p'-f_O') \* f_x', (p'-f_O') \* f_y'$ \
+$\tilde{\bf{p}'}=  ((1, 2) - (1, 0)) \* (\sqrt{2}/2, \sqrt{2}/2),  ((1, 2) - (1, 0)) \* (-\sqrt{2}/2, \sqrt{2}/2) = (0, 2) \* (\sqrt{2}/2, \sqrt{2}/2), (0, 2) \* (-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}, \sqrt{2})$ \
 $\bf{v}' + \tilde{\bf{p}}' = (1, 0) + (\sqrt{2} + 1, \sqrt{2}) = (\sqrt{2} + 1, \sqrt{2}) = (2.41, 1.41)$
 >>> [!note] Answer
 $\bf{v}' + \tilde{\bf{p}}' = (\sqrt{2} + 1, \sqrt{2}) $
@@ -201,10 +201,32 @@ $$
 
 1. (3pts) Find the point on a plane parameterized by $(u,v) = (1,0.5)$.  The point must be wrt the world frame.
 
+FORMULA: $\tilde\p(u,v) =  \tilde\c + u \* \hat\u + v \* \hat\v$ \
+$\tilde{p}(1, 0.5) = (1, 1, 1) + (0, 1, 0)(1) + (-1, 0, 0)(0.5) = (1, 1, 1) + (0, 1, 0) + (-0.5, 0, 0) = (0.5, 2, 1)$
+>>> [!note] Answer
+$\tilde{p}'(1, 0.5) = (0.5, 2, 1)$
+>>>
+
 2. (3pts) Find the point on a unit sphere (radius $r=1$) parameterized by $(\theta,\phi)=(\pi/2,0)$  The point must be wrt the world frame.
+
+FORMULA: $\tilde\p(\theta,\phi) = r \* \left( \cos \phi \sin \theta, \sin \phi \sin \theta, \cos \theta \right)$  (center is taken out here since it is accounted for in the world transform function)
+$\tilde\p(\pi/2,0) = 1 \* ((cos0)(sin\pi/2),(sin0)(sin\pi/2),(cos\pi/2)) =(1, 0, 0)$ \
+Transform to world coordinates: $\tilde\p = \tilde\f'_o + p'_x \hat\f'_x + p'_y \hat\f'_y + p'_z \hat\f'_z$ \
+$\tilde\p(2, 1, 1) = (1, 1, 1) + (1)(0, 1, 0) + (0)(-1, 0, 0) + (0)(0, 0, 1)  = (1, 1, 1) + (0, 1, 0) = (1, 2, 1)$
+>>> [!note] Answer
+$\tilde\p(\pi/2,0) = (1, 2, 1)$
+>>>
+
 
 3. (3pts) Find the point on a triangle parameterized by $(\alpha,\beta) = (0.2, 0.4)$, where the three triangle points (defined wrt to the local frame) are $\tilde{\bf{a}} = (1,0,0)$, $\tilde{\bf{b}} = (0,1,0)$, $\tilde{\bf{c}} = (0,0,0)$.  The point must be wrt the world frame.
 
+FORMULA: $\tilde\p(\alpha,\beta) = \alpha (\tilde\a-\tilde\c) + \beta (\tilde\b-\tilde\c) + \tilde\c$ \
+$\tilde\p(0.2,0.4) = 0.2((1, 0, 0) - (0, 0, 0)) + 0.4((0, 1, 0) - (0, 0, 0)) + (0, 0, 0) = 0.2(1, 0, 0) + 0.4(0, 1, 0) = (0.2, 0, 0) + (0, 0.4, 0) = (0.2, 0.4, 0)$ \
+Transform to world coordinates: $\tilde\p = \tilde\f'_o + p'_x \hat\f'_x + p'_y \hat\f'_y + p'_z \hat\f'_z$ \
+$\tilde\p(0.2, 0.4, 0) = (1, 1, 1) + (0.2)(0, 1, 0) + (0.4)(-1, 0, 0) + (0)(0, 0, 1) = (1, 1, 1) + (0, 0.2, 0) + (-0.4, 0, 0) = (0.6, 1.2, 1)
+>>> [!note] Answer
+$\tilde\p(0.2,0.4) = (0.6, 1.2, 1)$
+>>>
 
 
 
@@ -215,5 +237,5 @@ $$
 Please indicate what help you received outside what was provided in the course.
 Include any web resources, books, peers, or AI.
 
-Referred a lot to the slides from lectures.
+Referred a lot to the slides from lectures. Used Desmos to visualize the different frames and where vectors/points fell on them.
 
