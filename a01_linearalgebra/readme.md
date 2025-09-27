@@ -168,8 +168,8 @@ $\tilde{\bf{q}} - \tilde{\bf{p}} = (-\sqrt{2}, 3\sqrt{2}-2) $
 
 2. (3pts) What is the point defined wrt $\v{\bf{f}}$ from adding $\bf{v}'$ to $\tilde{\bf{p}}$?
 
-FORMULA to transform wrt $\v{\bf{f}}$: $p' = (p'-f_O') \* f_x', (p'-f_O') \* f_y'$ \
-$\tilde{\bf{p}'}=  ((1, 2) - (1, 0)) \* (\sqrt{2}/2, \sqrt{2}/2),  ((1, 2) - (1, 0)) \* (-\sqrt{2}/2, \sqrt{2}/2) = (0, 2) \* (\sqrt{2}/2, \sqrt{2}/2), (0, 2) \* (-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}, \sqrt{2})$ \
+FORMULA to transform wrt $\v{\bf{f}}$: $p' = (p'-f_O') \cdot f_x', (p'-f_O') \cdot f_y'$ \
+$\tilde{\bf{p}'}=  ((1, 2) - (1, 0)) \cdot (\sqrt{2}/2, \sqrt{2}/2),  ((1, 2) - (1, 0)) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (0, 2) \cdot (\sqrt{2}/2, \sqrt{2}/2), (0, 2) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}, \sqrt{2})$ \
 $\bf{v}' + \tilde{\bf{p}}' = (1, 0) + (\sqrt{2} + 1, \sqrt{2}) = (\sqrt{2} + 1, \sqrt{2}) = (2.41, 1.41)$
 >>> [!note] Answer
 $\bf{v}' + \tilde{\bf{p}}' = (\sqrt{2} + 1, \sqrt{2}) $
@@ -212,7 +212,8 @@ $\tilde{p}'(1, 0.5) = (0.5, 2, 1)$
 FORMULA: $\tilde\p(\theta,\phi) = r \* \left( \cos \phi \sin \theta, \sin \phi \sin \theta, \cos \theta \right)$  (center is taken out here since it is accounted for in the world transform function)
 $\tilde\p(\pi/2,0) = 1 \* ((cos0)(sin\pi/2),(sin0)(sin\pi/2),(cos\pi/2)) =(1, 0, 0)$ \
 Transform to world coordinates: $\tilde\p = \tilde\f'_o + p'_x \hat\f'_x + p'_y \hat\f'_y + p'_z \hat\f'_z$ \
-$\tilde\p(2, 1, 1) = (1, 1, 1) + (1)(0, 1, 0) + (0)(-1, 0, 0) + (0)(0, 0, 1)  = (1, 1, 1) + (0, 1, 0) = (1, 2, 1)$
+$$\tilde\p(2, 1, 1) = (1, 1, 1) + (1)(0, 1, 0) + (0)(-1, 0, 0) + (0)(0, 0, 1)  = (1, 1, 1) + (0, 1, 0) = (1, 2, 1)
+$\tilde\p(\pi/2,0)` = 
 >>> [!note] Answer
 $\tilde\p(\pi/2,0) = (1, 2, 1)$
 >>>
