@@ -20,7 +20,7 @@ fn render_algorithm1() Image {
             loop a maximum of max_iterations times (use i to keep track of current iteration)
                 update z to z * z + c
                 if z starts heading toward infinity (`z.abs() > 2`) then
-                    write gfx.ramp.color(i) into image at (x,y)
+                    write colors.ramp.color(i) into image at (x,y)
                     break out of iteration loop
 
         notes:
