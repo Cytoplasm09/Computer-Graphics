@@ -44,7 +44,7 @@ BB = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
 CD = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right] \\
 A(BB) = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
 $$
->>> [!Note] Answer
+>>> [!note] Answer
 $A(BB)(CD) = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]$
 >>>
 
@@ -54,7 +54,7 @@ $$
 AB = \left[\begin{matrix} 0 & 1 \\ 1 & 0\end{matrix}\right]
 BA = \left[\begin{matrix} 0 & 1 \\ 1 & 0\end{matrix}\right]
 $$
->>> [!Note] Answer
+>>> [!note] Answer
 $AB + BA = \left[\begin{matrix} 0 & 2 \\ 2 & 0\end{matrix}\right]$
 >>>
 
@@ -64,7 +64,7 @@ $$
 AC = \left[\begin{matrix} 1 & 2 \\ 3 & 4\end{matrix}\right]
 BC = \left[\begin{matrix} 3 & 4 \\ 1 & 2\end{matrix}\right]
 $$
->>> [!Note] Answer
+>>> [!note] Answer
 $AB + BA = \left[\begin{matrix} 4 & 6 \\ 4 & 6\end{matrix}\right]$
 >>>
 
@@ -76,7 +76,7 @@ DB = \left[\begin{matrix} 1 & -2 \\ -0.5 & 1.5\end{matrix}\right]
 AA(BC)(DB) = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
 AA(BCDB)\bf{x} = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
 $$
->>> [!Note] Answer
+>>> [!note] Answer
 $ABCDBA\bf{x} = \left[\begin{matrix} 1.6 \\ -3.1\end{matrix}\right]$
 >>>
 
@@ -86,7 +86,7 @@ $ABCDBA\bf{x} = \left[\begin{matrix} 1.6 \\ -3.1\end{matrix}\right]$
    ABCDBA = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
    (ABCDBA)(\bf{y}) = \left[\begin{matrix} -3.2 \\ 6.2 \end{matrix}\right]
    $$
->>> [!Note] Answer
+>>> [!note] Answer
 $0.5 * ABCDBA\bf{y} = \left[\begin{matrix} 1.6 \\ -3.1\end{matrix}\right]$
 >>>
 
@@ -96,7 +96,7 @@ $0.5 * ABCDBA\bf{y} = \left[\begin{matrix} 1.6 \\ -3.1\end{matrix}\right]$
    ABCDBA = \left[\begin{matrix} 1 & 0 \\ 0 & 1\end{matrix}\right]
    (ABCDBA)(\bf{z}) = \left[\begin{matrix} 0 \\ 1 \end{matrix}\right]
    $$
->>> [!Note] Answer
+>>> [!note] Answer
 $-ABCDBA\bf{z} = \left[\begin{matrix} 0 \\ -1 \end{matrix}\right]$
 >>>
 
@@ -117,14 +117,14 @@ You can assume that all of these objects are defined with respect to the world c
 1. (3pts) What are the coordinates and type of adding the vector $\bf{v}$ to the point $\tilde{\bf{p}}$ (i.e., $\bf{v} + \tilde{\bf{p}}$)?
 
 $(4,4) * (1,2) = (5, 6)$
->>> [!Note] Answer
+>>> [!note] Answer
 $\bf{v} + \tilde{\bf{p}} = point~(5, 6)$
 >>>
 
 2. (3pts) What are the coordinates and type of the difference $\tilde{\bf{p}} - \tilde{\bf{q}}$?
 
 $(1, 2) - (6, 7) = (-5, -5)$
->>> [!Note] Answer
+>>> [!note] Answer
 $\tilde{\bf{p}} - \tilde{\bf{q}} = vector~(-5, -5)$
 >>>
 
@@ -132,7 +132,7 @@ $\tilde{\bf{p}} - \tilde{\bf{q}} = vector~(-5, -5)$
 
 $(-2, 6) - (1, 2) = vector~(-3, 4)$ \
 normalize: $\tfrac{\bf{v}}{\bf{||v||}}=\tfrac{(-3, 4)}{5} = $
->>> [!Note] Answer
+>>> [!note] Answer
 $\tilde{\bf{p}}$ to $\tilde{\bf{r}} = direction~(\tfrac{-3}{5}, \tfrac{4}{5})$
 >>>
 
@@ -162,7 +162,7 @@ $$
 FORMULA to transform wrt world: $\tilde\p = \tilde\f'_o + p'_x \hat\f'_x + p'_y \hat\f'_y$ \
 $\tilde{\bf{q}}= (1, 0) + (2)(\sqrt{2}/2, \sqrt{2}/2) + (4)(-\sqrt{2}/2, \sqrt{2}/2) = (1, 0) + (\sqrt{2}, \sqrt{2}) + (-2\sqrt{2}, 2\sqrt{2}) = (1-\sqrt{2}, 3\sqrt{2}) = (-0.141, 4.24)$ \
 $\tilde{\bf{q}} - \tilde{\bf{p}} = (1-\sqrt{2}, 3\sqrt{2}) - (1, 2) = (-\sqrt{2}, 3\sqrt{2}-2) = (-1.41, 2.24)$
->>> [!Note] Answer
+>>> [!note] Answer
 $\tilde{\bf{q}} - \tilde{\bf{p}} = (-\sqrt{2}, 3\sqrt{2}-2) $
 >>>
 
@@ -171,7 +171,7 @@ $\tilde{\bf{q}} - \tilde{\bf{p}} = (-\sqrt{2}, 3\sqrt{2}-2) $
 FORMULA to transform wrt $\v{\bf{f}}$: $p' = (p'-f_O') \cdot f_x', (p'-f_O') \cdot f_y'$ \
 $\tilde{\bf{p}'}=  ((1, 2) - (1, 0)) \cdot (\sqrt{2}/2, \sqrt{2}/2),  ((1, 2) - (1, 0)) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (0, 2) \cdot (\sqrt{2}/2, \sqrt{2}/2), (0, 2) \cdot (-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}, \sqrt{2})$ \
 $\bf{v}' + \tilde{\bf{p}}' = (1, 0) + (\sqrt{2} + 1, \sqrt{2}) = (\sqrt{2} + 1, \sqrt{2}) = (2.41, 1.41)$
->>> [!Note] Answer
+>>> [!note] Answer
 $\bf{v}' + \tilde{\bf{p}}' = (\sqrt{2} + 1, \sqrt{2}) $
 >>>
 
@@ -180,7 +180,7 @@ $\bf{v}' + \tilde{\bf{p}}' = (\sqrt{2} + 1, \sqrt{2}) $
 FORMULA to transform wrt world: $\v = v'_x \hat\f'_x + v'_y \hat\f'_y$ \
 $\tilde{\bf{v}}= (1)(\sqrt{2}/2, \sqrt{2}/2) + (0)(-\sqrt{2}/2, \sqrt{2}/2) = (\sqrt{2}/2, \sqrt{2}/2) + (0, 0) = (\sqrt{2}/2, \sqrt{2}/2) = (0.707, 0.707)$ \
 $\tilde{\bf{v}} + \tilde{\bf{p}} = (\sqrt{2}/2, \sqrt{2}/2) + (1, 2) = (1+\sqrt{2}/2, 2+\sqrt{2}/2)$
->>> [!Note] Answer
+>>> [!note] Answer
 $\tilde{\bf{v}} + \tilde{\bf{p}} = (1+\sqrt{2}/2, 2+\sqrt{2}/2) $
 >>>
 
