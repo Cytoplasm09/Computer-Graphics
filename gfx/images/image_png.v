@@ -67,24 +67,25 @@ pub fn (image Image) save_png(filename string) {
 	}
 }
 
-// saves the `Image4` (RGB) to a PNG file
+// saves the `Image4` (RGBA) to a PNG file
 pub fn (image Image4) save_png(filename string) {
-	// 3 channels (R, G, B)
-	size := image.width() * image.height() * 3
+	// 4 channels (R, G, B, A)
+	size := image.width() * image.height() * 4
 	mut pixels := []u8{len: size}
 
 	for y in 0 .. image.height() {
 		for x in 0 .. image.width() {
-			c := image.get_xy(x, y).as_color_u8(1.0)
-			idx := (y * image.width() + x) * 3
+			c := image.get_xy(x, y).as_color4_u8(1.0)
+			idx := (y * image.width() + x) * 4
 			pixels[idx] = c.r
 			pixels[idx + 1] = c.g
 			pixels[idx + 2] = c.b
+			pixels[idx + 3] = c.a
 		}
 	}
 
 	// stride = width * num_channels
-	stbi.stbi_write_png(filename, image.width(), image.height(), 3, pixels.data, image.width() * 3) or {
+	stbi.stbi_write_png(filename, image.width(), image.height(), 4, pixels.data, image.width() * 4) or {
 		panic(err)
 	}
 }
