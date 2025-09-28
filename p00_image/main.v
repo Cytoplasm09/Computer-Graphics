@@ -6,7 +6,7 @@ import gfx.images { Image, Image4 }
 import gfx.colors { Color, Color4 }
 
 // set to true for extra credit (varies alpha across image)
-const over_extra = false
+const over_extra = true
 
 fn main() {
 	// Make sure images folder exists, because this is where all
@@ -69,8 +69,13 @@ fn main() {
 	render_algorithm1().save_png(utils.get_output('05_algorithm1.png'))
 
 	println('Rendering green screen image (06)...')
-	// render_composite(img_b, test_png, composite_green_screen).save_png(utils.get_output('06_green_screen.png'))
-	render_green_screen(img_b, colors.Color4_u8{255, 0, 0, 255}, 25).save_png(utils.get_output('06_green_screen.png'))
+	render_green_screen(img_b, colors.Color_u8{255, 0, 0}.as_color(), 25).save_png(utils.get_output('06_green_screen.png'))
+
+	println('Rendering creative artifact image (07)...')
+	top := render_green_screen(img_b, colors.Color_u8{255, 0, 0}.as_color(), 25)
+	kitty := Image4.load_png(utils.get_output('kitty.png'))
+	print('checkpoint!')
+	render_composite(top, kitty, composite_color_over).save_png(utils.get_output('07_creative_artifact.png'))
 
 	println('Done!')
 }
