@@ -75,7 +75,7 @@ fn main() {
 	top := render_green_screen(img_b, colors.Color_u8{255, 0, 0}.as_color(), 25)
 	kitty := Image4.load_png(utils.get_output('kitty.png'))
 	print('checkpoint!')
-	render_composite(top, kitty, composite_color_over).save_png(utils.get_input('07_creative_artifact.png'))
+	render_composite(top, kitty, composite_color_over).save_png(utils.get_output('07_creative_artifact.png'))
 
 	println('Done!')
 }
