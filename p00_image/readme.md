@@ -1,6 +1,6 @@
 # Project 00: Image
 
-This readme will serve as your submission for this [Project 00](https://gfx.cse.taylor.edu/courses/cos350/projects/P00_Image.md.html?scale).
+This readme will serve as your submission for this [Project 00](https://gfx.cse.taylor.edu/courses/cos350/projects/P00_Image/v.md.html?scale).
 
 Include all your generated images here and add some context.
 Your descriptions may be very short.
@@ -26,7 +26,7 @@ See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to
 
 ## Elective
 
-## Creative Arfifact
+## Creative Artifact
 
 ## Extra Credit
 
