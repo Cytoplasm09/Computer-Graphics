@@ -1,7 +1,7 @@
 module images
 
 import stbi
-import colors { Color_u8 }
+import colors { Color_u8, Color4_u8 }
 import maths { Size2i }
 
 /*******************************************************
@@ -31,7 +31,7 @@ pub fn Image.load_png(filename string) Image {
 pub fn Image4.load_png(filename string) Image4 {
     png := stbi.load(filename, desired_channels:4) or { panic(err) }
     size := png.width * png.height
-    mut pixels := []colors.Color4_u8{ len:size, cap:size }
+    mut pixels := []Color4_u8{ len:size, cap:size }
     unsafe {
         pixels.data = png.data
     }
@@ -61,7 +61,7 @@ pub fn (image Image) save_png(filename string) {
 // saves the `Image4` (RGBA) to a PNG file
 pub fn (image Image4) save_png(filename string) {
     size := image.width() * image.height()
-    mut pixels := []colors.Color4_u8{ len:size, cap:size }
+    mut pixels := []Color4_u8{ len:size, cap:size }
     for y in 0 .. image.height() {
         for x in 0 .. image.width() {
             pixels[y * image.width() + x] = image.get_xy(x, y).as_color4_u8(1.0)
