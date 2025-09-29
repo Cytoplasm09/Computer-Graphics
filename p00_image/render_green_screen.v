@@ -8,8 +8,8 @@ fn render_green_screen(input Image4, key Color, tolerance f64) Image4 {
 	mut image := Image4.new(input.size)
 	for y in 0 .. input.height() {
 		for x in 0 .. input.width() {
-			c_input := input.get_xy_color(x, y)
-			image.set_xy(x, y, composite_green_screen(c_input.as_color4(), key, tolerance))
+			c_input := input.get_xy(x, y)
+			image.set_xy(x, y, composite_green_screen(c_input, key, tolerance))
 		}
 	}
 	return image

@@ -71,13 +71,29 @@ fn main() {
 	algorithm1.save_png(utils.get_output('05_algorithm1.png'))
 
 	println('Rendering green screen image (06)...')
-	render_green_screen(img_b, colors.Color_u8{255, 25, 25}.as_color(), 0.1).save_png(utils.get_output('06_green_screen.png'))
+	render_green_screen(img_b, colors.Color_u8{255, 25, 25}.as_color(), 0.1).save_png(utils.get_output('06_green_screen_imgA_red.png'))
+	render_green_screen(img_b, colors.Color_u8{25, 255, 25}.as_color(), 0.1).save_png(utils.get_output('06_green_screen_imgA_green.png'))
+
+	for key in [0.1, 0.2, 0.3] {
+		render_green_screen(algorithm1.as_image4(), colors.Color_u8{12, 44, 138}.as_color(),
+			key).save_png(utils.get_output('06_green_screen_algorithm0_' + key.str() + '.png'))
+	}
 
 	println('Rendering creative artifact image (07)...')
-	top := render_green_screen(algorithm1.as_image4(), colors.Color_u8{0, 0, 0}.as_color(),
-		0.1)
 	kitty := Image4.load_png(utils.get_input('kitty.png'))
-	render_composite(top, kitty, maths.Point2i{-20, -150}, composite_color_over).save_png(utils.get_output('07_creative_artifact.png'))
+	frame := Image4.load_png(utils.get_input('frame.png'))
+	gradient_kitty := render_composite(render_gradient(colors.Color_u8{102, 181, 255}.as_color(),
+		colors.Color_u8{94, 0, 115}.as_color(), 256).as_image4(), kitty, maths.Point2i{-20, -150},
+		fn (c0 Color4, c1 Color4) Color4 {
+		return composite_color_blend(c0, c1, 0.2)
+	})
+	frame_transparent := render_green_screen(frame, colors.Color_u8{255, 255, 255}.as_color(),
+		0.2)
+	render_composite(frame_transparent, gradient_kitty, maths.Point2i{-5, -6}, composite_color_over).save_png(utils.get_output('07_creative_artifact.png'))
+
+	println('Rendering extra credit (08)')
+	render_composite(img_a, img_b, maths.Point2i{-200, -200}, composite_color_over).save_png(utils.get_output('08_extra_credit_negative_offset.png'))
+	render_composite(img_a, img_b, maths.Point2i{100, 200}, composite_color_over).save_png(utils.get_output('08_extra_credit_positive_offset.png'))
 
 	println('Done!')
 }

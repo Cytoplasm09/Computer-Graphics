@@ -52,14 +52,38 @@ See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to
 ![](output/05_algorithm1.png)
 
 ## Elective - Green Screen Composition
-![](output/06_green_screen.png) \
-removed (255, 25, 25) aka red, with a tolerance of 0.1 (on f64 scale)
+Works by passing in a color (the key) and going through each pixel and each color channel and seeing if it is equal to the key +/- the tolerance. If it is within that range, return the same color but with an alpha of 0. That way the original color data is still intact.
+### Green keyed out (tolerance=0.1)
+![](output/06_green_screen_imgA_green.png)
+### Red keyed out (tolerance=0.1)
+![](output/06_green_screen_imgA_red.png)
+
+### algorithm 1, blue keyed out (tolerance=0.1)
+![](output/06_green_screen_algorithm0_0.1.png)
+### algorithm 1, blue keyed out (tolerance=0.2)
+![](output/06_green_screen_algorithm0_0.2.png)
+### algorithm 1, blue keyed out (tolerance=0.3)
+![](output/06_green_screen_algorithm0_0.3.png)
+
 
 ## Creative Arfifact
 ![](output/07_creative_artifact.png)
 
 ## Extra Credit - Compositing Color over with alpha of c_bottom <1
-Shown in the Over Color Composing Section
+Shown in the Over Color Composing Section.
+Implemented this by simply running the linear interpolating equation on the alpha channel.
+
+## Extra Credit - Compositing different sized images
+I did this by passing a top image starting offset ```point2i``` into the ```render_composite()``` function. That way you can move around the top image and locate it where ever you want.
+Then, when saving the output image, an if statements checks to see if x, y is in range of the offset or outside the top image, meaning the image should not go there, so a black transparent color is passed into the composition function.
+If x and y are past the offset, then take data from the top image, but subtract the offset from x and y so that it grabs pixels from the start of the top image.
+
+The creative artifact showcases this feature working with different sized images.
+
+### A over B with offset = {-200, -200}
+![](output/08_extra_credit_negative_offset.png)
+### A over B with offset = {100, 200}
+![](output/08_extra_credit_positive_offset.png)
 
 ## Reflections
 
