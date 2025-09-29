@@ -4,6 +4,7 @@ import os
 import gfx.utils
 import gfx.images { Image, Image4 }
 import gfx.colors { Color, Color4 }
+import gfx.maths
 
 // set to true for extra credit (varies alpha across image)
 const over_extra = true
@@ -46,12 +47,12 @@ fn main() {
 	}
 
 	println('Rendering composite color over images (01)...')
-	render_composite(img_a, img_b, composite_color_over).save_png(utils.get_output('01_A_over_B.png'))
-	render_composite(img_b, img_a, composite_color_over).save_png(utils.get_output('01_B_over_A.png'))
+	render_composite(img_a, img_b, maths.Point2i{0, 0}, composite_color_over).save_png(utils.get_output('01_A_over_B.png'))
+	render_composite(img_b, img_a, maths.Point2i{0, 0}, composite_color_over).save_png(utils.get_output('01_B_over_A.png'))
 
 	println('Rendering composite color blend images (02)...')
 	for blend in blends {
-		render_composite(img_a, img_b, fn [blend] (c0 Color4, c1 Color4) Color4 {
+		render_composite(img_a, img_b, maths.Point2i{0, 0}, fn [blend] (c0 Color4, c1 Color4) Color4 {
 			return composite_color_blend(c0, c1, blend)
 		}).save_png(utils.get_output('02_A_blend${int(100) * blend:03}_B.png'))
 	}
@@ -66,16 +67,17 @@ fn main() {
 	render_algorithm0().save_png(utils.get_output('04_algorithm0.png'))
 
 	println('Rendering algorithm 1 image (05)...')
-	render_algorithm1().save_png(utils.get_output('05_algorithm1.png'))
+	algorithm1 := render_algorithm1()
+	algorithm1.save_png(utils.get_output('05_algorithm1.png'))
 
 	println('Rendering green screen image (06)...')
-	render_green_screen(img_b, colors.Color_u8{255, 0, 0}.as_color(), 25).save_png(utils.get_output('06_green_screen.png'))
+	render_green_screen(img_b, colors.Color_u8{255, 25, 25}.as_color(), 0.1).save_png(utils.get_output('06_green_screen.png'))
 
 	println('Rendering creative artifact image (07)...')
-	top := render_green_screen(img_b, colors.Color_u8{255, 0, 0}.as_color(), 25)
-	kitty := Image4.load_png(utils.get_output('kitty.png'))
-	print('checkpoint!')
-	render_composite(top, kitty, composite_color_over).save_png(utils.get_output('07_creative_artifact.png'))
+	top := render_green_screen(algorithm1.as_image4(), colors.Color_u8{0, 0, 0}.as_color(),
+		0.1)
+	kitty := Image4.load_png(utils.get_input('kitty.png'))
+	render_composite(top, kitty, maths.Point2i{-20, -150}, composite_color_over).save_png(utils.get_output('07_creative_artifact.png'))
 
 	println('Done!')
 }
