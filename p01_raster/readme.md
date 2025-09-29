@@ -1,6 +1,6 @@
 # Project 01: Raster
 
-This readme will serve as your submission for this [Project 01](https://gfx.cse.taylor.edu/courses/cos350/projects/P01_Raster.md.html?scale).
+This readme will serve as your submission for this [Project 01](https://gfx.cse.taylor.edu/courses/cos350/projects/P01_Raster/v.md.html?scale).
 
 Include all your generated images here and add some context.
 Your descriptions may be very short.
