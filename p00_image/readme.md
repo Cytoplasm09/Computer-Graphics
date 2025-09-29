@@ -69,6 +69,10 @@ Works by passing in a color (the key) and going through each pixel and each colo
 ## Creative Arfifact
 ![](output/07_creative_artifact.png)
 
+This creative artifact is made firstly by blending the kitty.png image with a rendered gradient between blue and purple with a step of 265. Then I loaded in the frame and removed the white background using ```render_green_screen()```. Finally, I composited both of those together to create a nice framed picture with a cat.
+
+If I had more time, I would have written a resizing function so that the frame fills the cat image. 
+
 ## Extra Credit - Compositing Color over with alpha of c_bottom <1
 Shown in the Over Color Composing Section.
 Implemented this by simply running the linear interpolating equation on the alpha channel.

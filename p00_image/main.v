@@ -85,7 +85,7 @@ fn main() {
 	gradient_kitty := render_composite(render_gradient(colors.Color_u8{102, 181, 255}.as_color(),
 		colors.Color_u8{94, 0, 115}.as_color(), 256).as_image4(), kitty, maths.Point2i{-20, -150},
 		fn (c0 Color4, c1 Color4) Color4 {
-		return composite_color_blend(c0, c1, 0.2)
+		return composite_color_blend(c0, c1, 0.6)
 	})
 	frame_transparent := render_green_screen(frame, colors.Color_u8{255, 255, 255}.as_color(),
 		0.2)
