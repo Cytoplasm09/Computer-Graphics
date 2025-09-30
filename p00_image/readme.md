@@ -71,7 +71,7 @@ Works by passing in a color (the key) and going through each pixel and each colo
 
 This creative artifact is made firstly by blending the kitty.png image with a rendered gradient between blue and purple with a step of 265. Then I loaded in the frame and removed the white background using ```render_green_screen()```. Finally, I composited both of those together to create a nice framed picture with a cat.
 
-If I had more time, I would have written a resizing function so that the frame fills the cat image. 
+If I had more time, I would have written a resizing function so that the frame fills the cat image. I felt that it would be cheating to do it using other software and already had enough extra credit.
 
 ## Extra Credit - Compositing Color over with alpha of c_bottom <1
 Shown in the Over Color Composing Section.
@@ -91,3 +91,8 @@ The creative artifact showcases this feature working with different sized images
 
 ## Reflections
 
+I enjoyed this project and felt like I had plenty of freedom making all these function and having direct access to the gfx framework. 
+
+My experience with vlang however, has not been the greatest so far. Especially using IntelliJi on Windows, the V debugging, syntax, and formatting, there was a lot of bugs and inconsistencies. I felt that a lot of time I was trying to figure out how to make this work in v rather than figuring out the conceptual idea of how to code it. I also don't fully understand the structs yet and how everything is structured. With OOP it is pretty simple to understand the structure since everything is either an object or a class, and every class has a parent class. However, as far as I understand, structs are very arbitrary and don't need to have this consistency. I am also still getting used to the syntax of v itself. It is quite different from other programming languages and adds another step (translating it/figuring out what this does) to the programming process. I am a fan of the mutable parameter and think it makes perfect sense.
+
+None of the problems were that difficult and I could grasp the concepts fairly quickly. It was also helpful being able to reference the slides, especially for getting the formulas for linear interpolation for color blending and compositing over. The only thing that took me a bit longer to wrap my head around was the way that colors were stored in gfx. I was under assumption that they were stored as an integer ranged from 0 to 255, as that's how I think of pixels. It took me a bit to realize that they were being stored as double ranged from 0 to 1.0 and to realize that u8 is the equivalent of an integer. Once I got that figure out though, everything make a lot more sense and I didn't run into much hiccups after that.
