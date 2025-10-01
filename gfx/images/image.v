@@ -1,5 +1,6 @@
 module images
 
+import os
 import math
 import maths { Point2i, Size2i }
 import colors { Color, Color4 }
@@ -46,6 +47,50 @@ pub fn Image4.new(size Size2i) Image4 {
 	}
 	image.clear()
 	return image
+}
+
+// load Image from file based on extension
+pub fn Image.load(filename string) Image {
+    return match os.file_ext(filename) {
+        '.png' { Image.load_png(filename) }
+        '.jpg' { Image.load_jpg(filename) }
+        '.bmp' { Image.load_bmp(filename) }
+        '.ppm' { Image.load_netpbm(filename) }
+        else { panic("Unhandled extension: " + os.file_ext(filename)) }
+    }
+}
+
+// save Image to file based on extension
+pub fn (image Image) save(filename string) {
+    match os.file_ext(filename) {
+        '.png' { image.save_png(filename) }
+        '.jpg' { image.save_jpg(filename) }
+        '.bmp' { image.save_bmp(filename) }
+        '.ppm' { save_netpbm_image(image:image, filename:filename, with_alpha:false) }
+        else { panic("Unhandled extension: " + os.file_ext(filename)) }
+    }
+}
+
+// load Image from file based on extension
+pub fn Image4.load(filename string) Image4 {
+    return match os.file_ext(filename) {
+        '.png' { Image4.load_png(filename) }
+        '.ppm' { Image4.load_netpbm(filename:filename) }
+        //'.jpg' { Image.load_jpg(filename) }
+        //'.bmp' { Image.load_bmp(filename) }
+        else { panic("Unhandled extension: " + os.file_ext(filename)) }
+    }
+}
+
+// save Image to file based on extension
+pub fn (image Image4) save(filename string) {
+    match os.file_ext(filename) {
+        '.png' { image.save_png(filename) }
+        '.ppm' { save_netpbm_image(image4:image, filename:filename, with_alpha:true) }
+        //'.jpg' { image.save_jpg(filename) }
+        //'.bmp' { image.save_bmp(filename) }
+        else { panic("Unhandled extension: " + os.file_ext(filename)) }
+    }
 }
 
 // constructor that creates a certain `Image4` example
