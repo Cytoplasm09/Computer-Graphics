@@ -8,41 +8,45 @@ import gfx.geo { LineSegment2i }
 
 // Rasterize a _simple_ horizontal line segment
 fn raster_horizontal_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
-    assert p0.y == p1.y
+	assert p0.y == p1.y
 
-    // set pixel colors in image along horizontal line between p0 and p1
-    y := p0.y
-    x_min := math.min(p0.x, p1.x)
-    x_max := math.max(p0.x, p1.x)
-    for x in x_min .. (x_max+1) {
-        image.set_xy(x, y, color)
-    }
+	// set pixel colors in image along horizontal line between p0 and p1
+	y := p0.y
+	x_min := math.min(p0.x, p1.x)
+	x_max := math.max(p0.x, p1.x)
+	for x in x_min .. (x_max + 1) {
+		image.set_xy(x, y, color)
+	}
 }
 
 // Rasterize a _simple_ vertical line segment
 fn raster_vertical_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
-    assert p0.x == p1.x
+	assert p0.x == p1.x
 
-    // set pixel colors in image along vertical line between p0 and p1
-    x := p0.x
-    y_min := math.min(p0.y, p1.y)
-    y_max := math.max(p0.y, p1.y)
-    for y in y_min .. (y_max+1) {
-        image.set_xy(x, y, color)
-    }
+	// set pixel colors in image along vertical line between p0 and p1
+	x := p0.x
+	y_min := math.min(p0.y, p1.y)
+	y_max := math.max(p0.y, p1.y)
+	for y in y_min .. (y_max + 1) {
+		image.set_xy(x, y, color)
+	}
 }
 
 // Rasterize a _simple_ line segment, which must either have coincident endpoints, be horizontal, or be vertical
 fn raster_simple_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
-    assert p0.x == p1.x || p0.y == p1.y
-    if p0.y == p1.y { raster_horizontal_line_segment(mut image, p0, p1, color) }  // horizontal line segment
-    else            { raster_vertical_line_segment(mut image, p0, p1, color) }  // vertical line segment
+	assert p0.x == p1.x || p0.y == p1.y
+	if p0.y == p1.y {
+		raster_horizontal_line_segment(mut image, p0, p1, color)
+	}
+	// horizontal line segment
+	else {
+		raster_vertical_line_segment(mut image, p0, p1, color)
+	} // vertical line segment
 }
-
 
 // Rasterizes an arbitrary line segment (general form of raster_simple_line_segment)
 fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
-    /*
+	/*
         Implement Bresenham's Line Algorithm
         https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm#Algorithm
         https://gfx.cse.taylor.edu/courses/cos350/slides/31_ImageFormation_Rasterization.md.html?scale#sect005
@@ -64,11 +68,24 @@ fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
                 D = D - 2*dx
             D = D + 2*dy
     */
+	dx := p1.x - p0.x
+	dy := p1.y - p1.y
+	mut d := 2 * dy - dx
+	mut y := y0
+
+	for x in [p0.x, p1.x] {
+		image.set_xy(x, y)
+		if D > 0 {
+			y = y + 1
+			d = d - 2 * dx
+		}
+		D = D + 2 * dy
+	}
 }
 
 // Rasterizes a list of line segments
 fn raster_line_segments(mut image Image, collinesegs []LineSegment2i) {
-    for collineseg in collinesegs {
-        raster_line_segment(mut image, collineseg.p0, collineseg.p1, collineseg.color )
-    }
+	for collineseg in collinesegs {
+		raster_line_segment(mut image, collineseg.p0, collineseg.p1, collineseg.color)
+	}
 }
