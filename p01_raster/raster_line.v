@@ -68,18 +68,19 @@ fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
                 D = D - 2*dx
             D = D + 2*dy
     */
-	dx := p1.x - p0.x
-	dy := p1.y - p1.y
+
+	dx := math.abs(p1.x - p0.x)
+	dy := math.abs(p1.y - p1.y)
 	mut d := 2 * dy - dx
-	mut y := y0
+	mut y := p0.y
 
 	for x in [p0.x, p1.x] {
-		image.set_xy(x, y)
-		if D > 0 {
+		image.set_xy(x, y, color)
+		if d > 0 {
 			y = y + 1
 			d = d - 2 * dx
 		}
-		D = D + 2 * dy
+		d = d + 2 * dy
 	}
 }
 
