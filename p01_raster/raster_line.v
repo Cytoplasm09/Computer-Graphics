@@ -75,25 +75,85 @@ fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
 	x1 := p1.x
 	y1 := p1.y
 
-	if x0 > x1 {
-		raster_line_segment(mut image, p1, p0, color)
+	if x1 > x0 { // Right Side
+		if y1 > y0 {
+			raster_line_segment_bottom(mut image, x0, y0, x1, y1, color)
+		}
+		// Quadrant IV
+		else {
+			raster_line_segment_top(mut image, x0, y0, x1, y1, color)
+		} // Quadrant I
+	} else { // Left Side
+		if y1 > y0 {
+			raster_line_segment_top(mut image, x1, y1, x0, y0, color)
+		}
+		// Quadrant III
+		else {
+			raster_line_segment_bottom(mut image, x1, y1, x0, y0, color)
+		} // Quadrant II
 	}
+}
 
+fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, color Color) {
+	dx := x1 - x0
+	dy := y1 - y0
+
+	// Check if making line vertically or horizontally
+	if dx > dy {
+		mut d := 2 * dy - dx
+		mut y := y0
+
+		for x in x0 .. x1 + 1 {
+			image.set_xy(x, y, color)
+			if d > 0 {
+				y += 1
+				d = d - 2 * dx
+			}
+			d = d + 2 * dy
+		}
+	} else {
+		mut d := 2 * dx - dy
+		mut x := x0
+
+		for y in y0 .. y1 + 1 {
+			image.set_xy(x, y, color)
+			if d > 0 {
+				x += 1
+				d = d - 2 * dy
+			}
+			d = d + 2 * dx
+		}
+	}
+}
+
+fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, color Color) {
 	dx := x1 - x0
 	dy := y1 - y0
 
 	if dx > dy {
-	}
-	mut d := 2 * dy - dx
-	mut y := y0
+		mut d := 2 * dy - dx
+		mut y := y0
 
-	for x in x0 .. x1 + 1 {
-		image.set_xy(x, y, color)
-		if d > 0 {
-			y += 1
+		for x in x0 .. x1 + 1 {
+			image.set_xy(x, y, color)
+			if d < 0 {
+				y -= 1
+				d = d + 2 * dx
+			}
+			d = d - 2 * dy
+		}
+	} else {
+		mut d := 2 * dx - dy
+		mut x := x0
+
+		for y in y0 .. y1 + 1 {
+			image.set_xy(x, y, color)
+			if d < 0 {
+				x -= 1
+				d = d + 2 * dy
+			}
 			d = d - 2 * dx
 		}
-		d = d + 2 * dy
 	}
 }
 
