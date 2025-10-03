@@ -128,9 +128,9 @@ fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, c
 
 fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, color Color) {
 	dx := x1 - x0
-	dy := y1 - y0
+	dy := -(y1 - y0)
 
-	if dx > dy {
+	if dx > math.abs(dy) {
 		mut d := 2 * dy - dx
 		mut y := y0
 
@@ -146,10 +146,10 @@ fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, colo
 		mut d := 2 * dx - dy
 		mut x := x0
 
-		for y in y0 .. y1 + 1 {
+		for y := y0; y > y1 - 1; y -= 1 {
 			image.set_xy(x, y, color)
 			if d < 0 {
-				x -= 1
+				x += 1
 				d = d + 2 * dy
 			}
 			d = d - 2 * dx
