@@ -1,6 +1,6 @@
 module main
 
-import math
+import math { cos, sin }
 import gfx.images { Image }
 import gfx.colors { Color }
 import gfx.maths { Point2i }
@@ -28,18 +28,19 @@ fn raster_regular_polygon(mut image Image, center Point2i, radius int, num_sides
             compute corner points for each side (tip: use math.cos, math.sin, math.pi)
             rasterize that side as line segment
     */
-	angle_diff := 360 / num_sides
+
+	// How much to of an angle is between two points
+	angle_inc := 2 * math.pi / (f64(num_sides))
 
 	mut p0 := Point2i{0, 0}
 	mut p1 := Point2i{0, 0}
 
-	for angle := 0; angle <= 360; angle += angle_diff {
-		println(angle)
-
-		p0 = Point2i{center.x + int(radius * math.cos(angle)), center.y +
-			int(radius * math.sin(angle))}
-		p1 = Point2i{center.x + int(radius * math.cos(angle + angle_diff)), center.y +
-			int(radius * math.sin(angle + angle_diff))}
+	mut angle := 0.0
+	for angle <= 2 * math.pi {
+		p0 = Point2i{center.x + int(radius * cos(angle)), center.y + int(radius * sin(angle))}
+		// Increment angle
+		angle += angle_inc
+		p1 = Point2i{center.x + int(radius * cos(angle)), center.y + int(radius * sin(angle))}
 
 		raster_line_segment(mut image, p0, p1, color)
 	}
