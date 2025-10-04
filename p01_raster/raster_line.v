@@ -146,6 +146,7 @@ fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, colo
 		mut d := 2 * dx - dy
 		mut x := x0
 
+		// decrement y negatively
 		for y := y0; y > y1 - 1; y -= 1 {
 			image.set_xy(x, y, color)
 			if d < 0 {
