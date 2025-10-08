@@ -49,6 +49,21 @@ pub fn Direction.rand() Direction {
     }
 }
 
+// major X-axis `Direction` that points in the positive X
+pub fn Direction.x_axis() Direction {
+    return Direction{ 1, 0, 0 }
+}
+
+// major Y-axis `Direction` that points in the positive Y
+pub fn Direction.y_axis() Direction {
+    return Direction{ 0, 1, 0 }
+}
+
+// major Z-axis `Direction` that points in the positive Z
+pub fn Direction.z_axis() Direction {
+    return Direction{ 0, 0, 1 }
+}
+
 
 
 /*******************************************************

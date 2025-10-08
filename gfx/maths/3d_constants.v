@@ -17,7 +17,7 @@ pub const z_axis  = Direction{ 0, 0, 1 }
 pub const no_direction = Direction{ 0, 0, 0 }
 
 // used to indicate no `Ray`  (NOTE: not an actual `Direction`)
-pub const no_ray = Ray{ e:origin d:no_direction}
+pub const no_ray = Ray{ e:origin d:no_direction }
 
 // `frame_standard` is a standard `Frame`, with origin at world origin, and x,y,z pointing along major axes
 pub const frame_standard = Frame{
