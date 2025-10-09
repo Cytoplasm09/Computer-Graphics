@@ -86,24 +86,26 @@ fn main() {
 	]).save_png(utils.get_output('05_fractal_tree.png'))
 
 	println('Rendering line segments from file...')
-	// raster_from_file(utils.get_input('vector_graphic_file.txt'), Color.white()).save_png(utils.get_output('06_raster_from_file.png'))
+	raster_from_file(utils.get_input('vector_graphic_file.txt'), Color.white(), Color.blue()).save_png(utils.get_output('06_raster_from_file.png'))
 
 	println('Rendering filled in triangle...')
 
 	render_image([
 		fn (mut image Image) {
 			raster_filled_triangle(mut image, Point2i{50, 150}, Point2i{50, 50}, Point2i{150, 149},
-				Color.white())
+				Color.red(), Color.yellow())
 		},
 		fn (mut image Image) {
 			raster_filled_triangle(mut image, Point2i{350, 50}, Point2i{250, 150}, Point2i{400, 125},
-				Color.white())
+				Color.green(), Color.blue())
 		},
 		fn (mut image Image) {
 			raster_filled_triangle(mut image, Point2i{50, 350}, Point2i{20, 200}, Point2i{150, 450},
-				Color.white())
+				Color.magenta(), Color.cyan())
 		},
 	]).save_png(utils.get_output('07_raster_filled_triangles.png'))
+
+	println('Rendering creative artifact...')
 
 	println('Done!')
 }

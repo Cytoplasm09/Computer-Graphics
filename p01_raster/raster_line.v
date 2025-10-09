@@ -45,7 +45,7 @@ fn raster_simple_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Col
 }
 
 // Rasterizes an arbitrary line segment (general form of raster_simple_line_segment)
-fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
+fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color ...Color) {
 	/*
         Implement Bresenham's Line Algorithm
         https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm#Algorithm
@@ -75,26 +75,39 @@ fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color Color) {
 	x1 := p1.x
 	y1 := p1.y
 
+	mut c0 := Color{}
+	mut c1 := Color{}
+	// handle linear interpolation
+	if color.len > 1 {
+		c0 = color[0]
+		c1 = color[1]
+	} else if color.len == 1 {
+		c0 = color[0]
+		c1 = color[0]
+	} else {
+		panic('must specify at least one color for line segment rasterization')
+	}
+
 	if x1 > x0 { // Right Side
 		if y1 > y0 {
-			raster_line_segment_bottom(mut image, x0, y0, x1, y1, color)
+			raster_line_segment_bottom(mut image, x0, y0, x1, y1, c0, c1)
 		}
 		// Quadrant IV
 		else {
-			raster_line_segment_top(mut image, x0, y0, x1, y1, color)
+			raster_line_segment_top(mut image, x0, y0, x1, y1, c0, c1)
 		} // Quadrant I
 	} else { // Left Side
 		if y1 > y0 {
-			raster_line_segment_top(mut image, x1, y1, x0, y0, color)
+			raster_line_segment_top(mut image, x1, y1, x0, y0, c0, c1)
 		}
 		// Quadrant III
 		else {
-			raster_line_segment_bottom(mut image, x1, y1, x0, y0, color)
+			raster_line_segment_bottom(mut image, x1, y1, x0, y0, c0, c1)
 		} // Quadrant II
 	}
 }
 
-fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, color Color) {
+fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, c0 Color, c1 Color) {
 	dx := x1 - x0
 	dy := y1 - y0
 
@@ -104,7 +117,7 @@ fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, c
 		mut y := y0
 
 		for x in x0 .. x1 + 1 {
-			image.set_xy(x, y, color)
+			image.set_xy(x, y, c0.lerp(c1, f64((x - x0)) / f64(dx)))
 			if d > 0 {
 				y += 1
 				d = d - 2 * dx
@@ -116,7 +129,7 @@ fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, c
 		mut x := x0
 
 		for y in y0 .. y1 + 1 {
-			image.set_xy(x, y, color)
+			image.set_xy(x, y, c0.lerp(c1, f64((y - y0)) / f64(dy)))
 			if d > 0 {
 				x += 1
 				d = d - 2 * dy
@@ -126,7 +139,7 @@ fn raster_line_segment_bottom(mut image Image, x0 int, y0 int, x1 int, y1 int, c
 	}
 }
 
-fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, color Color) {
+fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, c0 Color, c1 Color) {
 	dx := x1 - x0
 	dy := -(y1 - y0)
 
@@ -135,7 +148,7 @@ fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, colo
 		mut y := y0
 
 		for x in x0 .. x1 + 1 {
-			image.set_xy(x, y, color)
+			image.set_xy(x, y, c0.lerp(c1, f64((x - x0)) / f64(dx)))
 			if d < 0 {
 				y -= 1
 				d = d + 2 * dx
@@ -148,7 +161,7 @@ fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, colo
 
 		// decrement y negatively
 		for y := y0; y > y1 - 1; y -= 1 {
-			image.set_xy(x, y, color)
+			image.set_xy(x, y, c0.lerp(c1, f64((y - y0)) / f64(dy)))
 			if d < 0 {
 				x += 1
 				d = d + 2 * dy
@@ -161,6 +174,7 @@ fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, colo
 // Rasterizes a list of line segments
 fn raster_line_segments(mut image Image, collinesegs []LineSegment2i) {
 	for collineseg in collinesegs {
-		raster_line_segment(mut image, collineseg.p0, collineseg.p1, collineseg.color)
+		raster_line_segment(mut image, collineseg.p0, collineseg.p1, collineseg.color,
+			collineseg.color)
 	}
 }

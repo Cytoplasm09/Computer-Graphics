@@ -6,14 +6,14 @@ import gfx.maths { Point2i }
 import math
 
 // raster_filled_triangle Rasterize an arbitrary filled-in triangle triangle
-fn raster_filled_triangle(mut image Image, a Point2i, b Point2i, c Point2i, color Color) {
+fn raster_filled_triangle(mut image Image, a Point2i, b Point2i, c Point2i, c0 Color, c1 Color) {
 	// handle different order of points
 	if c.x < a.x {
-		raster_filled_triangle(mut image, c, b, a, color)
+		raster_filled_triangle(mut image, c, b, a, c0, c1)
 		return
 	}
 	if c.y < b.y {
-		raster_filled_triangle(mut image, a, c, b, color)
+		raster_filled_triangle(mut image, a, c, b, c0, c1)
 		return
 	}
 
@@ -44,7 +44,7 @@ fn raster_filled_triangle(mut image Image, a Point2i, b Point2i, c Point2i, colo
 
 		// write color until you reach the other opposite of the triangle
 		for x < end_x {
-			image.set_xy(x, y, color)
+			image.set_xy(x, y, c0.lerp(c1, f64((x - point.x)) / f64((end_x - point.x))))
 			x++
 		}
 	}
@@ -59,21 +59,6 @@ fn lookup_point(y int, points []Point2i) Point2i {
 		}
 	}
 	return Point2i{-1, -1}
-}
-
-fn split_points(points []Point2i, y_split int) ([]Point2i, []Point2i) {
-	mut above := []Point2i{}
-	mut bellow := []Point2i{}
-
-	for point in points {
-		if point.y > y_split {
-			bellow << point
-		} else {
-			above << point
-		}
-	}
-
-	return above, bellow
 }
 
 // same algorithm as raster_line_segment but puts all points in an array rather than writing to an image

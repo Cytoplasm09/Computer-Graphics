@@ -5,7 +5,7 @@ import gfx.images { Image }
 import gfx.maths { Point2i, Size2i }
 import gfx.colors { Color }
 
-fn raster_from_file(filename string, color Color) Image {
+fn raster_from_file(filename string, color ...Color) Image {
 	mut stream := Loader.load(filename)
 	// get the height and width for the image
 	width := read_int(mut stream)
@@ -23,7 +23,7 @@ fn raster_from_file(filename string, color Color) Image {
 		p1 := Point2i{read_int(mut stream), read_int(mut stream)}
 
 		// raster line segment onto image
-		raster_line_segment(mut image, p0, p1, color)
+		raster_line_segment(mut image, p0, p1, ...color)
 	}
 
 	return image
