@@ -85,7 +85,8 @@ fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color ...Color) 
 		c0 = color[0]
 		c1 = color[0]
 	} else {
-		panic('must specify at least one color for line segment rasterization')
+		c0 = Color.white()
+		c1 = Color.white()
 	}
 
 	if x1 > x0 { // Right Side

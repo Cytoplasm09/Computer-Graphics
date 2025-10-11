@@ -86,7 +86,7 @@ fn main() {
 	]).save_png(utils.get_output('05_fractal_tree.png'))
 
 	println('Rendering line segments from file...')
-	raster_from_file(utils.get_input('vector_graphic_file.txt'), Color.white(), Color.blue()).save_png(utils.get_output('06_raster_from_file.png'))
+	raster_from_file(utils.get_input('vector_graphic_file.txt'), Color.red()).save_png(utils.get_output('06_raster_from_file.png'))
 
 	println('Rendering filled in triangle...')
 
