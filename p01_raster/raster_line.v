@@ -98,11 +98,11 @@ fn raster_line_segment(mut image Image, p0 Point2i, p1 Point2i, color ...Color) 
 		} // Quadrant I
 	} else { // Left Side
 		if y1 > y0 {
-			raster_line_segment_top(mut image, x1, y1, x0, y0, c0, c1)
+			raster_line_segment_top(mut image, x1, y1, x0, y0, c1, c0)
 		}
 		// Quadrant III
 		else {
-			raster_line_segment_bottom(mut image, x1, y1, x0, y0, c0, c1)
+			raster_line_segment_bottom(mut image, x1, y1, x0, y0, c1, c0)
 		} // Quadrant II
 	}
 }
@@ -161,7 +161,7 @@ fn raster_line_segment_top(mut image Image, x0 int, y0 int, x1 int, y1 int, c0 C
 
 		// decrement y negatively
 		for y := y0; y > y1 - 1; y -= 1 {
-			image.set_xy(x, y, c0.lerp(c1, f64((y - y0)) / f64(dy)))
+			image.set_xy(x, y, c0.lerp(c1, f64((y - y0)) / f64(-dy)))
 			if d < 0 {
 				x += 1
 				d = d + 2 * dy
