@@ -106,6 +106,7 @@ fn main() {
 	]).save_png(utils.get_output('07_raster_filled_triangles.png'))
 
 	println('Rendering creative artifact...')
+	render_creative_artifact().save_png(utils.get_output('08_creative_artifact.png'))
 
 	println('Done!')
 }

@@ -16,6 +16,9 @@ fn raster_filled_triangle(mut image Image, a Point2i, b Point2i, c Point2i, c0 C
 		raster_filled_triangle(mut image, a, c, b, c0, c1)
 		return
 	}
+	if a.y < b.y {
+		raster_filled_triangle(mut image, b, a, c, c0, c1)
+	}
 
 	// find all the points along each side
 	mut a_to_b := find_points(a, b)

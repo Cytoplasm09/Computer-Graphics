@@ -56,7 +56,21 @@ To raster line segments from a file, I used the Loader struct that is provided i
 
 In the main function, I just read the `width` and `height`, created a new image and then went into a for loop that looped `num_segments` times. Each iteration, it would get point 0 and point 1 from the file and then rasterize the line segment. 
 
-## Creative Artifact
+## Creative Artifact - Davis
+![](output/08_creative_artifact.png)
+
+For my creative artifact, I thought I would draw a cute lil robot. His name is Davis.
+
+I drew him out of circles, line segments and filled in triangles.
+
+For the yellow background, I just set each pixel in the image to yellow.
+
+The eyes are a bunch of circles. I had a for loop for the white and the pupil that increased the radius with each loop.
+
+The nose is simply a triangle.
+
+The mouth is made from two right triangles as the background and line segments that cut up the two triangles to make the grills. I decided to be fancy and did not hardcode the mouth location and the number of vertical line segments. So if you want you can change the location of the mouth without misaligning anything and caning the number of teeth Davis has simply by changing a variable.
+
 
 ## Extra Credit - Arbitrary Filled Triangle
 ![](output/07_raster_filled_triangles.png)
@@ -85,4 +99,6 @@ Rasterizing a line segment in all directions gave me some trouble. It was hard t
 With the triangle it was a little simpler since there was only 3 cases and I had already struggled with the line_segment, so I had a better understanding of the integer arithmetic and could use the line_segment code to help with that.
 
 All the other rasterizations were pretty simple and I could follow the algorithm pretty well. The only thing that I didn't understand was how the integer arithmetic was done using Bresenham's algorithm, so it took me a while to wrap my head around it. My code is still a little messy for the line_segment and probably could be simplified and shortened.
+
+Another thing that I had issues was with the Loader from the gfx module when coding the rasterization from a file. It would throw a runtime error right before I got to the end of the file and wouldn't draw that last segment. After digging through the gfx module for a bit, I found out what the issue was. The `peek()` function that is used in almost all the other function in the Loader file, including the `eat_whitespace()` and `get_int_ascii()` functions, was trying to index out of range. It looks at the current offset and returns it, but if you are at the end of the stream, it still moves the offset and tries to index out of range, which was throwing the error. Therefore, I had to add in an if statement that caught that and just returned 0 instead of trying to index out of range.
 
