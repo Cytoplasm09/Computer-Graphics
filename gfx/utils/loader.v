@@ -27,7 +27,7 @@ pub fn Loader.load(filename string) Loader {
 // peek at the next byte (but do not consume)
 pub fn (mut loader Loader) peek() u8 {
 	if loader.offset >= loader.data.len {
-		return -1
+		return 0
 	}
 	return loader.data[loader.offset]
 }
