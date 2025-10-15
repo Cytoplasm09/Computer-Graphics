@@ -10,6 +10,5 @@ pub fn get_path() string {
 }
 pub fn get_output(file string) string { return "${path_base}/output/${file}" }
 pub fn get_input(file string) string { return "${path_base}/input/${file}" }
-pub fn get_output_ref(file string) string { return "${path_base}/output_ref/${file}" }  // punchout
 
 

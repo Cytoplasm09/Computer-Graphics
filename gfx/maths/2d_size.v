@@ -29,3 +29,11 @@ pub fn Size2i.new(width int, height int) Size2i {
     return Size2i{ width: width, height: height }
 }
 
+
+// scaling function for `Size2`
+pub fn (size Size2) scale(factor f64) Size2 {
+    return Size2{
+        width:  size.width  * factor
+        height: size.height * factor
+    }
+}

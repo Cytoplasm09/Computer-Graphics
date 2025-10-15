@@ -67,10 +67,20 @@ pub fn Frame.lookat(eye Point, target Point, up VecDir) Frame {
 
 // converts lookat fields (`eye`,`target`,`up`) to standard frame (`o`,`x`,`y`,`z`)
 pub fn (f Frame) as_frame() Frame {
-    if f.eye != f.target && f.up != no_direction {
+    if f.is_lookat() {
         return Frame.lookat(f.eye, f.target, f.up)
     }
     return f
+}
+
+// returns true if given frame has lookat fields
+pub fn (f Frame) is_lookat() bool {
+    return f.eye != f.target && f.up != no_direction
+}
+
+// returns distance between lookat eye and target
+pub fn (f Frame) lookat_distance() f64 {
+    return f.eye.distance_to(f.target)
 }
 
 

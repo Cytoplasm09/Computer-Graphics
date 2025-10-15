@@ -1,0 +1,29 @@
+{
+    "comment": "plane in front of and angled away from the camera",
+    "background_light": {"r": 0, "g": 0, "b": 0},
+    "camera": {
+        "frame": {
+            "eye":    {"x":0, "y":0.1, "z":2.5},
+            "target": {"x":0, "y":0.1, "z":0},
+            "up":     {"x":0, "y":1, "z":0}
+        }
+    },
+    "surfaces": [
+        {
+            "frame": {
+                "o": {"x":0, "y":0, "z":0},
+                "x": {"x":1, "y":0, "z":0},
+                "y": {"x":0, "y":0.259, "z":-0.966},
+                "z": {"x":0, "y":0.966, "z":0.259}
+            },
+            "shape": "plane",
+            "material": {"kd":{"r":1, "g":1, "b":1}}
+        }
+    ],
+    "lights": [
+        {
+            "frame": {"o":{"x":0, "y":0, "z":5}},
+            "kl": {"r":10, "g":10, "b":10}
+        }
+    ]
+}
