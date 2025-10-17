@@ -31,6 +31,7 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
 	mut intersection1 := no_intersection
 	mut intersection2 := no_intersection
 
+	// if t values are within range, make intersections
 	if ray.valid_t(t1) {
 		intersection1 = Intersection{Frame.from_oz(ray.e.add(ray.d.scale(t1)), ray.d), Material{}, t1}
 	}
@@ -58,7 +59,7 @@ fn intersect_plane(ray Ray, plane Surface) Intersection {
 	// calculate t
 	t := (plane.o() - ray.e).dot(plane.normal()) / ray.d.dot(plane.normal())
 
-	if ray.valid_t(!t) {
+	if !ray.valid_t(t) {
 		return Intersection.nothing()
 	}
 
