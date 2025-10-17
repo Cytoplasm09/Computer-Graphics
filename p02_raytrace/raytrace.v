@@ -3,13 +3,13 @@ module main
 import math
 import gfx.images { Image }
 import gfx.colors { Color }
-import gfx.maths { Point }
+import gfx.maths { Ray }
 
 // Computes image of scene using basic Whitted raytracer.
 fn raytrace_image(scene Scene) Image {
-    mut image := Image.new(scene.camera.resolution)
+	mut image := Image.new(scene.camera.resolution)
 
-    /*
+	/*
         if no anti-aliasing
             foreach image row (camera.resolution.height)
                 foreach pixel in row (camera.resolution.width)
@@ -31,6 +31,38 @@ fn raytrace_image(scene Scene) Image {
                     set pixel to average of accum color (scale by total number of samples)
         return rendered image
     */
+	res := scene.camera.resolution
+	frame := scene.camera.frame
 
-    return image
+	for y in 0 .. res.height {
+		for x in 0 .. res.width {
+			// compute ray-camera parameters (u,v) for pixel sample
+			u := f64((x + 0.5)) / f64(res.width) // [0,1]
+			v := 1 - f64((y + 0.5)) / f64(res.height) // [0,1]
+			q := frame.o.add(frame.x.scale((u - 0.5) * res.width) +
+				frame.y.scale((v - 0.5) * res.height) - frame.z.scale(scene.camera.distance))
+
+			// compute camera ray through pixel
+			ray := Ray.through_point(scene.camera.frame.o, q)
+
+			// intersect ray with scene
+			intersection := intersect_scene(ray, scene)
+
+			if x == 0 && y == 0 {
+				println(intersection.str())
+			}
+			if x == 256 && y == 256 {
+				println(intersection.str())
+			}
+
+			// accumulate color raytraced with ray
+			if intersection != no_intersection {
+				image.set_xy(x, y, Color.white())
+			} else {
+				image.set_xy(x, y, Color.black())
+			}
+		}
+	}
+
+	return image
 }
