@@ -41,7 +41,7 @@ fn irradiance(ray Ray, scene Scene) Color {
 		// accumulate light
 	}
 	// if material has reflections (lightness of kr > 0, or !kr.is_black())
-	if intersection.material.kr > 0 {
+	if intersection.material.kr.lightness() > 0 {
 		// create reflection ray
 		// accumulate reflected light (recursive call) scaled by material reflection
 	}
