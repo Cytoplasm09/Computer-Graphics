@@ -1,6 +1,5 @@
 module main
 
-import math
 import gfx.maths { Ray }
 import gfx.colors { Color }
 
