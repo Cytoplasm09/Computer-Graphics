@@ -1,7 +1,7 @@
 module main
 
-import math
-import gfx.maths { Frame, Ray }
+import math { acos, atan, cos, sin, sqrt, square }
+import gfx.maths { Direction, Frame, Ray }
 
 // Determines if given ray intersects given sphere.
 fn intersect_sphere(ray Ray, sphere Surface) Intersection {
@@ -14,32 +14,50 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
         NOTE: a ray can intersect a sphere in 0, 1, or 2 different points!
     */
 
-	// calculate variables for quadratic equation
-	a := math.square(ray.d.magnitude())
-	b := ray.d.scale(2).dot(ray.e - sphere.o())
-	c := math.square((ray.e - sphere.o()).magnitude()) - math.square(sphere.size)
+	// define circle parameters
+	r := sphere.size
+	center := sphere.o()
 
-	d := math.square(b) - 4 * a * c
+	// calculate variables for quadratic equation
+	a := square(ray.d.magnitude())
+	b := ray.d.scale(2).dot(ray.e - center)
+	c := square((ray.e - center).magnitude()) - square(r)
+
+	d := square(b) - 4 * a * c
 
 	if d < 0 {
 		return Intersection.nothing()
 	}
 
-	t1 := (-b - math.sqrt(d)) / (2 * a)
-	t2 := (-b + math.sqrt(d)) / (2 * a)
+	t1 := (-b - sqrt(d)) / (2 * a)
+	t2 := (-b + sqrt(d)) / (2 * a)
+	mut t := -1.0
 
-	mut intersection1 := no_intersection
-	mut intersection2 := no_intersection
-
-	// if t values are within range, make intersections
-	if ray.valid_t(t1) {
-		intersection1 = Intersection{Frame.from_oz(ray.e.add(ray.d.scale(t1)), ray.d), Material{}, t1}
+	// figure out which t is in front and in range
+	if t1 < t2 && ray.valid_t(t1) {
+		t = t1
+	} else if t2 < t1 && ray.valid_t(t2) {
+		t = t2
+	} else {
+		return Intersection.nothing()
 	}
-	if ray.valid_t(t2) {
-		intersection1 = Intersection{Frame.from_oz(ray.e.add(ray.d.scale(t2)), ray.d), Material{}, t2}
-	}
 
-	return Intersection.closer(intersection1, intersection2)
+	// calculate shading frame values
+	o := ray.e.add(ray.d.scale(t))
+	z := (o - center).scale(1 / r).as_direction()
+	theta := acos(z.z)
+	omega := atan(z.y)
+	x := Direction{sin(omega), cos(omega), 0}
+	y := Direction{cos(theta) * cos(omega), cos(theta) * sin(omega), sin(theta)}
+
+	// calculate material values
+
+	return Intersection{Frame{
+		o: o
+		x: x
+		y: y
+		z: z
+	}, Material{}, t}
 }
 
 // Determines if given ray intersects given plane.
@@ -56,14 +74,26 @@ fn intersect_plane(ray Ray, plane Surface) Intersection {
 		return Intersection.nothing()
 	}
 
-	// calculate t
+	// calculate t and makes its in range of ray
 	t := (plane.o() - ray.e).dot(plane.normal()) / ray.d.dot(plane.normal())
-
 	if !ray.valid_t(t) {
 		return Intersection.nothing()
 	}
 
-	return Intersection{Frame.from_oz(ray.e.add(ray.d.scale(t)), ray.d), Material{}, t}
+	// calculate shading frame values
+	o := ray.e.add(ray.d.scale(t))
+	x := plane.frame.x
+	y := plane.frame.y
+	z := plane.frame.z
+
+	// calculate material values
+
+	return Intersection{Frame{
+		o: o
+		x: x
+		y: y
+		z: z
+	}, Material{}, t}
 }
 
 // Determines if given ray intersects given surface.

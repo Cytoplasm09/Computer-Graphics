@@ -2,7 +2,7 @@ module main
 
 import math
 import gfx.images { Image }
-import gfx.colors { Color }
+import gfx.colors
 import gfx.maths { Point, Ray }
 
 // Computes image of scene using basic Whitted raytracer.
@@ -44,28 +44,8 @@ fn raytrace_image(scene Scene) Image {
 			// compute camera ray through pixel
 			ray := Ray.through_point(frame.o, frame.l2w_point(q))
 
-			// intersect ray with scene
-			intersection := intersect_scene(ray, scene)
-
-			if x == 0 && y == 0 {
-				println(intersection.str())
-			}
-			if x == 240 && y == 240 {
-				println(intersection.str())
-			}
-			if x == 256 && y == 256 {
-				println(intersection.str())
-			}
-
-			// image.set_xy(x, y, Color.new(ray.d.x, ray.d.y, ray.d.z))
-			//
 			// accumulate color raytraced with ray
-
-			if intersection == no_intersection {
-				image.set_xy(x, y, Color.black())
-			} else {
-				image.set_xy(x, y, Color.white().lerp(Color.blue(), intersection.distance / 10.0))
-			}
+			image.set_xy(x, y, irradiance(ray, scene))
 		}
 	}
 
