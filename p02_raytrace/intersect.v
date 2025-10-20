@@ -25,8 +25,8 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
 		return Intersection.nothing()
 	}
 
-	t1 := (-b - math.sqrt(d)) / 2 * a
-	t2 := (-b + math.sqrt(d)) / 2 * a
+	t1 := (-b - math.sqrt(d)) / (2 * a)
+	t2 := (-b + math.sqrt(d)) / (2 * a)
 
 	mut intersection1 := no_intersection
 	mut intersection2 := no_intersection

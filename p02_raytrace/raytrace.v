@@ -39,7 +39,7 @@ fn raytrace_image(scene Scene) Image {
 			// compute ray-camera parameters (u,v) for pixel sample
 			u := f64((x + 0.5)) / f64(res.width) // [0,1]
 			v := 1 - f64((y + 0.5)) / f64(res.height) // [0,1]
-			q := Point{u, v, -scene.camera.distance}
+			q := Point{(u - 0.5) * scene.camera.size.width, (v - 0.5) * scene.camera.size.height, -scene.camera.distance}
 
 			// compute camera ray through pixel
 			ray := Ray.through_point(frame.o, frame.l2w_point(q))
@@ -57,7 +57,10 @@ fn raytrace_image(scene Scene) Image {
 				println(intersection.str())
 			}
 
+			// image.set_xy(x, y, Color.new(ray.d.x, ray.d.y, ray.d.z))
+			//
 			// accumulate color raytraced with ray
+
 			if intersection == no_intersection {
 				image.set_xy(x, y, Color.black())
 			} else {
