@@ -31,15 +31,16 @@ fn raytrace_image(scene Scene) Image {
                     set pixel to average of accum color (scale by total number of samples)
         return rendered image
     */
-	res := scene.camera.resolution
-	frame := scene.camera.frame
+	cam := scene.camera
+	res := cam.resolution
+	frame := cam.frame
 
 	for y in 0 .. res.height {
 		for x in 0 .. res.width {
 			// compute ray-camera parameters (u,v) for pixel sample
 			u := f64((x + 0.5)) / f64(res.width) // [0,1]
 			v := 1 - f64((y + 0.5)) / f64(res.height) // [0,1]
-			q := Point{(u - 0.5) * scene.camera.size.width, (v - 0.5) * scene.camera.size.height, -scene.camera.distance}
+			q := Point{(u - 0.5) * cam.size.width, (v - 0.5) * cam.size.height, -cam.distance}
 
 			// compute camera ray through pixel
 			ray := Ray.through_point(frame.o, frame.l2w_point(q))
