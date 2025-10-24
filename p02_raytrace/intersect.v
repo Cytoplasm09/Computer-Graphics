@@ -21,7 +21,7 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
 	// calculate variables for quadratic equation
 	a := ray.d.length_squared()
 	b := ray.d.scale(2).dot(ray.e - center)
-	c := square((ray.e - center).magnitude()) - square(r)
+	c := (ray.e - center).length_squared() - square(r)
 
 	d := square(b) - 4 * a * c
 
@@ -87,6 +87,10 @@ fn intersect_plane(ray Ray, plane Surface) Intersection {
 	z := plane.frame.z
 
 	// calculate material values
+	// kd :=
+	// ks :=
+	// n :=
+	// kr :=
 
 	return Intersection{Frame{
 		o: o
