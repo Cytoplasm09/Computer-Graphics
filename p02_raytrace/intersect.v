@@ -19,7 +19,7 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
 	center := sphere.o()
 
 	// calculate variables for quadratic equation
-	a := square(ray.d.magnitude())
+	a := ray.d.length_squared()
 	b := ray.d.scale(2).dot(ray.e - center)
 	c := square((ray.e - center).magnitude()) - square(r)
 
