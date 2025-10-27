@@ -2,6 +2,8 @@ module main
 
 import gfx.maths { Ray }
 import gfx.colors { Color }
+import v2.gen.v
+import v.reflection
 
 // Computes irradiance (as `Color`) from scene along ray
 fn irradiance(ray Ray, scene Scene) Color {
@@ -24,6 +26,7 @@ fn irradiance(ray Ray, scene Scene) Color {
 
 	// intersect ray with scene
 	intersection := intersect_scene(ray, scene)
+	material := intersection.material
 
 	// if not hit, return scene's background light intensity
 	if intersection.miss() {
@@ -31,7 +34,7 @@ fn irradiance(ray Ray, scene Scene) Color {
 	}
 
 	// accumulate color starting with ambient term
-	mut accum := scene.ambient_light * intersection.material.kd
+	mut accum := scene.ambient_light * material.kd
 
 	for light in scene.lights {
 		// compute light response (L) and light ray (hit.o --> light)
@@ -41,7 +44,7 @@ fn irradiance(ray Ray, scene Scene) Color {
 		lv := intersection.o().direction_to(ray.e)
 
 		// compute material response (BRDF)
-		brdf := compute_material_brdf(intersection.material, lv, lr_ray.d, intersection.frame)
+		brdf := compute_material_brdf(material, lv, lr_ray.d, intersection.frame)
 
 		// compute cosine falloff (normal dot light direction)
 		cos_falloff := intersection.normal().dot(lr_ray.d)
@@ -51,9 +54,14 @@ fn irradiance(ray Ray, scene Scene) Color {
 	}
 
 	// if material has reflections (lightness of kr > 0, or !kr.is_black())
-	if intersection.material.kr.lightness() > 0 {
+	if material.kr.lightness() > 0 {
 		// create reflection ray
+		reflection_ray := intersection.o().ray_along_direction(ray.d.reflect(intersection.normal()))
+
 		// accumulate reflected light (recursive call) scaled by material reflection
+		accum += material.kr * irradiance(reflection_ray, scene)
+		println(ray.str())
+		// accum += material.kt * raytrace(intersection.o(), reflection_ray)
 	}
 
 	return accum
