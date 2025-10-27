@@ -1,8 +1,6 @@
 module main
 
-import math
 import gfx.images { Image }
-import gfx.colors
 import gfx.maths { Point, Ray }
 
 // Computes image of scene using basic Whitted raytracer.

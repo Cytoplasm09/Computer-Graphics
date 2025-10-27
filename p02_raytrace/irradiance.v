@@ -2,12 +2,9 @@ module main
 
 import gfx.maths { Ray }
 import gfx.colors { Color }
-import v2.gen.v
 
 // Computes irradiance (as `Color`) from scene along ray
 fn irradiance(ray Ray, scene Scene) Color {
-	mut accum := Color.black()
-
 	/*
         get scene intersection
         if not hit, return scene's background light intensity
@@ -29,21 +26,19 @@ fn irradiance(ray Ray, scene Scene) Color {
 	intersection := intersect_scene(ray, scene)
 
 	// if not hit, return scene's background light intensity
-	if intersection == no_intersection {
+	if intersection.miss() {
 		return scene.background_light
 	}
 
 	// accumulate color starting with ambient term
+	mut accum := scene.ambient_light * intersection.material.kd
+
 	for light in scene.lights {
 		// compute light response (L) and light ray (hit.o --> light)
 		lr, lr_ray := compute_direct_light_response_ray(light, intersection)
 
 		// compute light visibility (V)
-		lv := maths.Direction{
-			x: 0.0
-			y: 0.0
-			z: 0.0
-		}
+		lv := intersection.o().direction_to(ray.e)
 
 		// compute material response (BRDF)
 		brdf := compute_material_brdf(intersection.material, lv, lr_ray.d, intersection.frame)
@@ -52,8 +47,9 @@ fn irradiance(ray Ray, scene Scene) Color {
 		cos_falloff := intersection.normal().dot(lr_ray.d)
 
 		// accumulate light
-		accum = lr.scale(cos_falloff) + brdf
+		accum += (brdf * lr).scale(cos_falloff)
 	}
+
 	// if material has reflections (lightness of kr > 0, or !kr.is_black())
 	if intersection.material.kr.lightness() > 0 {
 		// create reflection ray

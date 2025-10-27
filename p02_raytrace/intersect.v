@@ -50,14 +50,16 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
 	x := Direction{sin(omega), cos(omega), 0}
 	y := Direction{cos(theta) * cos(omega), cos(theta) * sin(omega), sin(theta)}
 
-	// calculate material values
-
-	return Intersection{Frame{
-		o: o
-		x: x
-		y: y
-		z: z
-	}, Material{}, t}
+	return Intersection{
+		frame:    Frame{
+			o: o
+			x: x
+			y: y
+			z: z
+		}
+		material: sphere.material
+		distance: t
+	}
 }
 
 // Determines if given ray intersects given plane.
@@ -86,18 +88,16 @@ fn intersect_plane(ray Ray, plane Surface) Intersection {
 	y := plane.frame.y
 	z := plane.frame.z
 
-	// calculate material values
-	// kd :=
-	// ks :=
-	// n :=
-	// kr :=
-
-	return Intersection{Frame{
-		o: o
-		x: x
-		y: y
-		z: z
-	}, Material{}, t}
+	return Intersection{
+		frame:    Frame{
+			o: o
+			x: x
+			y: y
+			z: z
+		}
+		material: plane.material
+		distance: t
+	}
 }
 
 // Determines if given ray intersects given surface.
