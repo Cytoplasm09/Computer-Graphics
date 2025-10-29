@@ -2,8 +2,6 @@ module main
 
 import gfx.maths { Ray }
 import gfx.colors { Color }
-import v2.gen.v
-import v.reflection
 
 // Computes irradiance (as `Color`) from scene along ray
 fn irradiance(ray Ray, scene Scene) Color {
@@ -38,7 +36,12 @@ fn irradiance(ray Ray, scene Scene) Color {
 
 	for light in scene.lights {
 		// compute light response (L) and light ray (hit.o --> light)
-		lr, lr_ray := compute_direct_light_response_ray(light, intersection)
+		mut lr, lr_ray := compute_direct_light_response_ray(light, intersection)
+
+		// check to see if light has clear line of sight (this creates shadows)
+		if intersect_scene(lr_ray, scene).hit() {
+			continue
+		}
 
 		// compute light visibility (V)
 		lv := intersection.o().direction_to(ray.e)
@@ -60,7 +63,6 @@ fn irradiance(ray Ray, scene Scene) Color {
 
 		// accumulate reflected light (recursive call) scaled by material reflection
 		accum += material.kr * irradiance(reflection_ray, scene)
-		println(ray.str())
 		// accum += material.kt * raytrace(intersection.o(), reflection_ray)
 	}
 
