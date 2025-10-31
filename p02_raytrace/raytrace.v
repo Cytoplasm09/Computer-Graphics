@@ -2,6 +2,8 @@ module main
 
 import gfx.images { Image }
 import gfx.maths { Point, Ray }
+import gfx.colors { Color }
+import math { sqrt }
 
 // Computes image of scene using basic Whitted raytracer.
 fn raytrace_image(scene Scene) Image {
@@ -32,19 +34,28 @@ fn raytrace_image(scene Scene) Image {
 	cam := scene.camera
 	res := cam.resolution
 	frame := cam.frame
+	s := int(sqrt(cam.samples))
 
 	for y in 0 .. res.height {
 		for x in 0 .. res.width {
-			// compute ray-camera parameters (u,v) for pixel sample
-			u := f64((x + 0.5)) / f64(res.width) // [0,1]
-			v := 1 - f64((y + 0.5)) / f64(res.height) // [0,1]
-			q := Point{(u - 0.5) * cam.size.width, (v - 0.5) * cam.size.height, -cam.distance}
+			mut accum := Color.black()
 
-			// compute camera ray through pixel
-			ray := Ray.through_point(frame.o, frame.l2w_point(q))
+			for sx in 0 .. s {
+				for sy in 0 .. s {
+					// compute ray-camera parameters (u,v) for pixel sample
+					u := f64(x + (f64(sx) + 0.5) / s) / f64(res.width) // [0,1]
+					v := 1 - f64(y + (f64(sy) + 0.5) / s) / f64(res.height) // [0,1]
+					q := Point{(u - 0.5) * cam.size.width, (v - 0.5) * cam.size.height, -cam.distance}
 
-			// accumulate color raytraced with ray
-			image.set_xy(x, y, irradiance(ray, scene, 0))
+					// compute camera ray through pixel
+					ray := Ray.through_point(frame.o, frame.l2w_point(q))
+
+					// accumulate raytraced color
+					accum += irradiance(ray, scene, 0)
+				}
+			}
+			// set pixel to average of accum color (scale by total number of samples)
+			image.set_xy(x, y, accum.scale(f64(1) / f64(cam.samples)))
 		}
 	}
 
