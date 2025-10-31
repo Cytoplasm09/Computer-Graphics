@@ -43,7 +43,7 @@ fn intersect_sphere(ray Ray, sphere Surface) Intersection {
 	}
 
 	// calculate shading frame values
-	o := ray.e.add(ray.d.scale(t))
+	o := ray.at(t)
 	z := (o - center).scale(1 / r).as_direction()
 	theta := acos(z.z)
 	omega := atan(z.y)
@@ -83,7 +83,7 @@ fn intersect_plane(ray Ray, plane Surface) Intersection {
 	}
 
 	// calculate shading frame values
-	o := ray.e.add(ray.d.scale(t))
+	o := ray.at(t)
 	x := plane.frame.x
 	y := plane.frame.y
 	z := plane.frame.z

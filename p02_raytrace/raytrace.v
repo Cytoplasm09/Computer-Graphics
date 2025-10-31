@@ -44,7 +44,7 @@ fn raytrace_image(scene Scene) Image {
 			ray := Ray.through_point(frame.o, frame.l2w_point(q))
 
 			// accumulate color raytraced with ray
-			image.set_xy(x, y, irradiance(ray, scene))
+			image.set_xy(x, y, irradiance(ray, scene, 0))
 		}
 	}
 

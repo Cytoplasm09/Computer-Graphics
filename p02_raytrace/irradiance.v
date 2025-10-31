@@ -4,8 +4,11 @@ import gfx.maths { Ray }
 import gfx.colors { Color }
 import math
 
+// max number of interation calls for reflection computation
+const reflection_depth = 5
+
 // Computes irradiance (as `Color`) from scene along ray
-fn irradiance(ray Ray, scene Scene) Color {
+fn irradiance(ray Ray, scene Scene, depth int) Color {
 	/*
         get scene intersection
         if not hit, return scene's background light intensity
@@ -40,7 +43,9 @@ fn irradiance(ray Ray, scene Scene) Color {
 		mut lr, lr_ray := compute_direct_light_response_ray(light, intersection)
 
 		// check to see if light has clear line of sight (this creates shadows)
-		if intersect_scene(lr_ray, scene).hit() {
+		shadow_intersect := intersect_scene(lr_ray, scene)
+		light_distance := intersection.o().distance_to(light.o())
+		if shadow_intersect.hit() && shadow_intersect.distance < light_distance {
 			continue
 		}
 
@@ -58,12 +63,13 @@ fn irradiance(ray Ray, scene Scene) Color {
 	}
 
 	// if material has reflections (lightness of kr > 0, or !kr.is_black())
-	if material.kr.lightness() > 0 {
+	if material.kr.lightness() > 0 && depth < reflection_depth {
 		// create reflection ray
-		reflection_ray := intersection.o().ray_along_direction(ray.d.reflect(intersection.normal()))
+		direction := (ray.d.as_vector() - intersection.normal().scale(2 * ray.d.dot(intersection.normal()))).as_direction()
+		reflection_ray := intersection.o().ray_along_direction(direction)
 
 		// accumulate reflected light (recursive call) scaled by material reflection
-		accum += material.kr * irradiance(reflection_ray, scene)
+		accum += material.kr * irradiance(reflection_ray, scene, depth + 1)
 		// accum += material.kt * raytrace(intersection.o(), reflection_ray)
 	}
 
