@@ -2,6 +2,7 @@ module main
 
 import gfx.maths { Ray }
 import gfx.colors { Color }
+import math
 
 // Computes irradiance (as `Color`) from scene along ray
 fn irradiance(ray Ray, scene Scene) Color {
@@ -50,7 +51,7 @@ fn irradiance(ray Ray, scene Scene) Color {
 		brdf := compute_material_brdf(material, lv, lr_ray.d, intersection.frame)
 
 		// compute cosine falloff (normal dot light direction)
-		cos_falloff := intersection.normal().dot(lr_ray.d)
+		cos_falloff := math.max(0.0, intersection.normal().dot(lr_ray.d))
 
 		// accumulate light
 		accum += (brdf * lr).scale(cos_falloff)
