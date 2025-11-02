@@ -1,0 +1,62 @@
+{
+  "comment": "two differently colored and sized balls with different specular values on a reflective plane with a two light sources rendered with anti-aliasing",
+  "ambient_light_name": "#404040",
+  "camera": {
+    "frame": {
+      "eye":    {"x":0.0, "y":0.4, "z":4.0},
+      "target": {"x":0.0, "y":0.0, "z":0.0},
+      "up":     {"x":0.0, "y":1.0, "z":0.0}
+    }
+  },
+  "surfaces": [
+    {
+      "comment": "ground plane",
+      "shape": "plane",
+      "frame": {
+        "o": {"x":0.0, "y":-1.0, "z": 0.0},
+        "x": {"x":1.0, "y": 0.0, "z": 0.0},
+        "y": {"x":0.0, "y": 0.0, "z":-1.0},
+        "z": {"x":0.0, "y": 1.0, "z": 0.0}
+      },
+      "material": {
+        "kd_name": "tu_iron",
+        "kr_name": "midgray"
+      }
+    },
+    {
+      "comment": "larger red ball on right",
+      "frame": { "o": {"x":0.6,"y":0,"z":0} },
+      "material": {
+        "kd_name": "tu_sunset",
+        "ks_name": "lightgray",
+        "n": 20
+      }
+    },
+    {
+      "comment": "smaller cyan ball on left",
+      "size": 0.75,
+      "frame": { "o": {"x":-1.4,"y":-0.25,"z":-1} },
+      "material": {
+        "kd_name": "tu_plunge",
+        "ks_name": "lightgray",
+        "n": 100
+      }
+    },
+    {
+      "comment": "glass sphere in front",
+      "size": 0.65,
+      "frame": { "o": {"x":0,"y":0.25,"z":2} },
+      "material": {
+        "kd_name": "black",
+        "ks_name": "black",
+        "n": 0,
+        "o": 0,
+        "kt": 1.5
+      }
+    }
+  ],
+  "lights": [
+    { "frame": { "o": {"x":2,"y":12,"z":2} }, "kl": {"r":80,"g":80,"b":80} },
+    { "frame": { "o": {"x":-4,"y":10,"z":5} }, "kl": {"r":50,"g":50,"b":50} }
+  ]
+}

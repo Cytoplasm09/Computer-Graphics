@@ -65,12 +65,25 @@ fn irradiance(ray Ray, scene Scene, depth int) Color {
 	// if material has reflections (lightness of kr > 0, or !kr.is_black())
 	if material.kr.lightness() > 0 && depth < reflection_depth {
 		// create reflection ray
-		direction := (ray.d.as_vector() - intersection.normal().scale(2 * ray.d.dot(intersection.normal()))).as_direction()
-		reflection_ray := intersection.o().ray_along_direction(direction)
+		kr_d := (ray.d.as_vector() - intersection.normal().scale(2 * ray.d.dot(intersection.normal()))).as_direction()
+		kr_ray := intersection.o().ray_along_direction(kr_d)
 
 		// accumulate reflected light (recursive call) scaled by material reflection
-		accum += material.kr * irradiance(reflection_ray, scene, depth + 1)
-		// accum += material.kt * raytrace(intersection.o(), reflection_ray)
+		accum += material.kr * irradiance(kr_ray, scene, depth + 1)
+	}
+
+	// if material is not fully opaque
+	if material.o < 1.0 {
+		// compute snell's law variables
+		n := 1.0 / material.kt
+		c1 := intersection.normal().dot(ray.d)
+		c2 := math.sqrt(1 - math.square(n) * (1 - math.square(c1)))
+		t := (ray.d.negate().scale(n) - intersection.normal().scale(n * c1 + c2)).as_direction()
+
+		kt_ray := intersection.o().ray_along_direction(t)
+
+		accum.scale(material.o)
+		accum += irradiance(kt_ray, scene, 0).scale(material.kt)
 	}
 
 	return accum

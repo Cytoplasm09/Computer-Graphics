@@ -55,7 +55,7 @@ fn raytrace_image(scene Scene) Image {
 				}
 			}
 			// set pixel to average of accum color (scale by total number of samples)
-			image.set_xy(x, y, accum.scale(f64(1) / f64(cam.samples)))
+			image.set_xy(x, y, accum.scale(1.0 / f64(cam.samples)))
 		}
 	}
 
