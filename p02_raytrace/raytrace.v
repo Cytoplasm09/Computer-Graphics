@@ -51,10 +51,10 @@ fn raytrace_image(scene Scene) Image {
 					ray := Ray.through_point(frame.o, frame.l2w_point(q))
 
 					// accumulate raytraced color
-					if x == 256 && y == 256 {
-						accum += irradiance(ray, scene, 0, true)
+					if x == 96 && y == 235 {
+						accum += irradiance(ray, scene, 0, 1.0, true)
 					} else {
-						accum += irradiance(ray, scene, 0, false)
+						accum += irradiance(ray, scene, 0, 1.0, false)
 					}
 				}
 			}

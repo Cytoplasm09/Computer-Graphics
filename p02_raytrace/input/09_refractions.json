@@ -44,14 +44,15 @@
     },
     {
       "comment": "glass sphere in front",
-      "size": 0.65,
-      "frame": { "o": {"x":0,"y":0.25,"z":2} },
+      "size": 0.75,
+      "frame": { "o": {"x":0,"y":0.25,"z":1.5} },
       "material": {
         "kd_name": "black",
         "ks_name": "black",
-        "n": 0,
+        "kr_name": "lightgray",
+        "n": 100,
         "o": 0,
-        "kt": 1.3
+        "kt": 2.35
       }
     }
   ],
