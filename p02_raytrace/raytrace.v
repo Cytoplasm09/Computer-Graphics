@@ -11,7 +11,7 @@ import x
 fn raytrace_image(scene Scene) Image {
 	shared image := Image.new(scene.camera.resolution)
 
-	// get the number of available threads (only uses 80% of available threads)
+	// get the number of available threads (only uses 90% of available threads)
 	cpus := int(f64(runtime.nr_cpus()) * 0.90)
 
 	// calculate number of chunks in each dimensions using the factors of the cpu count
