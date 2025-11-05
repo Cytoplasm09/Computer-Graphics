@@ -19,11 +19,12 @@ fn raytrace_image(scene Scene) Image {
 
 	mut start_x := 0
 	mut end_x := 0
+	num_steps := f64(scene.camera.resolution.width) / f64(cpus)
 
 	elapsed_time := time.new_stopwatch()
 
 	for i in 1 .. cpus + 1 {
-		end_x = int(f64(scene.camera.resolution.width) / f64(cpus) * i)
+		end_x = int(num_steps * i)
 		threads << spawn thread_renderer(shared image, scene, start_x, end_x)
 		start_x = end_x
 	}
