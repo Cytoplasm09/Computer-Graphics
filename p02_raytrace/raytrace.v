@@ -13,7 +13,6 @@ fn raytrace_image(scene Scene) Image {
 
 	// get the number of available threads (only uses 80% of available threads)
 	cpus := int(f64(runtime.nr_cpus()) * 0.90)
-	println('num of threads: ' + cpus.str())
 
 	// calculate number of chunks in each dimensions using the factors of the cpu count
 	num_x_chunks, num_y_chunks := find_closest_factors(cpus)
