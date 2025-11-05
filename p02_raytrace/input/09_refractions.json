@@ -51,9 +51,8 @@
         "kd_name": "black",
         "ks_name": "black",
         "kr_name": "lightgray",
-        "n": 100,
-        "o": 0,
-        "kt": 2.35
+        "kt_name": "white",
+        "n_index": 2.35
       }
     }
   ],

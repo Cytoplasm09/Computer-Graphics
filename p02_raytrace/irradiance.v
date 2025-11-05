@@ -2,30 +2,13 @@ module main
 
 import gfx.maths { Ray }
 import gfx.colors { Color }
-import math { max, sqrt, square }
+import math { clamp, max, sqrt, square }
 
 // max number of interation calls for reflection computation
 const reflection_depth = 5
 
 // Computes irradiance (as `Color`) from scene along ray
 fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
-	/*
-        get scene intersection
-        if not hit, return scene's background light intensity
-        accumulate color starting with ambient term
-        foreach light
-            compute light response (L) and light ray (hit.o --> light)
-                (see https://docs.vlang.io/functions.html#returning-multiple-values)
-            compute light visibility (V)
-            compute material response (BRDF)
-            compute cosine falloff (normal dot light direction)
-            accumulate light
-        if material has reflections (lightness of kr > 0, or !kr.is_black())
-            create reflection ray
-            accumulate reflected light (recursive call) scaled by material reflection
-        return accumulated color
-    */
-
 	// intersect ray with scene
 	intersection := intersect_scene(ray, scene)
 	n := intersection.normal()
@@ -49,8 +32,9 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 		// check to see if light has clear line of sight (this creates shadows)
 		shadow_intersect := intersect_scene(lr_ray, scene)
 		light_distance := intersection.o().distance_to(light.o())
+		// if something is blocking the light, subtract its "opacity"
 		if shadow_intersect.hit() && shadow_intersect.distance < light_distance - math.epsilon {
-			v -= shadow_intersect.material.o
+			v -= clamp(1 - shadow_intersect.material.kt.lightness(), 0.0, 1.0)
 		}
 
 		// compute material response (BRDF)
@@ -75,20 +59,20 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 	}
 
 	// if material is not fully opaque
-	if material.o < 1.0 && depth < reflection_depth {
+	if material.kt.lightness() > 0 && depth < reflection_depth {
+		// scale accum light by the amount of light that is not refracted
+		accum.scale(1 - material.kt.lightness())
+
 		// compute snell's law variables
-		to_n := material.kt
+		to_n := material.n_index
 		n_index := from_n / to_n
 		c1 := ray.d.negate().dot(n)
-		mut c2 := 0.0
-		if square(n_index) * (1 - square(c1)) < 1 {
-			c2 = sqrt(1 - square(n_index) * (1 - square(c1)))
-		}
+		c2 := sqrt(1 - square(n_index) * (1 - square(c1)))
 		t := (ray.d.negate().scale(n_index) - n.scale(n_index * c1 + c2)).as_direction()
 
 		kt_ray := intersection.o().ray_along_direction(t)
 
-		// compute reflection/refraction ray using the Fresnel equations
+		// compute reflection/refraction ratio using the Fresnel equations
 		cos_theta1 := ray.d.negate().dot(n)
 		cos_theta2 := t.negate().dot(n)
 		fr_par := square((to_n * cos_theta1 - from_n * cos_theta2) / (to_n * cos_theta1 +
@@ -96,7 +80,7 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 		fr_per := square((from_n * cos_theta2 - to_n * cos_theta1) / (from_n * cos_theta2 +
 			to_n * cos_theta1))
 		fr := 0.5 * (fr_par + fr_per)
-		ft := 1 - fr
+		ft := 1.0 - fr
 
 		// scale and add refraction and reflection color values to accum
 		accum += irradiance(kt_ray, scene, depth + 1, to_n).scale(ft) + reflected_color.scale(fr)

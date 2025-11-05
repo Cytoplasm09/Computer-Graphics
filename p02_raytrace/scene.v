@@ -102,12 +102,12 @@ pub:
 	/************************************************************************
      * `Color`s below are really capturing the ratio of `Light` reflected
      ************************************************************************/
-	kd Color = Color.white() // diffuse / ambient ("color" of object)
-	ks Color = Color.black() // specular (how "shiny" is object)
-	n  f64   = 10.0 // glossiness (sharpness of specular lobe, small:rough, large:glossy)
-	kr Color = Color.black() // reflection (0:no reflection, 1:perfect mirror)
-	o  f64   = 1.0 // opacity (0: clear, 1: fully opaque)
-	kt f64   = 1.0 // index of refraction (how much the light bends as it goes through object)
+	kd      Color = Color.white() // diffuse / ambient ("color" of object)
+	ks      Color = Color.black() // specular (how "shiny" is object)
+	n       f64   = 10.0 // glossiness (sharpness of specular lobe, small:rough, large:glossy)
+	kr      Color = Color.black() // reflection (0:no reflection, 1:perfect mirror)
+	kt      Color = Color.black() // refraction (0:no light goes through, 1:all light goes through)
+	n_index f64   = 1.0 // index of refraction (how much the light bends as it goes through object)
 
 	/**********************************************************************
      * the following fields make specifying `Color`s in JSON a bit easier
@@ -118,6 +118,7 @@ pub:
 	kd_name string // diffuse (`kd`) "color" by name
 	ks_name string // specular (`ks`) "color" by name
 	kr_name string // reflection (`kr`) "color" by name
+	kt_name string // refraction ('kt') "color" by name
 }
 
 /************************************************************************************
@@ -139,7 +140,6 @@ fn (scene Scene) update_struct_after_load() Scene {
 
 	return Scene{
 		...updated_scene // use updated fields
-		// override updated fields, but fall back to `Color` if name does not exists
 		background_light: Color.from_name_fallback(scene.background_light_name, updated_scene.background_light)
 		ambient_light:    Color.from_name_fallback(scene.ambient_light_name, updated_scene.ambient_light)
 	}
@@ -152,10 +152,10 @@ fn (material Material) update_struct_after_load() Material {
 
 	return Material{
 		...updated_material // use updated fields
-		// override updated fields, but fall back to `Color` if name does not exists
 		kd: Color.from_name_fallback(material.kd_name, updated_material.kd)
 		ks: Color.from_name_fallback(material.ks_name, updated_material.ks)
 		kr: Color.from_name_fallback(material.kr_name, updated_material.kr)
+		kt: Color.from_name_fallback(material.kt_name, updated_material.kt)
 	}
 }
 
