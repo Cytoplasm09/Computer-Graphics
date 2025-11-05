@@ -8,7 +8,7 @@ import math { max, sqrt, square }
 const reflection_depth = 5
 
 // Computes irradiance (as `Color`) from scene along ray
-fn irradiance(ray Ray, scene Scene, depth int, from_n f64, debug bool) Color {
+fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 	/*
         get scene intersection
         if not hit, return scene's background light intensity
@@ -71,7 +71,7 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64, debug bool) Color {
 		kr_ray := intersection.o().ray_along_direction(kr_d)
 
 		// accumulate reflected light (recursive call) scaled by material reflection
-		reflected_color = material.kr * irradiance(kr_ray, scene, depth + 1, from_n, false)
+		reflected_color = material.kr * irradiance(kr_ray, scene, depth + 1, from_n)
 	}
 
 	// if material is not fully opaque
@@ -86,13 +86,6 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64, debug bool) Color {
 		}
 		t := (ray.d.negate().scale(n_index) - n.scale(n_index * c1 + c2)).as_direction()
 
-		if debug {
-			println('n:  ' + n.str())
-			println('c1: ' + c1.str())
-			println('c2: ' + c2.str())
-			println('t:  ' + t.str())
-		}
-
 		kt_ray := intersection.o().ray_along_direction(t)
 
 		// compute reflection/refraction ray using the Fresnel equations
@@ -105,14 +98,7 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64, debug bool) Color {
 		fr := 0.5 * (fr_par + fr_per)
 		ft := 1 - fr
 
-		if debug {
-			println('angle 1: ' + cos_theta1.str())
-			println('angle 2: ' + cos_theta2.str())
-			println('fr: ' + fr.str())
-			println('ft: ' + ft.str())
-		}
-
-		accum += irradiance(kt_ray, scene, depth, to_n, false).scale(ft) + reflected_color.scale(fr)
+		accum += irradiance(kt_ray, scene, depth, to_n).scale(ft) + reflected_color.scale(fr)
 	} else {
 		accum += reflected_color
 	}

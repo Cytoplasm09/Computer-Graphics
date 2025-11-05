@@ -6,40 +6,41 @@ import gfx.colors { Color }
 import math { sqrt }
 import runtime
 
-struct SharedImage {
-mut:
-	image Image
-}
-
 // Computes image of scene using basic Whitted raytracer.
 fn raytrace_image(scene Scene) Image {
-	shared image := SharedImage{Image.new(scene.camera.resolution)}
+	shared image := Image.new(scene.camera.resolution)
 
-	// get the number of available threads
-	cpus := int(f64(runtime.nr_cpus()) * 0.70)
+	// get the number of available threads (only uses 80% of available threads)
+	cpus := int(f64(runtime.nr_cpus()) * 0.80)
 
 	// spawn threads and render part of image
+	mut threads := []thread{}
 	for i in 0 .. cpus {
-		spawn thread_renderer(shared image, scene, i)
+		threads << spawn thread_renderer(shared image, scene, i, cpus)
 	}
 
-	return image.image
+	// wait until all threads are done
+	threads.wait()
+
+	lock image {
+		return image.as_image4().as_image()
+	}
 }
 
-fn thread_renderer(shared finalImage SharedImage, scene Scene, threadNum int) {
-	mut image := Image.new(scene.camera.resolution)
-
+fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThread int) {
 	cam := scene.camera
 	res := cam.resolution
 	frame := cam.frame
 
-	// number of samples
+	mut image := Image.new(res)
+
+	// number of samples (used for antialiasing)
 	s := int(sqrt(cam.samples))
 
 	for y in 0 .. res.height {
 		for x in 0 .. res.width {
 			// only raytrace this thread's pixels
-			if (x + y) % threadNum != 0 {
+			if (x + y) % numThread != threadNum {
 				continue
 			}
 
@@ -56,11 +57,7 @@ fn thread_renderer(shared finalImage SharedImage, scene Scene, threadNum int) {
 					ray := Ray.through_point(frame.o, frame.l2w_point(q))
 
 					// accumulate raytraced color
-					if x == 96 && y == 235 {
-						accum += irradiance(ray, scene, 0, 1.0, true)
-					} else {
-						accum += irradiance(ray, scene, 0, 1.0, false)
-					}
+					accum += irradiance(ray, scene, 0, 1.0)
 				}
 			}
 			// set pixel to average of accum color (scale by total number of samples)
@@ -68,15 +65,17 @@ fn thread_renderer(shared finalImage SharedImage, scene Scene, threadNum int) {
 		}
 	}
 
-	lock finalImage {
-		for y in 0 .. image.height() {
-			for x in 0 .. image.width() {
-				// only copy over this thread's pixels
-				if (x + y) % threadNum != 0 {
-					continue
-				}
+	// copy the rendered pixels to the final image
+	for y in 0 .. image.height() {
+		for x in 0 .. image.width() {
+			// only copy over this thread's pixels
+			if (x + y) % numThread != threadNum {
+				continue
+			}
 
-				finalImage.image.set_xy(x, y, image.get_xy(x, y))
+			// lock the final image and copy over the color value
+			lock finalImage {
+				finalImage.set_xy(x, y, image.get_xy(x, y))
 			}
 		}
 	}
