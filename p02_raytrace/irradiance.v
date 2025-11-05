@@ -83,7 +83,8 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 		ft := 1.0 - fr
 
 		// scale and add refraction and reflection color values to accum
-		accum += irradiance(kt_ray, scene, depth + 1, to_n).scale(ft) + reflected_color.scale(fr)
+		accum += material.kt * irradiance(kt_ray, scene, depth + 1, to_n).scale(ft) +
+			reflected_color.scale(fr)
 	} else {
 		accum += reflected_color
 	}
