@@ -1,38 +1,47 @@
 module main
 
 import gfx.images { Image }
-import gfx.maths { Point, Ray }
+import gfx.maths { Point, Point2i, Ray }
 import gfx.colors { Color }
-import math { sqrt }
+import math { floor, sqrt }
 import runtime
-import time
+import x
 
 // Computes image of scene using basic Whitted raytracer.
 fn raytrace_image(scene Scene) Image {
 	shared image := Image.new(scene.camera.resolution)
 
 	// get the number of available threads (only uses 80% of available threads)
-	cpus := int(f64(runtime.nr_cpus()) * 0.80)
+	cpus := int(f64(runtime.nr_cpus()) * 0.90)
+	println('num of threads: ' + cpus.str())
+
+	// calculate number of chunks in each dimensions using the factors of the cpu count
+	num_x_chunks, num_y_chunks := find_closest_factors(cpus)
+	// calculate pixels per chunk
+	x_ppc := image.size.width / num_x_chunks
+	y_ppc := image.size.height / num_y_chunks
 
 	// spawn threads and render part of image
 	mut threads := []thread{}
 
-	elapsed_time := time.new_stopwatch()
-
-	for i in 0 .. cpus {
-		threads << spawn thread_renderer(shared image, scene, i, cpus)
+	// spawn a thread for each chunk
+	for x in 0 .. num_x_chunks {
+		for y in 0 .. num_y_chunks {
+			start := Point2i{x_ppc * x, y_ppc * y}
+			end := Point2i{x_ppc * (x + 1), y_ppc * (y + 1)}
+			threads << spawn thread_renderer(shared image, scene, start, end)
+		}
 	}
 
 	// wait until all threads are done
 	threads.wait()
 
 	lock image {
-		println('elapsed time: ' + elapsed_time.elapsed().str())
 		return image.as_image4().as_image()
 	}
 }
 
-fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThread int) {
+fn thread_renderer(shared finalImage Image, scene Scene, start Point2i, end Point2i) {
 	cam := scene.camera
 	res := cam.resolution
 	frame := cam.frame
@@ -42,13 +51,8 @@ fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThrea
 	// number of samples (used for antialiasing)
 	s := int(sqrt(cam.samples))
 
-	for y in 0 .. res.height {
-		for x in 0 .. res.width {
-			// only raytrace this thread's pixels
-			if (x + y) % numThread != threadNum {
-				continue
-			}
-
+	for y in start.y .. end.y {
+		for x in start.x .. end.x {
 			mut accum := Color.black()
 
 			for sx in 0 .. s {
@@ -70,17 +74,25 @@ fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThrea
 		}
 	}
 
-	for y in 0 .. image.height() {
-		for x in 0 .. image.width() {
-			// only copy over this thread's pixels
-			if (x + y) % numThread != threadNum {
-				continue
-			}
-
-			// lock the final image and copy over the color value
-			lock finalImage {
+	// lock the final image and copy over the color values
+	lock finalImage {
+		for y in start.y .. end.y {
+			for x in start.x .. end.x {
 				finalImage.set_xy(x, y, image.get_xy(x, y))
 			}
 		}
 	}
+}
+
+// finds the factors of a number that are the closest to each other
+fn find_closest_factors(n int) (int, int) {
+	mut a := int(floor(sqrt(n)))
+	for a > 1 {
+		if n % a == 0 {
+			break
+		}
+		a--
+	}
+	b := n / a
+	return a, b
 }
