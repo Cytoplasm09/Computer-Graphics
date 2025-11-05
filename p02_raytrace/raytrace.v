@@ -5,6 +5,7 @@ import gfx.maths { Point, Ray }
 import gfx.colors { Color }
 import math { sqrt }
 import runtime
+import time
 
 // Computes image of scene using basic Whitted raytracer.
 fn raytrace_image(scene Scene) Image {
@@ -15,19 +16,28 @@ fn raytrace_image(scene Scene) Image {
 
 	// spawn threads and render part of image
 	mut threads := []thread{}
-	for i in 0 .. cpus {
-		threads << spawn thread_renderer(shared image, scene, i, cpus)
+
+	mut start_x := 0
+	mut end_x := 0
+
+	elapsed_time := time.new_stopwatch()
+
+	for i in 1 .. cpus + 1 {
+		end_x = int(f64(scene.camera.resolution.width) / f64(cpus) * i)
+		threads << spawn thread_renderer(shared image, scene, start_x, end_x)
+		start_x = end_x
 	}
 
 	// wait until all threads are done
 	threads.wait()
 
 	lock image {
+		println('elapsed time: ' + elapsed_time.elapsed().str())
 		return image.as_image4().as_image()
 	}
 }
 
-fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThread int) {
+fn thread_renderer(shared finalImage Image, scene Scene, start_x int, end_x int) {
 	cam := scene.camera
 	res := cam.resolution
 	frame := cam.frame
@@ -38,12 +48,7 @@ fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThrea
 	s := int(sqrt(cam.samples))
 
 	for y in 0 .. res.height {
-		for x in 0 .. res.width {
-			// only raytrace this thread's pixels
-			if (x + y) % numThread != threadNum {
-				continue
-			}
-
+		for x in start_x .. end_x {
 			mut accum := Color.black()
 
 			for sx in 0 .. s {
@@ -67,12 +72,7 @@ fn thread_renderer(shared finalImage Image, scene Scene, threadNum int, numThrea
 
 	// copy the rendered pixels to the final image
 	for y in 0 .. image.height() {
-		for x in 0 .. image.width() {
-			// only copy over this thread's pixels
-			if (x + y) % numThread != threadNum {
-				continue
-			}
-
+		for x in start_x .. end_x {
 			// lock the final image and copy over the color value
 			lock finalImage {
 				finalImage.set_xy(x, y, image.get_xy(x, y))
