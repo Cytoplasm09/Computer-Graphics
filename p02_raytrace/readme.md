@@ -11,3 +11,10 @@ Demonstrate your Elective / Extra Credit with a good demo that showcases your fe
 
 See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to see how to include math, images, code, etc. in your submission.
 
+
+
+Time it took to render with columns: 
+2:04
+Time it took to render with modulus partitioning: 
+2:08
+2:02

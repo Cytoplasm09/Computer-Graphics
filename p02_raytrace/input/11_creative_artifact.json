@@ -1,0 +1,59 @@
+{
+  "comment": "two opposing reflective rays, with a glass sphere in between",
+  "ambient_light_name": "#404040",
+  "camera": {
+    "frame": {
+      "eye":    {"x":0.0, "y":0.4, "z":4.0},
+      "target": {"x":0.0, "y":0.0, "z":0.0},
+      "up":     {"x":0.0, "y":1.0, "z":0.0}
+    },
+    "samples": 1
+  },
+  "surfaces": [
+    {
+      "comment": "left plane",
+      "shape": "plane",
+      "frame": {
+        "o": {"x":-2.0, "y":3.0, "z": 0.0},
+        "x": {"x":0.0, "y": 1.0, "z": 0.0},
+        "y": {"x":1.0, "y": 0.0, "z": 1.0},
+        "z": {"x":0.0, "y": 1.0, "z": 0.0}
+      },
+      "material": {
+        "kd_name": "tu_iron",
+        "kr_name": "midgray"
+      }
+    },
+    {
+      "comment": "right plane",
+      "shape": "plane",
+      "frame": {
+        "o": {"x":2.0, "y": 0.0, "z": 0.0},
+        "x": {"x":0.0, "y": 1.0, "z": 0.0},
+        "y": {"x":1.0, "y": 0.0, "z": 1.0},
+        "z": {"x":0.0, "y": 1.0, "z": 0.0}
+      },
+      "material": {
+        "kd_name": "tu_iron",
+        "kr_name": "midgray"
+      }
+    },
+    {
+      "comment": "glass sphere in between",
+      "size": 0.75,
+      "frame": { "o": {"x":0,"y":0.25,"z":1.5} },
+      "material": {
+        "kd_name": "black",
+        "ks_name": "black",
+        "kr_name": "lightgray",
+        "n": 100,
+        "o": 0,
+        "kt": 2.35
+      }
+    }
+  ],
+  "lights": [
+    { "frame": { "o": {"x":2,"y":12,"z":2} }, "kl": {"r":80,"g":80,"b":80} },
+    { "frame": { "o": {"x":-4,"y":10,"z":5} }, "kl": {"r":50,"g":50,"b":50} }
+  ]
+}

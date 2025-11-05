@@ -49,7 +49,7 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 		// check to see if light has clear line of sight (this creates shadows)
 		shadow_intersect := intersect_scene(lr_ray, scene)
 		light_distance := intersection.o().distance_to(light.o())
-		if shadow_intersect.hit() && shadow_intersect.distance < light_distance {
+		if shadow_intersect.hit() && shadow_intersect.distance < light_distance - math.epsilon {
 			v -= shadow_intersect.material.o
 		}
 
@@ -75,7 +75,7 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 	}
 
 	// if material is not fully opaque
-	if material.o < 1.0 {
+	if material.o < 1.0 && depth < reflection_depth {
 		// compute snell's law variables
 		to_n := material.kt
 		n_index := from_n / to_n
@@ -98,7 +98,7 @@ fn irradiance(ray Ray, scene Scene, depth int, from_n f64) Color {
 		fr := 0.5 * (fr_par + fr_per)
 		ft := 1 - fr
 
-		accum += irradiance(kt_ray, scene, depth, to_n).scale(ft) + reflected_color.scale(fr)
+		accum += irradiance(kt_ray, scene, depth + 1, to_n).scale(ft) + reflected_color.scale(fr)
 	} else {
 		accum += reflected_color
 	}

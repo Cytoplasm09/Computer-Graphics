@@ -1,5 +1,5 @@
 {
-  "comment": "two opposing reflective and colorful planes, with a glass sphere in between",
+  "comment": "two opposing reflective and colorful planes, with a glass sphere in between and anti-aliasing",
   "ambient_light_name": "#404040",
   "camera": {
     "frame": {
@@ -7,7 +7,7 @@
       "target": {"x":0.0, "y":0.0, "z":0.0},
       "up":     {"x":0.0, "y":1.0, "z":0.0}
     },
-    "samples": 1
+    "samples": 9
   },
   "surfaces": [
     {
