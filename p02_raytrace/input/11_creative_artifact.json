@@ -7,7 +7,7 @@
       "target": {"x":0.0, "y":0.0, "z":0.0},
       "up":     {"x":0.0, "y":1.0, "z":0.0}
     },
-    "samples": 1
+    "samples": 9
   },
   "surfaces": [
     {
@@ -77,7 +77,7 @@
     {
       "comment": "left upper glass sphere",
       "size": 0.75,
-      "frame": { "o": {"x":-3,"y":3,"z":-5} },
+      "frame": { "o": {"x":-3,"y":2.9,"z":-5} },
       "material": {
         "kt_name": "white",
         "n_index": 2.35
@@ -86,7 +86,7 @@
     {
       "comment": "left upper smaller magenta sphere inside glass sphere",
       "size": 0.25,
-      "frame": { "o": {"x":-3,"y":3,"z":-5} },
+      "frame": { "o": {"x":-3,"y":2.9,"z":-5} },
       "material": {
         "kd_name": "magenta",
         "kr_name": "black",
