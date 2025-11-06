@@ -11,21 +11,20 @@
   },
   "surfaces": [
     {
-      "comment": "left plane",
+      "comment": "top plane",
       "shape": "plane",
       "frame": {
-        "o": {"x":-2.0, "y":3.0, "z": 0.0},
+        "o": {"x":-2.0, "y":5.0, "z": 0.0},
         "x": {"x":0.0, "y": 1.0, "z": 0.0},
         "y": {"x":1.0, "y": 0.0, "z": 1.0},
         "z": {"x":0.0, "y": 1.0, "z": 0.0}
       },
       "material": {
-        "kd_name": "tu_iron",
-        "kr_name": "midgray"
+        "kd_name": "tu_plunge"
       }
     },
     {
-      "comment": "right plane",
+      "comment": "bottom plane",
       "shape": "plane",
       "frame": {
         "o": {"x":2.0, "y": 0.0, "z": 0.0},
@@ -34,26 +33,109 @@
         "z": {"x":0.0, "y": 1.0, "z": 0.0}
       },
       "material": {
-        "kd_name": "tu_iron",
+        "kd_name": "cyan",
         "kr_name": "midgray"
       }
     },
     {
-      "comment": "glass sphere in between",
+      "comment": "middle sphere",
       "size": 0.75,
       "frame": { "o": {"x":0,"y":0.25,"z":1.5} },
       "material": {
-        "kd_name": "black",
-        "ks_name": "black",
-        "kr_name": "lightgray",
-        "n": 100,
-        "o": 0,
-        "kt": 2.35
+        "kt_name": "white",
+        "n_index": 2.35
+      }
+    },
+    {
+      "comment": "middle smaller green sphere inside glass sphere",
+      "size": 0.2,
+      "frame": { "o": {"x":0,"y":0.25,"z":1.5} },
+      "material": {
+        "kd_name": "green",
+        "kt_name": "black"
+      }
+    },
+    {
+      "comment": "left glass sphere",
+      "size": 0.73,
+      "frame": { "o": {"x":-2.7,"y":0.25,"z":-5} },
+      "material": {
+        "kr_name": "white",
+        "kt_name": "white",
+        "n_index": 2.35
+      }
+    },
+    {
+      "comment": "left smaller purple sphere inside glass sphere",
+      "size": 0.2,
+      "frame": { "o": {"x":-2.7,"y":0.25,"z":-5} },
+      "material": {
+        "kd_name": "tu_purple",
+        "kt_name": "black"
+      }
+    },
+    {
+      "comment": "left upper glass sphere",
+      "size": 0.75,
+      "frame": { "o": {"x":-3,"y":3,"z":-5} },
+      "material": {
+        "kt_name": "white",
+        "n_index": 2.35
+      }
+    },
+    {
+      "comment": "left upper smaller magenta sphere inside glass sphere",
+      "size": 0.25,
+      "frame": { "o": {"x":-3,"y":3,"z":-5} },
+      "material": {
+        "kd_name": "magenta",
+        "kr_name": "black",
+        "kt_name": "black"
+      }
+    },
+    {
+      "comment": "right glass sphere",
+      "size": 0.63,
+      "frame": { "o": {"x":3,"y":2.2,"z":-5} },
+      "material": {
+        "kt_name": "white",
+        "n_index": 2.35
+      }
+    },
+    {
+      "comment": "right smaller yellow sphere inside glass sphere",
+      "size": 0.2,
+      "frame": { "o": {"x":3,"y":2.2,"z":-5} },
+      "material": {
+        "kd_name": "yellow",
+        "kr_name": "black",
+        "kt_name": "black"
+      }
+    },
+    {
+      "comment": "right lower glass sphere",
+      "size": 0.63,
+      "frame": { "o": {"x":2.4,"y":-0.1,"z":-3.4} },
+      "material": {
+        "kt_name": "white",
+        "n_index": 2.35
+      }
+    },
+    {
+      "comment": "right lower smaller red sphere inside glass sphere",
+      "size": 0.26,
+      "frame": { "o": {"x":2.4,"y":-0.1,"z":-3.4} },
+      "material": {
+        "kd_name": "red",
+        "kr_name": "black",
+        "kt_name": "black"
       }
     }
   ],
   "lights": [
-    { "frame": { "o": {"x":2,"y":12,"z":2} }, "kl": {"r":80,"g":80,"b":80} },
-    { "frame": { "o": {"x":-4,"y":10,"z":5} }, "kl": {"r":50,"g":50,"b":50} }
+    { "frame": { "o": {"x":0,"y":15,"z":0} }, "kl": {"r":30,"g":30,"b":90} },
+    { "frame": { "o": {"x":0,"y":2,"z":-16} }, "kl": {"r":30,"g":90,"b":30} },
+    { "frame": { "o": {"x":0,"y":3,"z":8} }, "kl": {"r":10,"g":10,"b":10} }
+
   ]
 }
