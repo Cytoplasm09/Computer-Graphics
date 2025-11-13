@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -Wall -g
+CFLAGS = -Wall -O0
 SRC = main.cpp
 OBJ = *.h
 TARGET = pathtrace
