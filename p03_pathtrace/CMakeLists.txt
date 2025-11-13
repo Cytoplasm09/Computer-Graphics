@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 4.0)
+project(.)
+
+set(CMAKE_CXX_STANDARD 14)
+
+include_directories(.)
+
+add_executable(p03_pathtrace
+        color.h
+        vec3.h
+        main.cpp
+        ray.h)
