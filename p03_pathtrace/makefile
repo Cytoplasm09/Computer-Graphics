@@ -1,11 +1,11 @@
 CC = g++
 CFLAGS = -Wall -g
-SRC = *.cpp
+SRC = main.cpp
 OBJ = *.h
 TARGET = pathtrace
 
 run: $(TARGET)
-	./pathtrace > output/image.ppm
+	cd output && ./$(TARGET) > image.ppm
 
 $(TARGET): $(OBJ) output
 	$(CC) $(CFLAGS) -o output/$@ $(SRC) $(OBJ)
