@@ -5,10 +5,13 @@ OBJ = *.h
 TARGET = pathtrace
 
 run: $(TARGET)
-	./pathtrace > image.ppm
+	./pathtrace > output/image.ppm
 
-$(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $(SRC) $(OBJ)
+$(TARGET): $(OBJ) output
+	$(CC) $(CFLAGS) -o output/$@ $(SRC) $(OBJ)
+
+output:
+	mkdir output
 
 clean:
 	rm -f $(TARGET)
