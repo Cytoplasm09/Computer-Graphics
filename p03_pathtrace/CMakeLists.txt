@@ -9,4 +9,10 @@ add_executable(p03_pathtrace
         color.h
         vec3.h
         main.cpp
-        ray.h)
+        ray.h
+        hittable.h
+        sphere.h
+        hittable_list.h
+        pathtrace.h
+        interval.h
+        camera.h)
