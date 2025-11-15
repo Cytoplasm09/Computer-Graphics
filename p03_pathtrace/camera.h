@@ -15,10 +15,13 @@ public:
     int samples_per_pixel = 10;  // Count of random samples for each pixel
     int max_depth = 10;          // Maximum number of ray bounces into scene
 
-    double vfov = 360;                  // Vertical field of view
+    double vfov = 90;                  // Vertical field of view
     point3 look_from = point3(0,0,0);   // Point camera is looking from
     point3 look_at = point3(0,0,-1);    // Point camera is looking at
     vec3 vup = vec3(0,1,0);             // Camera-relative "up" direction
+
+    double defocus_angle = 0;       // Variation angle of rays through each pixel
+    double focus_dist = 10;         // Distance from camera look_from point to plane of perfect focus
 
     void render(const hittable& world) {
         initialize();
@@ -26,13 +29,13 @@ public:
         std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
 
         for (int y = 0; y < image_height; y++) {
-            std::clog << "\rScanlines remaining: " << image_height - y - 1 << ' ' << std::flush;
+            std::clog << "\rScanlines remaining: " << image_height - y << ' ' << std::flush;
             for (int x = 0; x < image_width; x++) {
                 color pixel_color(0, 0, 0);
                 for (int sample = 0; sample < samples_per_pixel; sample++) {
                     ray r = get_ray(x, y);
                     pixel_color += ray_color(r, max_depth, world);
-                };
+                }
                 write_color(std::cout, pixel_samples_scale * pixel_color);
             }
         }
@@ -42,17 +45,19 @@ public:
 
 private:
     int image_height;           // Rendered image height
-    double pixel_samples_scale;  //Color scale factor for a sum of pixel samples
+    double pixel_samples_scale; // Color scale factor for a sum of pixel samples
     point3 center;              // Camera center
     point3 pixel00_loc;         // Location of pixel 0, 0
     vec3 pixel_delta_u;         // Offest to pixel to the right
     vec3 pixel_delta_v;         // Offest to pixel bellow
     vec3 u, v, w;               // Camera frame basis vectors
+    vec3 defocus_disk_u;        // Defocus disk horizontal radius
+    vec3 defocus_disk_v;        // Defocus disk vertical radius
 
     void initialize() {
 
         // Calculate height and make sure it is at least 1.
-        image_height = int(image_width / aspect_ratio);
+        image_height = static_cast<int>(image_width / aspect_ratio);
         image_height = (image_height < 1) ? 1 : image_height;
 
         pixel_samples_scale = 1.0 / samples_per_pixel;
@@ -60,11 +65,10 @@ private:
         center = look_from;
 
         // Determine veiwport dimensions
-        auto focal_length = (look_from - look_at).length();
         auto theta = degrees_to_radians(vfov);
         auto h = tan(theta / 2);
-        auto viewport_height = 2.0 * h * focal_length;
-        auto viewport_width = viewport_height * (double(image_width) / image_height);
+        auto viewport_height = 2 * h * focus_dist;
+        auto viewport_width = viewport_height * (static_cast<double>(image_width) / image_height);
 
         // Calculate the u, v, w unit basis vectors from the camera coordiante frame
         w = unit_vector(look_from - look_at);
@@ -72,40 +76,52 @@ private:
         v = cross(w, u);
 
         // Calculate viewport vectors
-        auto viewport_u = viewport_width * u;       // Vector across the viewport horizontal edge
-        auto viewport_v = viewport_height * -v;     // Vector down the viewport vertical edge
+        vec3 viewport_u = viewport_width * u;       // Vector across the viewport horizontal edge
+        vec3 viewport_v = viewport_height * -v;     // Vector down the viewport vertical edge
 
         // Calculate delta vectors for each pixel
         pixel_delta_u = viewport_u / image_width;
         pixel_delta_v = viewport_v / image_height;
 
         // Calculate the location of the upper left pixel
-        auto viewport_upper_left = center - (focal_length * w) - viewport_u/2 - viewport_v/2;
+        auto viewport_upper_left = center - (focus_dist * w) - viewport_u/2 - viewport_v/2;
         pixel00_loc = viewport_upper_left + (pixel_delta_u + pixel_delta_v) * 0.5;
+
+        // Calculate the camera defocus disk basis vectors
+        auto defocus_radius = focus_dist * tan(degrees_to_radians(defocus_angle/2));
+        defocus_disk_u = u * defocus_radius;
+        defocus_disk_v = v * defocus_radius;
 
     }
 
-    ray get_ray(int i, int j) {
-        // Construct a camera ray originating from the origin and directed at randomly sampled
-        // point around the pixel location i, j.
+    ray get_ray(const int i, const int j) const {
+        // Construct a camera ray originating from the defocus disk and directed at randomly
+        // sampled point around the pixel location i, j.
 
-        auto offset = sample_square();
-        auto pixel_sample = pixel00_loc
+        const auto offset = sample_square();
+        const auto pixel_sample = pixel00_loc
             + ((i + offset.x()) * pixel_delta_u)
             + ((j + offset.y()) * pixel_delta_v);
 
         // find ray direction
-        auto ray_direction = pixel_sample - center;
+        const auto ray_origin = (defocus_angle <= 0) ? center : defocus_disk_sample();
+        const auto ray_direction = pixel_sample - ray_origin;
 
-        return ray(center, ray_direction);
+        return {ray_origin, ray_direction};
     }
 
-    vec3 sample_square() const {
+    static vec3 sample_square() {
         // Returns the vector to a random point in the [-.5, -.5]-]+.5,+.5] unit square
-        return vec3(random_double() - 0.5, random_double() - 0.5 ,0);
+        return {random_double() - 0.5, random_double() - 0.5 ,0};
     }
 
-    color ray_color(const ray& r, int depth, const hittable& world) {
+    point3 defocus_disk_sample() const {
+        // Returns a random point in the camera defocus disk
+        auto p = random_in_unit_disk();
+        return center + (p[0] * defocus_disk_u) + (p[1] * defocus_disk_v);
+    }
+
+    static color ray_color(const ray& r, const int depth, const hittable& world) {
         // Check to see if we have exceeded ray bounce limit
         if (depth <= 0) return {0, 0, 0};
 
@@ -121,7 +137,7 @@ private:
         }
 
         // blue gradiant background
-        vec3 unit_direction = unit_vector(r.direction());
+        const vec3 unit_direction = unit_vector(r.direction());
         const double a = 0.5*(unit_direction.y() + 1.0);
         return color(1.0, 1.0, 1.0)*(1.0-a) + color(0.5, 0.7, 1.0)*a;
     }
