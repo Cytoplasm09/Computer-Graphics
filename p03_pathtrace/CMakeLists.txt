@@ -15,4 +15,5 @@ add_executable(p03_pathtrace
         hittable_list.h
         pathtrace.h
         interval.h
-        camera.h)
+        camera.h
+        material.h)
