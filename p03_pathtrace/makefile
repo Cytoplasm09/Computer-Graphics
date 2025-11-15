@@ -8,7 +8,7 @@ run: $(TARGET)
 	cd output && ./$(TARGET) > image.ppm
 
 $(TARGET): $(OBJ) output
-	$(CC) $(CFLAGS) -o output/$@ $(SRC) $(OBJ)
+	$(CC) $(CFLAGS) -o output/$@ $(SRC)
 
 output:
 	mkdir output

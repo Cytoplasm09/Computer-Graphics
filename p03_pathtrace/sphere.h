@@ -6,7 +6,6 @@
 #define SPHERE_H
 
 #include "hittable.h"
-#include "interval.h"
 
 class sphere : public hittable {
 public:
