@@ -33,19 +33,17 @@ public:
         // figure out how many threads can be used
         int num_of_threads = std::thread::hardware_concurrency() * 0.9;
 
-        std::vector<std::thread> thread_list;     // list of threads
-        std::mutex mutex;                         // mutex to lock and unlock image for writing
+        std::vector<std::thread> thread_list;           // list of threads
+        std::mutex mutex;                               // mutex to lock and unlock image for writing
+        int progress = image_height * num_of_threads;   // int from 0-100 showing the progress
 
         // create each thread and render its pixels
         for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
-            thread_list.emplace_back(&camera::thread_renderer, this, std::ref(mutex), &world, thread_num, num_of_threads);
+            thread_list.emplace_back(&camera::thread_renderer, this, std::ref(mutex), &world, thread_num, num_of_threads, std::ref(progress));
         }
 
         // wait for all threads to finish
-        for (auto &t : thread_list) {
-            if (t.joinable()) t.join();
-            std::clog << "Thread" << t.get_id() << "finished rendering " << std::flush;
-        }
+        for (auto &t : thread_list) if (t.joinable()) t.join();
 
         // print out colors to std::out
         std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
@@ -109,9 +107,11 @@ private:
 
     }
 
-    void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads) {
+    void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads, int& progress) {
+        auto tmp_img = image;
+
+        // raytrace its pixels and save to a temporary image
         for (int y = 0; y < image_height; y++) {
-            //std::clog << "\033[" << thread << ";0f" << "Thread " << thread << " scanlines remaining: " << image_height - y << '\n' << std::flush << "\033[0;0f";
             for (int x = 0; x < image_width; x++) {
 
                 // only render interlaced pixels
@@ -122,13 +122,21 @@ private:
                     ray r = get_ray(x, y);
                     pixel_color += ray_color(r, max_depth, *world);
                 }
+                tmp_img[image_width * y + x] = pixel_samples_scale * pixel_color;
+            }
+            std::clog << "\rScanlines remaining: " << --progress << std::flush;
+        }
 
-                // write to buffer
-                mutex.lock();
-                image[image_width * y + x] = pixel_samples_scale * pixel_color;
-                mutex.unlock();
+        // write to buffer
+        mutex.lock();
+        for (int y = 0; y < image_height; y++) {
+            for (int x = 0; x < image_width; x++) {
+                // only write this thread's pixels
+                if ((y + x) % num_of_threads != thread) {continue;}
+                image[image_width * y + x] = tmp_img[image_width * y + x];
             }
         }
+        mutex.unlock();
     }
 
     ray get_ray(const int i, const int j) const {
