@@ -5,6 +5,10 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
+#include <mutex>
+#include <thread>
+#include <vector>
+
 #include "hittable.h"
 #include "material.h"
 
@@ -26,24 +30,29 @@ public:
     void render(const hittable& world) {
         initialize();
 
-        std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
+        // figure out how many threads can be used
+        int num_of_threads = std::thread::hardware_concurrency() * 0.9;
 
-        for (int y = 0; y < image_height; y++) {
-            std::clog << "\rScanlines remaining: " << image_height - y << ' ' << std::flush;
-            for (int x = 0; x < image_width; x++) {
-                color pixel_color(0, 0, 0);
-                for (int sample = 0; sample < samples_per_pixel; sample++) {
-                    ray r = get_ray(x, y);
-                    pixel_color += ray_color(r, max_depth, world);
-                }
-                write_color(std::cout, pixel_samples_scale * pixel_color);
-            }
+        std::vector<std::thread> thread_list;     // list of threads
+        std::mutex mutex;                         // mutex to lock and unlock image for writing
+
+        // create each thread and render its pixels
+        for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
+            thread_list.emplace_back(&camera::thread_renderer, this, std::ref(mutex), &world, thread_num, num_of_threads);
         }
+
+        // wait for all threads to finish
+        for (auto &t : thread_list) if (t.joinable()) t.join();
+
+        // print out colors to std::out
+        std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
+        for (auto color : image) write_color(std::cout, color);
 
         std::clog << "\rDone.                      \n";
     }
 
 private:
+    std::vector<color> image;   // Image array
     int image_height;           // Rendered image height
     double pixel_samples_scale; // Color scale factor for a sum of pixel samples
     point3 center;              // Camera center
@@ -59,6 +68,9 @@ private:
         // Calculate height and make sure it is at least 1.
         image_height = static_cast<int>(image_width / aspect_ratio);
         image_height = (image_height < 1) ? 1 : image_height;
+
+        // resize image array
+        image.resize(image_width * image_height);
 
         pixel_samples_scale = 1.0 / samples_per_pixel;
 
@@ -92,6 +104,28 @@ private:
         defocus_disk_u = u * defocus_radius;
         defocus_disk_v = v * defocus_radius;
 
+    }
+
+    void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads) {
+        for (int y = 0; y < image_height; y++) {
+            //std::clog << "\033[" << thread << ";0f" << "Thread " << thread << " scanlines remaining: " << image_height - y << '\n' << std::flush << "\033[0;0f";
+            for (int x = 0; x < image_width; x++) {
+
+                // only render interlaced pixels
+                if ((y + x) % num_of_threads != thread) {continue;}
+
+                color pixel_color(0, 0, 0);
+                for (int sample = 0; sample < samples_per_pixel; sample++) {
+                    ray r = get_ray(x, y);
+                    pixel_color += ray_color(r, max_depth, *world);
+                }
+
+                // write to buffer
+                mutex.lock();
+                image[image_width * y + x] = pixel_samples_scale * pixel_color;
+                mutex.unlock();
+            }
+        }
     }
 
     ray get_ray(const int i, const int j) const {
