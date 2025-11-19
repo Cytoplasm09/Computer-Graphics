@@ -42,7 +42,10 @@ public:
         }
 
         // wait for all threads to finish
-        for (auto &t : thread_list) if (t.joinable()) t.join();
+        for (auto &t : thread_list) {
+            if (t.joinable()) t.join();
+            std::clog << "Thread" << t.get_id() << "finished rendering " << std::flush;
+        }
 
         // print out colors to std::out
         std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
@@ -140,8 +143,9 @@ private:
         // find ray direction
         const auto ray_origin = (defocus_angle <= 0) ? center : defocus_disk_sample();
         const auto ray_direction = pixel_sample - ray_origin;
+        const auto ray_time = random_double();
 
-        return {ray_origin, ray_direction};
+        return {ray_origin, ray_direction, ray_time};
     }
 
     static vec3 sample_square() {
