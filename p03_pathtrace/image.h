@@ -7,10 +7,6 @@
 
 #include <fstream>
 
-#include "color.h"
-
-using color = vec3;
-
 class image {
 public:
     // default constructor

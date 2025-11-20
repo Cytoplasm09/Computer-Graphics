@@ -5,7 +5,7 @@ OBJ = *.h
 TARGET = pathtrace
 
 run: $(TARGET)
-	cd output && ./$(TARGET) > image.ppm
+	cd output && ./$(TARGET)
 
 $(TARGET): $(OBJ) output
 	$(CC) $(CFLAGS) -o output/$@ $(SRC)

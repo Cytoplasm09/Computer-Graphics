@@ -106,7 +106,7 @@ private:
     }
 
     void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads, int& progress) {
-        auto tmp_img = image(image_width, image_height);
+        auto tmp_img = image(img);
 
         // raytrace its pixels and save to a temporary image
         for (int y = 0; y < image_height; y++) {
@@ -122,7 +122,7 @@ private:
                 }
                 tmp_img.set_xy(x, y, pixel_samples_scale * pixel_color);
             }
-            std::clog << "\rScanlines remaining: " << --progress << std::flush;
+            //std::clog << "\rScanlines remaining: " << --progress << std::flush;
         }
 
         // write to buffer
