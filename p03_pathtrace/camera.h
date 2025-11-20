@@ -39,7 +39,7 @@ public:
         int progress = image_height * num_of_threads;   // int from 0-100 showing the progress
 
         // create each thread and render its pixels
-        for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
+        for (int thread_num=0; thread_num < 1; thread_num++) {
             thread_list.emplace_back(&camera::thread_renderer, this, std::ref(mutex), &world, thread_num, num_of_threads, std::ref(progress));
         }
 
@@ -110,10 +110,7 @@ private:
 
         // raytrace its pixels and save to a temporary image
         for (int y = 0; y < image_height; y++) {
-            for (int x = 0; x < image_width; x++) {
-
-                // only render interlaced pixels
-                if ((y + x) % num_of_threads != thread) {continue;}
+            for (int x = thread; x < image_width; x+=num_of_threads) {
 
                 color pixel_color(0, 0, 0);
                 for (int sample = 0; sample < samples_per_pixel; sample++) {
@@ -128,9 +125,7 @@ private:
         // write to buffer
         mutex.lock();
         for (int y = 0; y < image_height; y++) {
-            for (int x = 0; x < image_width; x++) {
-                // only write this thread's pixels
-                if ((y + x) % num_of_threads != thread) {continue;}
+            for (int x = thread; x < image_width; x+=num_of_threads) {
                 img.set_xy(x, y, tmp_img.get_xy(x, y));
             }
         }
