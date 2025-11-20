@@ -28,11 +28,11 @@ public:
     double defocus_angle = 0;       // Variation angle of rays through each pixel
     double focus_dist = 10;         // Distance from camera look_from point to plane of perfect focus
 
-    image render(const hittable& world) {
+    image* render(const hittable& world) {
         initialize();
 
         // figure out how many threads can be used
-        int num_of_threads = std::thread::hardware_concurrency() * 0.9;
+        int num_of_threads = std::fmax(1, std::thread::hardware_concurrency() * 0.9);
 
         std::vector<std::thread> thread_list;           // list of threads
         std::mutex mutex;                               // mutex to lock and unlock image for writing
@@ -47,7 +47,7 @@ public:
         for (auto &t : thread_list) if (t.joinable()) t.join();
 
         std::clog << "\rDone.                      \n";
-        return img;
+        return &img;
     }
 
 private:
@@ -106,7 +106,7 @@ private:
     }
 
     void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads, int& progress) {
-        auto tmp_img = img;
+        auto tmp_img = image(image_width, image_height);
 
         // raytrace its pixels and save to a temporary image
         for (int y = 0; y < image_height; y++) {

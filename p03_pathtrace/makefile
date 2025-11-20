@@ -1,4 +1,4 @@
-CC = g++
+CC = g++ -g
 CFLAGS = -Wall -O0
 SRC = main.cpp
 OBJ = *.h

@@ -15,7 +15,7 @@ inline double linear_to_gamma(double linear_component) {
     return 0;
 }
 
-char write_color(const color& pixel_color) {
+void write_color(std::ostream& file, const color& pixel_color) {
     auto r = pixel_color.x();
     auto g = pixel_color.y();
     auto b = pixel_color.z();
@@ -32,7 +32,7 @@ char write_color(const color& pixel_color) {
     int bbyte = int(256 * intensity.clamp(b));
 
     // Write out the pixel color components
-    return rbyte << ' ' << gbyte << ' ' << bbyte << '\n';
+    file << rbyte << ' ' << gbyte << ' ' << bbyte << '\n';
 }
 
 #endif //COLOR_H

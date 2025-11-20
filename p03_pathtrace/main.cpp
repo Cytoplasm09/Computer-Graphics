@@ -69,6 +69,6 @@ int main() {
     cam.defocus_angle = 0.6;
     cam.focus_dist    = 10.0;
 
-    image output = cam.render(world);
-    output.write_image("image.ppm");
+    image* output = cam.render(world);
+    output->write_image("image.ppm");
 }

@@ -13,6 +13,7 @@ using color = vec3;
 
 class image {
 public:
+    // default constructor
     image() : width(0), height(0), array_size(0), array(nullptr) {};
 
     image(const int width, const int height)
@@ -22,29 +23,46 @@ public:
         array = new color[array_size];
     }
 
+    // copy constructor
+    image(const image& other) {
+        width = other.width;
+        height = other.height;
+        array_size = other.array_size;
+
+        this->array = new color[array_size];
+
+        for (int i=0; i<array_size; i++) {
+            this->array[i] = other.array[i];
+        }
+    }
+
     ~image() { delete[] array; }
 
+    // copy assigment
     image& operator=(const image& that) {
-        if (array_size != that.array_size) throw std::logic_error("images must be the same size");
+        // re-init array
+        delete[] this->array;
 
         width = that.width;
         height = that.height;
         array_size = that.array_size;
 
-        // re-init array
-        delete[] this->array;
         this->array = new color[array_size];
 
-        for (int i=0; i<array_size; i++) this->array[i] = that.array[i];
+        for (int i=0; i<array_size; i++) {
+            this->array[i] = that.array[i];
+        }
 
         return *this;
     }
 
     color get_xy(const int x, const int y) const {
+        if (x < 0 || x >= width || y < 0 || y >= height) { throw std::out_of_range("x or y is out of range"); }
         return array[width * y + x];
     }
 
-    void set_xy(const int x, const int y, const color& c) const {
+    void set_xy(const int x, const int y, const color& c) {
+        if (x < 0 || x >= width || y < 0 || y >= height) { throw std::out_of_range("x or y is out of range"); }
         array[width * y + x] = c;
     }
 
@@ -53,7 +71,7 @@ public:
 
         image_file << "P3\n" << width << ' ' << height << "\n255\n";
         for (int i = 0; i < array_size; i++) {
-            image_file << write_color(array[i]);
+            write_color(image_file, array[i]);
         }
     }
 
