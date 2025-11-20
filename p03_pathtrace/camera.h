@@ -11,6 +11,7 @@
 
 #include "hittable.h"
 #include "material.h"
+#include "image.h"
 
 class camera {
 public:
@@ -27,7 +28,7 @@ public:
     double defocus_angle = 0;       // Variation angle of rays through each pixel
     double focus_dist = 10;         // Distance from camera look_from point to plane of perfect focus
 
-    void render(const hittable& world) {
+    image render(const hittable& world) {
         initialize();
 
         // figure out how many threads can be used
@@ -45,15 +46,12 @@ public:
         // wait for all threads to finish
         for (auto &t : thread_list) if (t.joinable()) t.join();
 
-        // print out colors to std::out
-        std::cout << "P3\n" << image_width << ' ' << image_height << "\n255\n";
-        for (auto color : image) write_color(std::cout, color);
-
         std::clog << "\rDone.                      \n";
+        return img;
     }
 
 private:
-    std::vector<color> image;   // Image array
+    image img;                  // Image array
     int image_height;           // Rendered image height
     double pixel_samples_scale; // Color scale factor for a sum of pixel samples
     point3 center;              // Camera center
@@ -70,8 +68,8 @@ private:
         image_height = static_cast<int>(image_width / aspect_ratio);
         image_height = (image_height < 1) ? 1 : image_height;
 
-        // resize image array
-        image.resize(image_width * image_height);
+        // initialize image object
+        img = image(image_width, image_height);
 
         pixel_samples_scale = 1.0 / samples_per_pixel;
 
@@ -108,7 +106,7 @@ private:
     }
 
     void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads, int& progress) {
-        auto tmp_img = image;
+        auto tmp_img = img;
 
         // raytrace its pixels and save to a temporary image
         for (int y = 0; y < image_height; y++) {
@@ -122,7 +120,7 @@ private:
                     ray r = get_ray(x, y);
                     pixel_color += ray_color(r, max_depth, *world);
                 }
-                tmp_img[image_width * y + x] = pixel_samples_scale * pixel_color;
+                tmp_img.set_xy(x, y, pixel_samples_scale * pixel_color);
             }
             std::clog << "\rScanlines remaining: " << --progress << std::flush;
         }
@@ -133,7 +131,7 @@ private:
             for (int x = 0; x < image_width; x++) {
                 // only write this thread's pixels
                 if ((y + x) % num_of_threads != thread) {continue;}
-                image[image_width * y + x] = tmp_img[image_width * y + x];
+                img.set_xy(x, y, tmp_img.get_xy(x, y));
             }
         }
         mutex.unlock();
