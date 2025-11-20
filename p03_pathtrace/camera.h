@@ -39,7 +39,7 @@ public:
         int progress = image_height * num_of_threads;   // int from 0-100 showing the progress
 
         // create each thread and render its pixels
-        for (int thread_num=0; thread_num < 1; thread_num++) {
+        for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
             thread_list.emplace_back(&camera::thread_renderer, this, std::ref(mutex), &world, thread_num, num_of_threads, std::ref(progress));
         }
 
