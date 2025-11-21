@@ -28,48 +28,14 @@ public:
     double defocus_angle = 0;       // Variation angle of rays through each pixel
     double focus_dist = 10;         // Distance from camera look_from point to plane of perfect focus
 
-    image* render(const hittable& world) {
-        initialize();
-
-        // figure out how many threads can be used
-        int num_of_threads = std::fmax(1, std::thread::hardware_concurrency() * 0.9);
-
-        std::vector<std::thread> thread_list;           // list of threads
-        std::mutex mutex;                               // mutex to lock and unlock image for writing
-        int progress = image_height * num_of_threads;   // int from 0-100 showing the progress
-
-        // create each thread and render its pixels
-        for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
-            thread_list.emplace_back(&camera::thread_renderer, this, std::ref(mutex), &world, thread_num, num_of_threads, std::ref(progress));
-        }
-
-        // wait for all threads to finish
-        for (auto &t : thread_list) if (t.joinable()) t.join();
-
-        std::clog << "\rDone.                      \n";
-        return &img;
-    }
-
-private:
-    image img;                  // Image array
-    int image_height;           // Rendered image height
-    double pixel_samples_scale; // Color scale factor for a sum of pixel samples
-    point3 center;              // Camera center
-    point3 pixel00_loc;         // Location of pixel 0, 0
-    vec3 pixel_delta_u;         // Offest to pixel to the right
-    vec3 pixel_delta_v;         // Offest to pixel bellow
-    vec3 u, v, w;               // Camera frame basis vectors
-    vec3 defocus_disk_u;        // Defocus disk horizontal radius
-    vec3 defocus_disk_v;        // Defocus disk vertical radius
+    double width() const { return image_width; }
+    double height() const { return image_height; }
 
     void initialize() {
 
         // Calculate height and make sure it is at least 1.
         image_height = static_cast<int>(image_width / aspect_ratio);
         image_height = (image_height < 1) ? 1 : image_height;
-
-        // initialize image object
-        img = image(image_width, image_height);
 
         pixel_samples_scale = 1.0 / samples_per_pixel;
 
@@ -102,35 +68,28 @@ private:
         auto defocus_radius = focus_dist * tan(degrees_to_radians(defocus_angle/2));
         defocus_disk_u = u * defocus_radius;
         defocus_disk_v = v * defocus_radius;
-
     }
 
-    void thread_renderer(std::mutex& mutex, const hittable* world, const int& thread, const int& num_of_threads, int& progress) {
-        auto tmp_img = image(img);
-
-        // raytrace its pixels and save to a temporary image
-        for (int y = 0; y < image_height; y++) {
-            for (int x = thread; x < image_width; x+=num_of_threads) {
-
-                color pixel_color(0, 0, 0);
-                for (int sample = 0; sample < samples_per_pixel; sample++) {
-                    ray r = get_ray(x, y);
-                    pixel_color += ray_color(r, max_depth, *world);
-                }
-                tmp_img.set_xy(x, y, pixel_samples_scale * pixel_color);
-            }
-            //std::clog << "\rScanlines remaining: " << --progress << std::flush;
+    color raytrace(int x, int y, const hittable& world) {
+        color pixel_color(0, 0, 0);
+        for (int sample = 0; sample < samples_per_pixel; sample++) {
+            ray r = get_ray(x, y);
+            pixel_color += ray_color(r, max_depth, world);
         }
-
-        // write to buffer
-        mutex.lock();
-        for (int y = 0; y < image_height; y++) {
-            for (int x = thread; x < image_width; x+=num_of_threads) {
-                img.set_xy(x, y, tmp_img.get_xy(x, y));
-            }
-        }
-        mutex.unlock();
+        return pixel_samples_scale * pixel_color;
     }
+
+private:
+    int image_height;           // Rendered image height
+    double pixel_samples_scale; // Color scale factor for a sum of pixel samples
+    point3 center;              // Camera center
+    point3 pixel00_loc;         // Location of pixel 0, 0
+    vec3 pixel_delta_u;         // Offest to pixel to the right
+    vec3 pixel_delta_v;         // Offest to pixel bellow
+    vec3 u, v, w;               // Camera frame basis vectors
+    vec3 defocus_disk_u;        // Defocus disk horizontal radius
+    vec3 defocus_disk_v;        // Defocus disk vertical radius
+
 
     ray get_ray(const int i, const int j) const {
         // Construct a camera ray originating from the defocus disk and directed at randomly
