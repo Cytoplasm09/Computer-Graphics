@@ -1,8 +1,22 @@
 # Pathtracing Renderer
 
-For my final I decided to impelement the render from the textbook "RayTracing in One Weekend."
+For my final I decided to implement the render from the textbook "RayTracing in One Weekend."
 
 I have already implemented everything from the first book, and am now working through the second book.
 So far I have implemented motion and the bounding volume hierarchy, with plans to implement texture mapping, lights, and quadrilaterals.
 
 Apart from the book, I have also implemented multi-threading and an image class for convince. The image class is used to save images to actual files and store them in memory, rather than just printing out the colors to std::cout.
+
+
+## Why I chose this project
+I thought that the first raytracer was fascinating, especially seeing and implementing all the parts that come together to the produce the final image. By the end of the that project, I had wanted to continue developing, adding in more calculations and repalaing current ones with better algorithms.
+
+Thus, I really wanted to do the path tracer, as it is another method to rendering and looks even more realistic than the raytracer.
+
+My intentions with this project are to continue developing it after the course finishes. I definitely want to implement everything in the books, and I am currently thinking about rewriting it in another language, though I don't know which language would best suit it. I really have enjoyed the structured yet simple nature of Java, but I don't know how the performance would compare to C/V or C++. 
+
+Rewriting would also help me to better understand the code itself, as there is some parts that are a little fuzzy right, that I have a general idea of how it works, but I don't know specially why it works and haven't spent a lot of time trying to figure that out as I have been just trying to get through the material in the book.
+
+But I also didn't want to write it in a different language to begin with, because I didn't know what the final path tracer would look like, and therefore it would be much harder to structure my code without having the final picture. But now that I have at least the basic process, it is much easier to translate that and restructure it in another language.
+
+However, I don't think I have the time to do that for the final. My goals is to implement as much as possible from the books and understand how everything fits together, to just get a better understanding of what each part of the renderer does. It would also be cool to just be able to create the images that are in the book and know the code that computes those.
