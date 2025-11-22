@@ -22,4 +22,5 @@ add_executable(p03_pathtrace
         bvh.h
         texture.h
         scene.h
-        external/rtw_stb_image.h)
+        external/rtw_stb_image.h
+        quad.h)
