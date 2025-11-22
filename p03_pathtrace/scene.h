@@ -6,6 +6,8 @@
 #define SCENE_H
 #include <iomanip>
 
+using stopwatch = std::chrono::steady_clock;
+
 class scene {
 public:
     scene(const scene& other) : cam(other.cam), world(other.world) {}
@@ -24,12 +26,13 @@ public:
         std::mutex mutex;                               // mutex to lock and unlock image for writing
         std::vector<float> progress;                    // stores the progress of each thread
         std::mutex print;
+        auto start_time = stopwatch::now();
 
         // create each thread and render its pixels
         for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
             progress.push_back(0.0);
             thread_list.emplace_back(&scene::thread_renderer, this, std::ref(mutex), std::ref(img), thread_num,
-                                     num_of_threads, std::ref(progress), std::ref(print));
+                                     num_of_threads, std::ref(progress), std::ref(print), start_time);
         }
 
         // wait for all threads to finish
@@ -39,7 +42,7 @@ public:
         return img;
     }
 
-    void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, std::vector<float>& progress, std::mutex& print) {
+    void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, std::vector<float>& progress, std::mutex& print, const stopwatch::time_point& start_time) {
         auto tmp_img = image(img);
 
         // raytrace its pixels and save to a temporary image
@@ -50,7 +53,7 @@ public:
             // update thread's progress
             print.lock();
             progress[thread] = y / cam.height();
-            update_progress(progress, thread, num_of_threads);
+            update_progress(progress, thread, num_of_threads, start_time);
             print.unlock();
         }
 
@@ -68,7 +71,7 @@ private:
     camera cam;
     hittable_list world;
 
-    static void update_progress(const std::vector<float>& progress, const int thread, const int num_of_threads) {
+    static void update_progress(const std::vector<float>& progress, const int thread, const int num_of_threads, const stopwatch::time_point start_time) {
         const int bar_width = 20;
         const int starting_line = 1;
 
@@ -89,9 +92,14 @@ private:
         float total_progress = 0;
         for (float thread_p : progress)  total_progress += thread_p;
 
+        // calculate the elasped time
+        auto elapsed_time = std::chrono::duration<float>(stopwatch::now() - start_time);
+
         // go to last line and print out total progress
         std::clog << "\033[" << num_of_threads + starting_line + 1 << ";0H";
-        std::clog << "Total Progress: " << std::setw(4) << std::fixed << std::setprecision(2) << total_progress / float(num_of_threads) * 100 << "%";
+        std::clog << "\rTime Elapsed: " << std::fixed << std::setprecision(2) << elapsed_time.count() << " sec";
+        std::clog << "\033[1E";
+        std::clog << "\rTotal Progress: " << std::setw(5) << std::fixed << std::setprecision(2) << total_progress / float(num_of_threads) * 100 << "%";
 
         // show cursor and flush
         std::clog << std::flush;
