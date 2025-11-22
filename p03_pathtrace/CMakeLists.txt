@@ -19,4 +19,7 @@ add_executable(p03_pathtrace
         material.h
         image.h
         aabb.h
-        bvh.h)
+        bvh.h
+        texture.h
+        scene.h
+        external/rtw_stb_image.h)

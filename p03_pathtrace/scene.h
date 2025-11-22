@@ -9,7 +9,7 @@ class scene {
 public:
     scene(const scene& other) : cam(other.cam), world(other.world) {}
 
-    scene(camera& cam, hittable_list& world) : cam(cam), world(world) {}
+    scene(const camera& cam, const hittable_list& world) : cam(cam), world(world) {}
 
     image render() {
         cam.initialize();
