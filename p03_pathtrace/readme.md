@@ -6,7 +6,12 @@ I have already implemented everything from the first book, and am now working th
 So far I have implemented motion and the bounding volume hierarchy, with plans to implement texture mapping, lights, and quadrilaterals.
 I haven't looked much at the last book yet, but will probably implement a few things from there too.
 
-Apart from the book, I have also implemented multi-threading and an image class for convince. The image class is used to save images to actual files and store them in memory, rather than just printing out the colors to std::cout.
+Apart from the book, I have also implemented multi-threading and an image class for convince. 
+The image class is used to save images to actual files and store them in memory, rather than just printing out the colors to std::cout.
+I have also implemented a scene class, that contains the world (list of hittable/aabb) and the camera object.
+I then moved over all the rendering and multi-threading code to the scene class, so the camera class isn't so congested and doesn't have to deal with images.
+I also added in a nice progress log that prints a progress bar for each thread and a total progress percentage, since the method provided in the book doesn't work with multiple threads.
+In the future, I plan to create a parses function that can read in a scene file (probably JSON) and import it and render it.
 
 
 ## Why I chose this project
