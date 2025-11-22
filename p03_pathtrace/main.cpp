@@ -128,6 +128,6 @@ scene earth() {
 }
 
 int main() {
-    image out = earth().render();
+    image out = bouncing_spheres().render();
     out.write_image("image.ppm");
 }

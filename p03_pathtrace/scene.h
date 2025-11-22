@@ -4,6 +4,7 @@
 
 #ifndef SCENE_H
 #define SCENE_H
+#include <iomanip>
 
 class scene {
 public:
@@ -21,11 +22,14 @@ public:
 
         std::vector<std::thread> thread_list;           // list of threads
         std::mutex mutex;                               // mutex to lock and unlock image for writing
-        int progress = cam.height() * num_of_threads;   // int from 0-100 showing the progress
+        std::vector<float> progress;                    // stores the progress of each thread
+        std::mutex print;
 
         // create each thread and render its pixels
         for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
-            thread_list.emplace_back(&scene::thread_renderer, this, std::ref(mutex), std::ref(img), thread_num, num_of_threads, std::ref(progress));
+            progress.push_back(0.0);
+            thread_list.emplace_back(&scene::thread_renderer, this, std::ref(mutex), std::ref(img), thread_num,
+                                     num_of_threads, std::ref(progress), std::ref(print));
         }
 
         // wait for all threads to finish
@@ -35,7 +39,7 @@ public:
         return img;
     }
 
-    void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, int& progress) {
+    void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, std::vector<float>& progress, std::mutex& print) {
         auto tmp_img = image(img);
 
         // raytrace its pixels and save to a temporary image
@@ -43,7 +47,10 @@ public:
             for (int x = thread; x < cam.width(); x+=num_of_threads) {
                 tmp_img.set_xy(x, y, cam.raytrace(x, y, world));
             }
-            std::clog << "\rScanlines remaining: " << --progress << std::flush;
+            print.lock();
+            progress[thread] = y / cam.height();
+            update_progress(progress, thread, num_of_threads);
+            print.unlock();
         }
 
         // write to buffer
@@ -59,6 +66,34 @@ public:
 private:
     camera cam;
     hittable_list world;
+
+    static void update_progress(const std::vector<float>& progress, const int thread, const int num_of_threads) {
+
+        // go to appropriate line
+        std::clog << "\033[?25l" << std::flush;
+        std::clog << "\033[" << thread+1 << ";0H";
+
+        // calculate how many filled and unfilled characters
+        const int bar_width = 20;
+        int filled = std::min(int(progress[thread] * bar_width + 1), bar_width);
+
+        // print out thread with progress bar
+        std::clog << "Thread " << thread << " progress: ["
+        << std::string(filled, '*')
+        << std::string(bar_width - filled, '-')
+        << "]";
+
+        // count up total progress from all threads
+        float total_progress = 0;
+        for (float thread_p : progress)  total_progress += thread_p;
+
+        // go to last line and print out total progress
+        std::clog << "\033[" << num_of_threads + 1 << ";0H";
+        std::clog << "Total Progress: " << std::setw(4) << std::fixed << std::setprecision(2) << total_progress / float(num_of_threads) * 100 << "%";
+
+        // show cursor and flush
+        std::clog << "\033[?25h" << std::flush;
+    }
 };
 
 #endif //SCENE_H
