@@ -19,6 +19,7 @@ public:
     int image_width = 100;       // Rendered image width in pixel count
     int samples_per_pixel = 10;  // Count of random samples for each pixel
     int max_depth = 10;          // Maximum number of ray bounces into scene
+    color background;            // Scene background color
 
     double vfov = 90;                  // Vertical field of view
     point3 look_from = point3(0,0,0);   // Point camera is looking from
@@ -119,25 +120,27 @@ private:
         return center + (p[0] * defocus_disk_u) + (p[1] * defocus_disk_v);
     }
 
-    static color ray_color(const ray& r, const int depth, const hittable& world) {
+    color ray_color(const ray& r, const int depth, const hittable& world) {
         // Check to see if we have exceeded ray bounce limit
         if (depth <= 0) return {0, 0, 0};
 
         hit_record rec;
 
-        if (world.hit(r, interval(0.001, infinity), rec)) {
-            ray scattered;
-            color attenuation;
-            if (rec.mat->scatter(r, rec, attenuation, scattered)) {
-                return attenuation * ray_color(scattered, depth - 1, world);
-            }
-            return {0, 0, 0};
+        // If the ray hits nothing, return background color
+        if (!world.hit(r, interval(0.001, infinity), rec))
+            return background;
+
+        ray scattered;
+        color attenuation;
+        const color color_from_emission = rec.mat->emitted(rec.u, rec.v, rec.p);
+
+        if (!rec.mat->scatter(r, rec, attenuation, scattered)) {
+            return color_from_emission;
         }
 
-        // blue gradiant background
-        const vec3 unit_direction = unit_vector(r.direction());
-        const double a = 0.5*(unit_direction.y() + 1.0);
-        return color(1.0, 1.0, 1.0)*(1.0-a) + color(0.5, 0.7, 1.0)*a;
+        color color_from_scatter = attenuation * ray_color(scattered, depth - 1, world);
+
+        return color_from_emission + color_from_scatter;
     }
 };
 
