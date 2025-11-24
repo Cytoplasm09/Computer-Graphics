@@ -32,8 +32,11 @@ public:
         for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
             progress.push_back(0.0);
             thread_list.emplace_back(&scene::thread_renderer, this, std::ref(mutex), std::ref(img), thread_num,
-                                     num_of_threads, std::ref(progress), std::ref(print), start_time);
+                                     num_of_threads, std::ref(progress), std::ref(print));
         }
+
+        // create the logging thread
+        thread_list.emplace_back(&scene::update_thread_progress, this, std::ref(start_time), std::ref(progress));
 
         // wait for all threads to finish
         for (auto &t : thread_list) if (t.joinable()) t.join();
@@ -42,7 +45,7 @@ public:
         return img;
     }
 
-    void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, std::vector<float>& progress, std::mutex& print, const stopwatch::time_point& start_time) {
+    void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, std::vector<float>& progress, std::mutex& print) {
         auto tmp_img = image(img);
 
         // raytrace its pixels and save to a temporary image
@@ -53,7 +56,7 @@ public:
             // update thread's progress
             print.lock();
             progress[thread] = y / cam.height();
-            update_progress(progress, thread, num_of_threads, start_time);
+            update_tread_progress(progress, thread, num_of_threads);
             print.unlock();
         }
 
@@ -71,7 +74,7 @@ private:
     camera cam;
     hittable_list world;
 
-    static void update_progress(const std::vector<float>& progress, const int thread, const int num_of_threads, const stopwatch::time_point start_time) {
+    static void update_thread_progress(const std::vector<float>& progress, const int thread, const int num_of_threads) {
         const int bar_width = 20;
         const int starting_line = 1;
 
@@ -83,10 +86,17 @@ private:
         int filled = std::min(int(progress[thread] * bar_width + 1), bar_width);
 
         // print out thread with progress bar
-        std::clog << "Thread " << thread << " progress: ["
+        std::clog << "Thread " << std::setw(2) << thread << " progress: ["
         << std::string(filled, '*')
         << std::string(bar_width - filled, '-')
         << "]";
+
+        // show cursor and flush
+        std::clog << std::flush;
+    }
+
+    static void update_progress(const std::vector<float>& progress, const stopwatch::time_point start_time, const int num_of_threads) {
+        const int starting_line = 1;
 
         // count up total progress from all threads
         float total_progress = 0;

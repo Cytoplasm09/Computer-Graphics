@@ -33,8 +33,8 @@ public:
         std::ofstream image_file(filename);
 
         image_file << "P3\n" << width << ' ' << height << "\n255\n";
-        for (int i = 0; i < array.size(); i++) {
-            write_color(image_file, array[i]);
+        for (color c : array) {
+            write_color(image_file, c);
         }
     }
 
