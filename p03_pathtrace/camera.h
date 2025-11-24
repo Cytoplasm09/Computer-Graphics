@@ -118,8 +118,8 @@ private:
     }
 
     vec3 sample_square_stratified(int s_i, int s_j) const {
-        // returns the vector to a random point in the suqare sub-pixel specificed by grid
-        // indeces s_i and s_j, for an idealized unit square pixel [-.5, -.5] to [+.5, +.5]
+        // returns the vector to a random point in the square sub-pixel specified by grid
+        // indexes s_i and s_j, for an idealized unit square pixel [-.5, -.5] to [+.5, +.5]
 
         auto px = ((s_i + random_double()) * recip_sqrt_spp) - 0.5;
         auto py = ((s_j + random_double()) * recip_sqrt_spp) - 0.5;
