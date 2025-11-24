@@ -51,6 +51,10 @@ public:
         return img;
     }
 
+private:
+    camera cam;
+    hittable_list world;
+
     void thread_renderer(std::mutex& mutex, image& img, const int& thread, const int& num_of_threads, std::vector<float>& progress, std::mutex& print) {
         auto tmp_img = image(img);
 
@@ -74,10 +78,6 @@ public:
         }
         mutex.unlock();
     }
-
-private:
-    camera cam;
-    hittable_list world;
 
     static void log_progress(std::mutex& print, const std::vector<float>& progress, const stopwatch::time_point start_time) {
         const int bar_width = 20;
