@@ -21,7 +21,7 @@ public:
     int max_depth = 10;          // Maximum number of ray bounces into scene
     color background;            // Scene background color
 
-    double vfov = 90;                  // Vertical field of view
+    double vfov = 90;                   // Vertical field of view
     point3 look_from = point3(0,0,0);   // Point camera is looking from
     point3 look_at = point3(0,0,-1);    // Point camera is looking at
     vec3 vup = vec3(0,1,0);             // Camera-relative "up" direction
@@ -50,7 +50,7 @@ public:
         auto viewport_height = 2 * h * focus_dist;
         auto viewport_width = viewport_height * (static_cast<double>(image_width) / image_height);
 
-        // Calculate the u, v, w unit basis vectors from the camera coordiante frame
+        // Calculate the u, v, w unit basis vectors from the camera coordinate frame
         w = unit_vector(look_from - look_at);
         u = unit_vector(cross(vup, w));
         v = cross(w, u);
@@ -77,10 +77,8 @@ public:
         color pixel_color(0, 0, 0);
         for (int s_j = 0; s_j < sqrt_spp; s_j++) {
             for (int s_i = 0; s_i < sqrt_spp; s_i++) {
-                for (int sample = 0; sample < samples_per_pixel; sample++) {
-                    ray r = get_ray(x, y, s_i, s_j);
-                    pixel_color += ray_color(r, max_depth, world);
-                }
+                ray r = get_ray(x, y, s_i, s_j);
+                pixel_color += ray_color(r, max_depth, world);
             }
         }
         return pixel_samples_scale * pixel_color;
