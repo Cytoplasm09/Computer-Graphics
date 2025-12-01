@@ -49,5 +49,7 @@ inline int random_int(int min, int max) {
 #include "ray.h"
 #include "vec3.h"
 #include "image.h"
+#include "scene.h"
+#include "camera.h"
 
 #endif //PATHTRACE_H

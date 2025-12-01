@@ -26,4 +26,5 @@ add_executable(p03_pathtrace
         quad.h
         triangle.h
         plane.h
-        disk.h)
+        disk.h
+        render.h)

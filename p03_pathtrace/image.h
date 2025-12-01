@@ -10,6 +10,7 @@
 
 class image {
 public:
+    image() = default;
 
     image(const int width, const int height)
         : width(width), height(height)

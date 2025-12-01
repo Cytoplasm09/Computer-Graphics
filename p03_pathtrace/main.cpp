@@ -15,6 +15,7 @@
 #include "disk.h"
 #include "texture.h"
 #include "scene.h"
+#include "render.h"
 
 
 scene bouncing_spheres() {
@@ -277,6 +278,7 @@ scene cornell_box() {
 }
 
 int main() {
-    image out = cornell_box().render();
-    out.write_image("image.ppm");
+    scene scn = cornell_box();
+    shared_ptr<image> out = render(scn).render_image();
+    out->write_image("image.ppm");
 }
