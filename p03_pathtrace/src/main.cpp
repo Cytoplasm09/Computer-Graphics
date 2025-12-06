@@ -4,18 +4,17 @@
 
 #include "pathtrace.h"
 
-#include "bvh.h"
-#include "camera.h"
-#include "hittable.h"
-#include "hittable_list.h"
-#include "material.h"
-#include "sphere.h"
-#include "quad.h"
-#include "triangle.h"
-#include "disk.h"
-#include "texture.h"
-#include "scene.h"
-#include "render.h"
+#include "pipeline/render.h"
+#include "pipeline/scene.h"
+#include "surfaces/material.h"
+#include "surfaces/texture.h"
+#include "hittables/bvh.h"
+#include "hittables/hittable.h"
+#include "hittables/hittable_list.h"
+#include "hittables/shapes/disk.h"
+#include "hittables/shapes/quad.h"
+#include "hittables/shapes/sphere.h"
+#include "hittables/shapes/triangle.h"
 
 
 scene bouncing_spheres() {
@@ -278,7 +277,7 @@ scene cornell_box() {
 }
 
 int main() {
-    scene scn = scene("/home/stonchev/IdeaProjects/COS350/p02_raytrace/input/09_refractions.json");
+    scene scn = earth();
     shared_ptr<image> out = render(scn).render_image();
-    out->write_image("image.ppm");
+    out->write_image("earth.ppm");
 }

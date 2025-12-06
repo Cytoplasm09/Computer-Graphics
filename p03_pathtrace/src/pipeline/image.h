@@ -5,8 +5,10 @@
 #ifndef IMAGE_H
 #define IMAGE_H
 
+#include <filesystem>
 #include <fstream>
 #include <vector>
+#include <bits/chrono.h>
 
 class image {
 public:
@@ -31,7 +33,12 @@ public:
     }
 
     void write_image(const char filename[]) const {
-        std::ofstream image_file(filename);
+        // create an output directory if needed
+        std::filesystem::path output_dir("output");
+        std::filesystem::create_directory(output_dir);
+        std::string full_path = output_dir.string() + "/" + std::string(filename);
+
+        std::ofstream image_file(full_path);
 
         image_file << "P3\n" << width << ' ' << height << "\n255\n";
         for (color c : array) {

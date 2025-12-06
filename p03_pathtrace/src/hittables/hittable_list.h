@@ -6,7 +6,7 @@
 #define HITTABLE_LIST_H
 
 #include "hittable.h"
-#include "interval.h"
+#include "math/interval.h"
 
 #include <memory>
 #include <vector>

@@ -8,7 +8,7 @@
 #include <memory>
 
 #include "plane.h"
-#include "vec3.h"
+#include "math/vec3.h"
 
 class quad : public plane {
 public:

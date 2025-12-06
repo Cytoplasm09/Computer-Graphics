@@ -6,13 +6,12 @@
 #define SCENE_H
 
 #include <fstream>
-#include <include/json/json.h>
+#include <json/json.h>
 
-#include "bvh.h"
 #include "camera.h"
-#include "hittable_list.h"
-#include "plane.h"
-#include "sphere.h"
+#include "hittables/hittable_list.h"
+#include "hittables/shapes/plane.h"
+#include "hittables/shapes/sphere.h"
 
 inline vec3 parseVector(Json::Value j) {
     return {j["x"].asDouble(), j["y"].asDouble(), j["z"].asDouble()};

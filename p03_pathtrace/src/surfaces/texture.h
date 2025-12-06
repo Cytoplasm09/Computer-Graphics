@@ -5,7 +5,7 @@
 #ifndef TEXTURE_H
 #define TEXTURE_H
 
-#include "include/rtw_stb_image.h"
+#include <rtw_stb_image.h>
 
 class texture {
 public:

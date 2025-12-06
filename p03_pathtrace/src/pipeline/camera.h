@@ -5,13 +5,8 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include <mutex>
-#include <thread>
-#include <vector>
-
-#include "hittable.h"
-#include "material.h"
-#include "image.h"
+#include "hittables/hittable.h"
+#include "surfaces/material.h"
 
 class camera {
 public:

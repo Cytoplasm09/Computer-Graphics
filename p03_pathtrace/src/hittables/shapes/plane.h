@@ -5,8 +5,8 @@
 #ifndef PLANE_H
 #define PLANE_H
 
-#include "hittable.h"
-#include "vec3.h"
+#include "hittables/hittable.h"
+#include "math/vec3.h"
 
 class plane : public hittable {
 public:

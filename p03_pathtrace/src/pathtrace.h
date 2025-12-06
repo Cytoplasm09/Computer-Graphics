@@ -7,10 +7,8 @@
 
 #include <cmath>
 #include <cstdlib>
-#include <iostream>
 #include <limits>
 #include <memory>
-#include <thread>
 
 
 // C++ Std Usings
@@ -28,7 +26,7 @@ inline double degrees_to_radians(double degrees) {
 }
 
 inline double random_double() {
-    // Returns a randome real in [0, 1)
+    // Returns a random real in [0, 1)
     return std::rand() / (RAND_MAX + 1.0);
 }
 
@@ -44,12 +42,11 @@ inline int random_int(int min, int max) {
 
 // Common Headers
 
-#include "color.h"
-#include "interval.h"
-#include "ray.h"
-#include "vec3.h"
-#include "image.h"
-#include "scene.h"
-#include "camera.h"
+#include "math/color.h"
+#include "math/interval.h"
+#include "math/ray.h"
+#include "math/vec3.h"
+#include "pipeline/image.h"
+#include "pipeline/scene.h"
 
 #endif //PATHTRACE_H

@@ -5,7 +5,10 @@
 #ifndef RENDER_H
 #define RENDER_H
 
+#include <chrono>
 #include <iomanip>
+#include <mutex>
+#include <thread>
 
 using stopwatch = std::chrono::steady_clock;
 
