@@ -278,7 +278,7 @@ scene cornell_box() {
 }
 
 int main() {
-    scene scn = cornell_box();
+    scene scn = scene("/home/stonchev/IdeaProjects/COS350/p02_raytrace/input/09_refractions.json");
     shared_ptr<image> out = render(scn).render_image();
     out->write_image("image.ppm");
 }

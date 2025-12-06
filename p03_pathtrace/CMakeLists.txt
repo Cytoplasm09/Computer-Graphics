@@ -22,9 +22,12 @@ add_executable(p03_pathtrace
         bvh.h
         texture.h
         scene.h
-        external/rtw_stb_image.h
+        include/rtw_stb_image.h
         quad.h
         triangle.h
         plane.h
         disk.h
         render.h)
+
+find_package(jsoncpp CONFIG REQUIRED)
+target_link_libraries(p03_pathtrace PRIVATE JsonCpp::JsonCpp)

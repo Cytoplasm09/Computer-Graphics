@@ -15,7 +15,8 @@ In the future, I plan to create a parses function that can read in a scene file 
 
 ## Update
 
-I have finished going through the second book, and have implemented everything in there except for volumnes and perlin noise. I started working through the second book but only got to the first Montes Carlos implementation (stratified sampling).
+I have finished going through the second book, and have implemented everything in there except for volumes and perlin noise. I started working through the second book but only got to the first Montes Carlos implementation (stratified sampling).
+I don't think I will be implementing anymore from that book though, since it started getting into complex math that I did not understand.
 
 I also now have a render class that simply renders a scene and manages the console output logging.
 I started working on a parser to convert the JSON scene files we used for project 2 into a scene object, but am not finished yet.

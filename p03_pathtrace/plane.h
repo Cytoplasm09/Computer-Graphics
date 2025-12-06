@@ -56,7 +56,7 @@ public:
         return true;
     }
 
-    virtual bool is_interior(double a, double b, hit_record& rec) const = 0;
+    virtual bool is_interior(double a, double b, hit_record& rec) const { return true; };
 
 private:
     point3 Q;
