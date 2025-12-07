@@ -31,15 +31,15 @@ public:
             thread_list.emplace_back(&render::thread_renderer, this, thread_num);
         }
 
-        // create the logging thread
-        const int freq = 200;
-        std::thread([freq, this]() {
-            while (true) {
-                auto next_time = stopwatch::now() + std::chrono::milliseconds(freq);
-                log_progress();
-                std::this_thread::sleep_until(next_time);
-            }
-        }).detach();
+        // // create the logging thread
+        // const int freq = 200;
+        // std::thread([freq, this]() {
+        //     while (true) {
+        //         auto next_time = stopwatch::now() + std::chrono::milliseconds(freq);
+        //         log_progress();
+        //         std::this_thread::sleep_until(next_time);
+        //     }
+        // }).detach();
 
         // wait for all threads to finish
         for (auto &t : thread_list) if (t.joinable()) t.join();

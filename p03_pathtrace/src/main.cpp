@@ -277,7 +277,7 @@ scene cornell_box() {
 }
 
 int main() {
-    scene scn = scene("p02_raytrace/input/09_refractions.json");
+    scene scn = scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/09_refractions.json");
     shared_ptr<image> out = render(scn).render_image();
     out->write_image("json_parse.ppm");
 }
