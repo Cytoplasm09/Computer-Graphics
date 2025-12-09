@@ -46,7 +46,7 @@ However, I don't think I have the time to do that for the final. My goals is to 
 
 ![](pngs/bouncing_spheres.png)
 
-![](pngs/checkered_spheres.png)
+![](pngs/checkered_shapes.png)
 
 ![](pngs/earth.png)
 

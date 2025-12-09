@@ -165,7 +165,7 @@ private:
         if (data.isMember("background"))            cam.background        = parseColor(data["background"]);
 
 
-        if (camJSON.isMember("vfov"))           cam.vfov            = camJSON["fov"].asDouble();
+        if (camJSON.isMember("vfov"))           cam.vfov            = camJSON["vfov"].asDouble();
         if (camJSON.isMember("look_from"))      cam.look_from       = parseVector(camJSON["look_from"]);
         if (camJSON.isMember("look_at"))        cam.look_at         = parseVector(camJSON["look_at"]);
         if (camJSON.isMember("vup"))            cam.vup             = parseVector(camJSON["vup"]);
