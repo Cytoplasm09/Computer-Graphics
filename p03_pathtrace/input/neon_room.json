@@ -3,7 +3,7 @@
   "camera": {
     "aspect_ratio": 1.777778,
     "image_width": 800,
-    "samples_per_pixel": 3000,
+    "samples_per_pixel": 10000,
     "max_depth": 50,
     "background": {"r": 0, "g": 0, "b": 0},
     "vfov": 60,

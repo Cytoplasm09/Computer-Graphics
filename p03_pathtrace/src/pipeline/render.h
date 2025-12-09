@@ -25,6 +25,7 @@ public:
         num_of_threads = std::fmax(1, std::thread::hardware_concurrency() * 0.9);
         progress = std::vector<float>(num_of_threads);
         start_time = stopwatch::now();
+        std::clog << "\x1b[2J" << std::flush;
 
         // create each thread and render its pixels
         for (int thread_num=0; thread_num < num_of_threads; thread_num++) {
