@@ -165,10 +165,11 @@ private:
         if (data.isMember("background"))            cam.background        = parseColor(data["background"]);
 
 
-        if (camJSON.isMember("fov"))    cam.vfov        = camJSON["fov"].asDouble();
-        if (camJSON.isMember("eye"))    cam.look_from   = parseVector(camJSON["eye"]);
-        if (camJSON.isMember("target")) cam.look_at     = parseVector(camJSON["target"]);
-        if (camJSON.isMember("up"))     cam.vup         = parseVector(camJSON["up"]);
+        if (camJSON.isMember("vfov"))           cam.vfov            = camJSON["fov"].asDouble();
+        if (camJSON.isMember("look_from"))      cam.look_from       = parseVector(camJSON["look_from"]);
+        if (camJSON.isMember("look_at"))        cam.look_at         = parseVector(camJSON["look_at"]);
+        if (camJSON.isMember("vup"))            cam.vup             = parseVector(camJSON["vup"]);
+        if (camJSON.isMember("defocus_angle"))  cam.defocus_angle   = camJSON["defocus_angle"].asDouble();
 
         std::map<std::string, shared_ptr<material>> materials;
 
