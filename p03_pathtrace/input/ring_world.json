@@ -1,0 +1,323 @@
+{
+  "name": "ring_world",
+  "camera": {
+    "aspect_ratio": 1.0,
+    "image_width": 1200,
+    "samples_per_pixel": 200,
+    "max_depth": 50,
+    "background": {"r": 0, "g": 0, "b": 0},
+    "vfov": 50,
+    "look_from": {"x": 0, "y": 8, "z": 12},
+    "look_at": {"x": 0, "y": 0, "z": 0},
+    "vup": {"x": 0, "y": 1, "z": 0},
+    "defocus_angle": 0.1,
+    "focus_dist": 14.0
+  },
+
+  "materials": {
+    "core_light": {
+      "type": "diffuse_light",
+      "emit": {"r": 8, "g": 8, "b": 10}
+    },
+    "glass": {
+      "type": "dielectric",
+      "refraction_index": 1.5
+    },
+    "gold": {
+      "type": "metal",
+      "albedo": {"r": 1.0, "g": 0.84, "b": 0.0},
+      "fuzz": 0.1
+    },
+    "silver": {
+      "type": "metal",
+      "albedo": {"r": 0.9, "g": 0.9, "b": 0.95},
+      "fuzz": 0.05
+    },
+    "ruby": {
+      "type": "lambertian",
+      "albedo": {"r": 0.9, "g": 0.1, "b": 0.2}
+    },
+    "sapphire": {
+      "type": "lambertian",
+      "albedo": {"r": 0.1, "g": 0.2, "b": 0.9}
+    },
+    "emerald": {
+      "type": "lambertian",
+      "albedo": {"r": 0.1, "g": 0.8, "b": 0.3}
+    },
+    "dim_light": {
+      "type": "diffuse_light",
+      "emit": {"r": 0.5, "g": 0.5, "b": 0.6}
+    }
+  },
+
+  "surfaces": [
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0, "z": 0},
+      "radius": 0.5,
+      "material": "core_light"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 2.5, "y": 0, "z": 0},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 1.768, "y": 0, "z": 1.768},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0, "z": 2.5},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -1.768, "y": 0, "z": 1.768},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -2.5, "y": 0, "z": 0},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -1.768, "y": 0, "z": -1.768},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0, "z": -2.5},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 1.768, "y": 0, "z": -1.768},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 4.5, "y": 0, "z": 0},
+      "radius": 0.25,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 3.897, "y": 0, "z": 2.25},
+      "radius": 0.25,
+      "material": "silver"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 2.25, "y": 0, "z": 3.897},
+      "radius": 0.25,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0, "z": 4.5},
+      "radius": 0.25,
+      "material": "silver"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -2.25, "y": 0, "z": 3.897},
+      "radius": 0.25,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -3.897, "y": 0, "z": 2.25},
+      "radius": 0.25,
+      "material": "silver"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -4.5, "y": 0, "z": 0},
+      "radius": 0.25,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -3.897, "y": 0, "z": -2.25},
+      "radius": 0.25,
+      "material": "silver"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -2.25, "y": 0, "z": -3.897},
+      "radius": 0.25,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0, "z": -4.5},
+      "radius": 0.25,
+      "material": "silver"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 2.25, "y": 0, "z": -3.897},
+      "radius": 0.25,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 3.897, "y": 0, "z": -2.25},
+      "radius": 0.25,
+      "material": "silver"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 6.5, "y": 0, "z": 0},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 6.136, "y": 0, "z": 2.406},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 5.154, "y": 0, "z": 4.598},
+      "radius": 0.2,
+      "material": "emerald"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 3.627, "y": 0, "z": 5.627},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 1.739, "y": 0, "z": 6.262},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -0.406, "y": 0, "z": 6.487},
+      "radius": 0.2,
+      "material": "emerald"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -2.406, "y": 0, "z": 6.136},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -4.598, "y": 0, "z": 5.154},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -5.627, "y": 0, "z": 3.627},
+      "radius": 0.2,
+      "material": "emerald"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -6.262, "y": 0, "z": 1.739},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -6.487, "y": 0, "z": -0.406},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -6.136, "y": 0, "z": -2.406},
+      "radius": 0.2,
+      "material": "emerald"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -5.154, "y": 0, "z": -4.598},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -3.627, "y": 0, "z": -5.627},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -1.739, "y": 0, "z": -6.262},
+      "radius": 0.2,
+      "material": "emerald"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0.406, "y": 0, "z": -6.487},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 2.406, "y": 0, "z": -6.136},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 4.598, "y": 0, "z": -5.154},
+      "radius": 0.2,
+      "material": "emerald"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 5.627, "y": 0, "z": -3.627},
+      "radius": 0.2,
+      "material": "ruby"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 6.262, "y": 0, "z": -1.739},
+      "radius": 0.2,
+      "material": "sapphire"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 3, "z": 0},
+      "radius": 0.4,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": -3, "z": 0},
+      "radius": 0.4,
+      "material": "glass"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -10, "y": -10, "z": -10},
+      "u": {"x": 20, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 20, "z": 0},
+      "material": "dim_light"
+    }
+  ],
+
+  "bvh": false
+}

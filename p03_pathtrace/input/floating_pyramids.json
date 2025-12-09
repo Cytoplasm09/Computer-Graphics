@@ -1,0 +1,214 @@
+{
+  "name": "floating_pyramids",
+  "camera": {
+    "aspect_ratio": 1.777778,
+    "image_width": 1200,
+    "samples_per_pixel": 100,
+    "max_depth": 50,
+    "background": {"r": 0.6, "g": 0.75, "b": 0.95},
+    "vfov": 50,
+    "look_from": {"x": 8, "y": 6, "z": 10},
+    "look_at": {"x": 0, "y": 2, "z": 0},
+    "vup": {"x": 0, "y": 1, "z": 0},
+    "defocus_angle": 0.2,
+    "focus_dist": 12.0
+  },
+
+  "materials": {
+    "sky_checker": {
+      "type": "checker_texture",
+      "scale": 1.0,
+      "color1": {"r": 0.4, "g": 0.6, "b": 0.9},
+      "color2": {"r": 0.7, "g": 0.8, "b": 1.0}
+    },
+    "red_mat": {
+      "type": "lambertian",
+      "albedo": {"r": 0.9, "g": 0.1, "b": 0.1}
+    },
+    "blue_mat": {
+      "type": "lambertian",
+      "albedo": {"r": 0.1, "g": 0.3, "b": 0.9}
+    },
+    "green_mat": {
+      "type": "lambertian",
+      "albedo": {"r": 0.1, "g": 0.8, "b": 0.3}
+    },
+    "gold_mat": {
+      "type": "metal",
+      "albedo": {"r": 1.0, "g": 0.84, "b": 0.0},
+      "fuzz": 0.2
+    },
+    "glass": {
+      "type": "dielectric",
+      "refraction_index": 1.5
+    },
+    "sun": {
+      "type": "diffuse_light",
+      "emit": {"r": 3, "g": 3, "b": 2.5}
+    }
+  },
+
+  "surfaces": [
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": -1000, "z": 0},
+      "radius": 1000,
+      "material": "sky_checker"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": -2, "y": 0, "z": -2},
+      "u": {"x": 4, "y": 0, "z": 0},
+      "v": {"x": 2, "y": 3, "z": 2},
+      "material": "red_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": 2, "y": 0, "z": -2},
+      "u": {"x": 0, "y": 0, "z": 4},
+      "v": {"x": -2, "y": 3, "z": -2},
+      "material": "red_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": 2, "y": 0, "z": 2},
+      "u": {"x": -4, "y": 0, "z": 0},
+      "v": {"x": -2, "y": 3, "z": -2},
+      "material": "red_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": -2, "y": 0, "z": 2},
+      "u": {"x": 0, "y": 0, "z": -4},
+      "v": {"x": 2, "y": 3, "z": 2},
+      "material": "red_mat"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -2, "y": 0, "z": -2},
+      "u": {"x": 4, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 4},
+      "material": "red_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": 4, "y": 1.5, "z": -4},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 1, "y": 2.5, "z": 1},
+      "material": "blue_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": 6, "y": 1.5, "z": -4},
+      "u": {"x": 0, "y": 0, "z": 2},
+      "v": {"x": -1, "y": 2.5, "z": -1},
+      "material": "blue_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": 6, "y": 1.5, "z": -2},
+      "u": {"x": -2, "y": 0, "z": 0},
+      "v": {"x": -1, "y": 2.5, "z": -1},
+      "material": "blue_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": 4, "y": 1.5, "z": -2},
+      "u": {"x": 0, "y": 0, "z": -2},
+      "v": {"x": 1, "y": 2.5, "z": 1},
+      "material": "blue_mat"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": 4, "y": 1.5, "z": -4},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 2},
+      "material": "blue_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": -5, "y": 0.5, "z": 1},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 1, "y": 2, "z": 1},
+      "material": "green_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": -3, "y": 0.5, "z": 1},
+      "u": {"x": 0, "y": 0, "z": 2},
+      "v": {"x": -1, "y": 2, "z": -1},
+      "material": "green_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": -3, "y": 0.5, "z": 3},
+      "u": {"x": -2, "y": 0, "z": 0},
+      "v": {"x": -1, "y": 2, "z": -1},
+      "material": "green_mat"
+    },
+    {
+      "shape": "triangle",
+      "q": {"x": -5, "y": 0.5, "z": 3},
+      "u": {"x": 0, "y": 0, "z": -2},
+      "v": {"x": 1, "y": 2, "z": 1},
+      "material": "green_mat"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -5, "y": 0.5, "z": 1},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 2},
+      "material": "green_mat"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 3, "y": 1.5, "z": 3},
+      "radius": 0.4,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -3, "y": 2, "z": -1},
+      "radius": 0.5,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 1, "y": 2.5, "z": -3},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "disk",
+      "center": {"x": 0, "y": 0.05, "z": 0},
+      "radius": 2.5,
+      "u": {"x": 1, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 1},
+      "material": "gold_mat"
+    },
+    {
+      "shape": "disk",
+      "center": {"x": 5, "y": 1.55, "z": -3},
+      "radius": 1.5,
+      "u": {"x": 1, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 1},
+      "material": "gold_mat"
+    },
+    {
+      "shape": "disk",
+      "center": {"x": -4, "y": 0.55, "z": 2},
+      "radius": 1.2,
+      "u": {"x": 1, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 1},
+      "material": "gold_mat"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 10, "y": 10, "z": -5},
+      "radius": 3,
+      "material": "sun"
+    }
+  ],
+
+  "bvh": true
+}

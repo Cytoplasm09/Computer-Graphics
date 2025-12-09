@@ -31,19 +31,20 @@ public:
             thread_list.emplace_back(&render::thread_renderer, this, thread_num);
         }
 
-        // // create the logging thread
-        // const int freq = 200;
-        // std::thread([freq, this]() {
-        //     while (true) {
-        //         auto next_time = stopwatch::now() + std::chrono::milliseconds(freq);
-        //         log_progress();
-        //         std::this_thread::sleep_until(next_time);
-        //     }
-        // }).detach();
+        // create the logging thread
+        const int freq = 200;
+        std::thread([freq, this]() {
+            while (true) {
+                auto next_time = stopwatch::now() + std::chrono::milliseconds(freq);
+                log_progress();
+                std::this_thread::sleep_until(next_time);
+            }
+        }).detach();
 
         // wait for all threads to finish
         for (auto &t : thread_list) if (t.joinable()) t.join();
 
+        log_progress();
         std::clog << "\rDone.                  \n" << "\033[?25h" << std::flush;
 
         return img;
@@ -121,7 +122,7 @@ private:
         // print out total progress
         std::clog << "\rTime Elapsed: " << std::fixed << std::setprecision(1) << elapsed_time.count() << " sec";
         std::clog << "\033[1E";
-        std::clog << "\rTotal Progress: " << std::setw(5) << std::fixed << std::setprecision(2) << total_progress / float(num_of_threads) * 100 << "%";
+        std::clog << "\r" << scn.name << " Progress: " << std::setw(5) << std::fixed << std::setprecision(2) << total_progress / float(num_of_threads) * 100 << "%";
 
         // show cursor and flush
         std::clog << std::flush;

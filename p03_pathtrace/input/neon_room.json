@@ -1,0 +1,115 @@
+{
+  "name": "neon_room",
+  "camera": {
+    "aspect_ratio": 1.777778,
+    "image_width": 800,
+    "samples_per_pixel": 3000,
+    "max_depth": 50,
+    "background": {"r": 0, "g": 0, "b": 0},
+    "vfov": 60,
+    "look_from": {"x": 0, "y": 3, "z": 8},
+    "look_at": {"x": 0, "y": 2, "z": -5},
+    "vup": {"x": 0, "y": 1, "z": 0},
+    "defocus_angle": 0
+  },
+
+  "materials": {
+    "dark_wall": {
+      "type": "lambertian",
+      "albedo": {"r": 0.1, "g": 0.1, "b": 0.15}
+    },
+    "floor_mat": {
+      "type": "lambertian",
+      "albedo": {"r": 0.2, "g": 0.2, "b": 0.25}
+    },
+    "cyan_light": {
+      "type": "diffuse_light",
+      "emit": {"r": 0, "g": 15, "b": 15}
+    },
+    "magenta_light": {
+      "type": "diffuse_light",
+      "emit": {"r": 15, "g": 0, "b": 15}
+    },
+    "yellow_light": {
+      "type": "diffuse_light",
+      "emit": {"r": 15, "g": 15, "b": 0}
+    },
+    "chrome": {
+      "type": "metal",
+      "albedo": {"r": 0.9, "g": 0.9, "b": 0.9},
+      "fuzz": 0.05
+    }
+  },
+
+  "surfaces": [
+    {
+      "shape": "quad",
+      "q": {"x": -10, "y": 0, "z": -10},
+      "u": {"x": 20, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 0, "z": 20},
+      "material": "floor_mat"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -10, "y": 0, "z": -10},
+      "u": {"x": 20, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 10, "z": 0},
+      "material": "dark_wall"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -10, "y": 0, "z": -10},
+      "u": {"x": 0, "y": 0, "z": 20},
+      "v": {"x": 0, "y": 10, "z": 0},
+      "material": "dark_wall"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": 10, "y": 0, "z": -10},
+      "u": {"x": 0, "y": 0, "z": 20},
+      "v": {"x": 0, "y": 10, "z": 0},
+      "material": "dark_wall"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -5, "y": 5, "z": -9.5},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 2, "z": 0},
+      "material": "cyan_light"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": 3, "y": 5, "z": -9.5},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 2, "z": 0},
+      "material": "magenta_light"
+    },
+    {
+      "shape": "quad",
+      "q": {"x": -1, "y": 3, "z": -9.5},
+      "u": {"x": 2, "y": 0, "z": 0},
+      "v": {"x": 0, "y": 2, "z": 0},
+      "material": "yellow_light"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -3, "y": 1, "z": 0},
+      "radius": 1.0,
+      "material": "chrome"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 3, "y": 1, "z": 2},
+      "radius": 1.0,
+      "material": "chrome"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0.5, "z": -3},
+      "radius": 0.5,
+      "material": "chrome"
+    }
+  ],
+
+  "bvh": false
+}

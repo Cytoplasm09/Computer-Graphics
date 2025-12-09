@@ -16,7 +16,7 @@ public:
     int max_depth = 50;          // Maximum number of ray bounces into scene
     color background;            // Scene background color
 
-    double vfov = 90;                   // Vertical field of view
+    double vfov = 60;                   // Vertical field of view
     point3 look_from = point3(0,0,0);   // Point camera is looking from
     point3 look_at = point3(0,0,-1);    // Point camera is looking at
     vec3 vup = vec3(0,1,0);             // Camera-relative "up" direction

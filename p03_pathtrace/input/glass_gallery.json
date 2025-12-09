@@ -1,0 +1,117 @@
+{
+  "name": "glass_gallery",
+  "camera": {
+    "aspect_ratio": 1.777778,
+    "image_width": 1200,
+    "samples_per_pixel": 100,
+    "max_depth": 50,
+    "background": {"r": 0.5, "g": 0.7, "b": 1.0},
+    "vfov": 30,
+    "look_from": {"x": 8, "y": 3, "z": 8},
+    "look_at": {"x": 0, "y": 0.5, "z": 0},
+    "vup": {"x": 0, "y": 1, "z": 0},
+    "defocus_angle": 0.3,
+    "focus_dist": 9.0
+  },
+
+  "materials": {
+    "ground_checker": {
+      "type": "checker_texture",
+      "scale": 0.5,
+      "color1": {"r": 0.1, "g": 0.1, "b": 0.1},
+      "color2": {"r": 0.9, "g": 0.9, "b": 0.9}
+    },
+    "glass": {
+      "type": "dielectric",
+      "refraction_index": 1.5
+    },
+    "red_diffuse": {
+      "type": "lambertian",
+      "albedo": {"r": 1.0, "g": 0.2, "b": 0.2}
+    },
+    "blue_diffuse": {
+      "type": "lambertian",
+      "albedo": {"r": 0.2, "g": 0.2, "b": 1.0}
+    },
+    "green_diffuse": {
+      "type": "lambertian",
+      "albedo": {"r": 0.2, "g": 1.0, "b": 0.2}
+    },
+    "gold": {
+      "type": "metal",
+      "albedo": {"r": 1.0, "g": 0.84, "b": 0.0},
+      "fuzz": 0.1
+    }
+  },
+
+  "surfaces": [
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": -1000, "z": 0},
+      "radius": 1000,
+      "material": "ground_checker"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 1, "z": 0},
+      "radius": 1.0,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -3, "y": 0.5, "z": 1},
+      "radius": 0.5,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 3, "y": 0.7, "z": -1},
+      "radius": 0.7,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -1.5, "y": 0.3, "z": -2},
+      "radius": 0.3,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 1.5, "y": 0.4, "z": 2},
+      "radius": 0.4,
+      "material": "glass"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -2, "y": 0.5, "z": -4},
+      "radius": 0.5,
+      "material": "red_diffuse"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 2, "y": 0.5, "z": -4},
+      "radius": 0.5,
+      "material": "blue_diffuse"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 0, "y": 0.5, "z": -5},
+      "radius": 0.5,
+      "material": "green_diffuse"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": 4, "y": 0.3, "z": 3},
+      "radius": 0.3,
+      "material": "gold"
+    },
+    {
+      "shape": "sphere",
+      "center": {"x": -4, "y": 0.3, "z": 3},
+      "radius": 0.3,
+      "material": "gold"
+    }
+  ],
+
+  "bvh": true
+}

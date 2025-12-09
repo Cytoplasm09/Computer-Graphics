@@ -68,8 +68,8 @@ scene bouncing_spheres() {
 
     cam.aspect_ratio      = 16.0 / 9.0;
     cam.image_width       = 1000;
-    cam.samples_per_pixel = 50;
-    cam.max_depth         = 50;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0.70, 0.80, 1.00);
 
     cam.vfov     = 20;
@@ -80,7 +80,7 @@ scene bouncing_spheres() {
     cam.defocus_angle = 0.6;
     cam.focus_dist    = 10.0;
 
-    return scene{cam, world};
+    return scene{cam, world, "bouncing_spheres"};
 }
 
 scene checkered_spheres() {
@@ -95,8 +95,8 @@ scene checkered_spheres() {
 
     cam.aspect_ratio      = 16.0 / 9.0;
     cam.image_width       = 1000;
-    cam.samples_per_pixel = 50;
-    cam.max_depth         = 50;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0.70, 0.80, 1.00);
 
     cam.vfov     = 20;
@@ -107,7 +107,7 @@ scene checkered_spheres() {
     cam.defocus_angle = 0.6;
     cam.focus_dist    = 10.0;
 
-    return {cam, world};
+    return {cam, world, "checkered_shapes"};
 }
 
 scene earth() {
@@ -118,9 +118,9 @@ scene earth() {
     camera cam;
 
     cam.aspect_ratio      = 16.0 / 9.0;
-    cam.image_width       = 400;
-    cam.samples_per_pixel = 100;
-    cam.max_depth         = 50;
+    cam.image_width       = 1000;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0.70, 0.80, 1.00);
 
     cam.vfov      = 20;
@@ -130,7 +130,7 @@ scene earth() {
 
     cam.defocus_angle = 0;
 
-    return {cam, hittable_list(globe)};
+    return {cam, hittable_list(globe), "earth"};
 }
 
 scene quads() {
@@ -153,9 +153,9 @@ scene quads() {
     camera cam;
 
     cam.aspect_ratio      = 1.0;
-    cam.image_width       = 400;
-    cam.samples_per_pixel = 100;
-    cam.max_depth         = 50;
+    cam.image_width       = 1000;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0.70, 0.80, 1.00);
 
     cam.vfov     = 80;
@@ -165,7 +165,7 @@ scene quads() {
 
     cam.defocus_angle = 0;
 
-    return {cam, world};
+    return {cam, world, "quads"};
 }
 
 scene more_shapes() {
@@ -188,9 +188,9 @@ scene more_shapes() {
     camera cam;
 
     cam.aspect_ratio      = 1.0;
-    cam.image_width       = 400;
-    cam.samples_per_pixel = 100;
-    cam.max_depth         = 50;
+    cam.image_width       = 1000;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0.70, 0.80, 1.00);
 
     cam.vfov     = 80;
@@ -200,7 +200,7 @@ scene more_shapes() {
 
     cam.defocus_angle = 0;
 
-    return {cam, world};
+    return {cam, world, "more_shapes"};
 }
 
 scene simple_light() {
@@ -218,9 +218,9 @@ scene simple_light() {
     camera cam;
 
     cam.aspect_ratio      = 16.0 / 9.0;
-    cam.image_width       = 400;
-    cam.samples_per_pixel = 100;
-    cam.max_depth         = 50;
+    cam.image_width       = 1000;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0,0,0);
 
     cam.vfov     = 20;
@@ -230,7 +230,7 @@ scene simple_light() {
 
     cam.defocus_angle = 0;
 
-    return {cam, world};
+    return {cam, world, "simple_light"};
 }
 
 scene cornell_box() {
@@ -261,9 +261,9 @@ scene cornell_box() {
     camera cam;
 
     cam.aspect_ratio      = 1.0;
-    cam.image_width       = 600;
-    cam.samples_per_pixel = 200;
-    cam.max_depth         = 50;
+    cam.image_width       = 1000;
+    cam.samples_per_pixel = 5000;
+    cam.max_depth         = 100;
     cam.background        = color(0,0,0);
 
     cam.vfov      = 40;
@@ -273,11 +273,33 @@ scene cornell_box() {
 
     cam.defocus_angle = 0;
 
-    return {cam, world};
+    return {cam, world, "cornell_box"};
 }
 
 int main() {
-    scene scn = scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/09_refractions.json");
-    shared_ptr<image> out = render(scn).render_image();
-    out->write_image("json_parse.ppm");
+    scene scenes[] = {
+        // cornell_box(),
+        // bouncing_spheres(),
+        // checkered_spheres(),
+        // earth(),
+        // quads(),
+        // more_shapes(),
+        // simple_light(),
+        // scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/08_antialiased.json", 1),
+        // scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/09_refractions.json", 1),
+        // scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/10_multithreaded.json", 1),
+        //scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/11_creative_artifact.json",1),
+        //AI GENERATED scenes
+        //scene("./input/floating_pyramids.json", 2),
+        //scene("./input/glass_gallery.json", 2),
+        // scene("./input/metallic_forest.json", 2),
+        scene("./input/neon_room.json", 2),
+        //scene("./input/ring_world.json", 2),
+    };
+
+
+    for (scene scn : scenes) {
+        shared_ptr<image> out = render(scn).render_image();
+        out->write_image((scn.name + ".ppm").c_str());
+    }
 }
