@@ -1,83 +1,134 @@
-# Pathtracing Renderer
+# Path Tracer (C++)
 
-For my final I decided to implement the renderer from the textbook "RayTracing in One Weekend."
+A multithreaded Monte Carlo path tracer written from scratch in C++17. It renders physically based global illumination: soft shadows, color bleeding, glossy and mirror reflections, glass refraction, area lights, depth of field and motion blur. Scenes can be built in code or loaded from JSON files.
 
-I have already implemented everything from the first book, and am now working through the second book.
-So far I have implemented motion and the bounding volume hierarchy, with plans to implement texture mapping, lights, and quadrilaterals.
-I haven't looked much at the last book yet, but will probably implement a few things from there too.
+![Final scene](pngs/final_scene.png)
 
-Apart from the book, I have also implemented multi-threading and an image class for convince. 
-The image class is used to save images to actual files and store them in memory, rather than just printing out the colors to std::cout.
-I have also implemented a scene class, that contains the world (list of hittable/aabb) and the camera object.
-I then moved over all the rendering and multi-threading code to the scene class, so the camera class isn't so congested and doesn't have to deal with images.
-I also added in a nice progress log that prints a progress bar for each thread and a total progress percentage, since the method provided in the book doesn't work with multiple threads.
-In the future, I plan to create a parses function that can read in a scene file (probably JSON) and import it and render it.
+## Highlights
 
-## Update
+The rendering core follows Peter Shirley's [*Ray Tracing in One Weekend*](https://raytracing.github.io/) book series. On top of it I designed my own rendering pipeline, threading model and scene format.
 
-I have finished going through the second book, and have implemented everything in there except for volumes and perlin noise. I started working through the second book but only got to the first Montes Carlos implementation (stratified sampling).
-I don't think I will be implementing anymore from that book though, since it started getting into complex math that I did not understand.
+**Rendering (based on the book series)**
+- Unidirectional path tracing with recursive ray scattering up to a maximum bounce depth
+- Materials: Lambertian diffuse, fuzzy metal, dielectric glass (Snell's law and Schlick's Fresnel approximation), emissive area lights
+- Textures: solid color, 3D checker, image textures (via `stb_image`) with sphere UV mapping
+- Thin-lens camera with defocus blur, motion blur (time-sampled rays and moving spheres)
+- Bounding Volume Hierarchy (BVH) over axis-aligned bounding boxes for fast ray–scene intersection
+- Instancing transforms (`translate`, `rotate_y`) and box primitives
+- Stratified pixel sampling to reduce noise
 
-I also now have a render class that simply renders a scene and manages the console output logging.
-I started working on a parser to convert the JSON scene files we used for project 2 into a scene object, but am not finished yet.
+**My own additions beyond the books**
+- **Multithreaded renderer.** Pixels are split across about 90% of the available hardware threads. Each thread renders into a private buffer, and the buffers are merged into the final image under a mutex, so threads never contend while tracing.
+- **Live terminal progress display.** A separate logging thread redraws a progress bar per worker thread, plus elapsed time and total completion, using ANSI escape codes. The book's single-line progress output doesn't work with multiple threads.
+- **Rendering pipeline split into clear stages:** `scene` (world + camera), `camera` (ray generation and shading), `render` (threading and logging) and `image` (in-memory framebuffer and PPM output).
+- **Generalized planar primitives.** A `plane` base class handles ray–plane intersection and planar UV coordinates. `quad`, `triangle` and `disk` derive from it and override only an `is_interior` test, which makes adding new planar shapes a few lines of code.
+- **JSON scene loader** (via [JsonCpp](https://github.com/open-source-parsers/jsoncpp)) with two schemas:
+  - **v2 (native):** named, reusable materials; spheres (static or moving), quads, triangles, disks and boxes with rotation and translation; textures; an optional BVH; colors as RGB objects, hex strings (`"#ff8800"`) or color names.
+  - **v1 (legacy):** loads scene files from my earlier [ray tracer](../p02_raytrace). It maps that renderer's Phong-style materials to physically based ones and turns point lights into emissive spheres, so the same scenes can be compared across both renderers.
 
-## Final Update
+## Gallery
 
-I have written two JSON parsers: one that renders JSON files from project 2 and one that renders JSON files based on this raytracer (structure wise).
+### Scenes from the book series
 
+| | |
+|:-:|:-:|
+| ![](pngs/cornell_box.png) <br> Cornell box: area light, color bleeding, instanced boxes | ![](pngs/bouncing_spheres.png) <br> Random spheres: motion blur, depth of field, BVH |
+| ![](pngs/simple_light.png) <br> Emissive sphere and quad lights | ![](pngs/earth.png) <br> Image texture mapped onto a sphere |
+| ![](pngs/checkered_shapes.png) <br> 3D checker texture | ![](pngs/quads.png) <br> Quad primitives |
 
-# Why I chose this project
-I thought that the first raytracer was fascinating, especially seeing and implementing all the parts that come together to the produce the final image. By the end of the that project, I had wanted to continue developing, adding in more calculations and repalaing current ones with better algorithms.
+### Custom primitives
 
-Thus, I really wanted to do the path tracer, as it is another method to rendering and looks even more realistic than the raytracer.
+![](pngs/more_shapes.png)
 
-My intentions with this project are to continue developing it after the course finishes. I definitely want to implement everything in the books, and I am currently thinking about rewriting it in another language, though I don't know which language would best suit it. I really have enjoyed the structured yet simple nature of Java, but I don't know how the performance would compare to C/V or C++. 
+Triangles and disks (my additions), built on the shared `plane` base class alongside the quad.
 
-Rewriting would also help me to better understand the code itself, as there are some parts that are a little fuzzy right, that I have a general idea of how it works, but I don't know specially why it works and haven't spent a lot of time trying to figure that out as I have been just trying to get through the material in the book.
+### Scenes loaded from JSON
 
-But I also didn't want to write it in a different language to begin with, because I didn't know what the final path tracer would look like, and therefore it would be much harder to structure my code without having the final picture. But now that I have at least the basic process, it is much easier to translate that and restructure it in another language.
+These scenes are defined in [`input/`](input) and loaded with the v2 loader. The scene files were generated with AI assistance to stress-test the loader and materials.
 
-However, I don't think I have the time to do that for the final. My goals is to implement as much as possible from the books and understand how everything fits together, to just get a better understanding of what each part of the renderer does. It would also be cool to just be able to create the images that are in the book and know the code that computes those.
-
-# Showcase
-
-
-## Images from the book
-
-![](pngs/bouncing_spheres.png)
-
-![](pngs/checkered_shapes.png)
-
-![](pngs/earth.png)
-
-![](pngs/quads.png)
-
-![](pngs/simple_light.png)
-
-![](pngs/cornell_box.png)
-
-![](pngs/final_scene.png)
-
-## Images from project 2 (with a JSON parser)
-
-![](pngs/08_antialiased.json.png)
-
-![](pngs/08_antialiased.json.png)
-
-![](pngs/09_refractions.json.png)
-
-![](pngs/10_multithreaded.json.png)
-
-![](pngs/11_creative_artifact.json.png)
-
-## AI Generated Scenes
-
-![](pngs/floating_pyramids.png)
-
-![](pngs/glass_gallery.png)
-
-![](pngs/metallic_forest.png)
-
-![](pngs/neon_room.png)
+| | |
+|:-:|:-:|
+| ![](pngs/neon_room.png) <br> Neon room: colored area lights reflecting off chrome | ![](pngs/floating_pyramids.png) <br> Floating pyramids built from triangles and disks |
 
 ![](pngs/ring_world.png)
+
+### Ray tracer scenes, re-rendered with path tracing
+
+The same scene files from my [V ray tracer](../p02_raytrace), loaded with the v1 loader. Compare these with that project's renders, which use direct Blinn-Phong shading: here every surface is lit by global illumination.
+
+| | | |
+|:-:|:-:|:-:|
+| ![](pngs/08_antialiased.json.png) | ![](pngs/09_refractions.json.png) | ![](pngs/10_multithreaded.json.png) |
+
+## Project structure
+
+```
+src/
+├── main.cpp                 # Scene definitions and the render loop
+├── pathtrace.h              # Shared constants, RNG and common includes
+├── math/                    # vec3, ray, color, interval
+├── hittables/
+│   ├── hittable.h           # hit_record, hittable interface, translate/rotate_y instancing
+│   ├── hittable_list.h
+│   ├── aabb.h, bvh.h        # Bounding volume hierarchy
+│   └── shapes/              # sphere, plane, quad, triangle, disk
+├── surfaces/
+│   ├── material.h           # lambertian, metal, dielectric, diffuse_light
+│   └── texture.h            # solid, checker, image textures
+└── pipeline/
+    ├── camera.h             # Ray generation, stratified sampling, ray_color
+    ├── scene.h              # Scene container and JSON loaders (v1 + v2)
+    ├── render.h             # Multithreaded renderer and progress display
+    └── image.h              # Framebuffer and PPM writer
+input/                       # JSON scene files and texture images
+pngs/                        # Rendered showcase images
+```
+
+## Building and running
+
+Requirements: CMake 4.0+ and a C++17 compiler (developed with GCC / MinGW-w64). JsonCpp and `stb_image` are vendored in [`include/`](include), so there are no other dependencies.
+
+```sh
+cd p03_pathtrace
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/p03_pathtrace
+```
+
+Run the program from the `p03_pathtrace` directory: scene paths are relative to it. Renders are written as `.ppm` files to `output/`. That folder is not tracked; the showcase images in [`pngs/`](pngs) are converted from it.
+
+To choose which scenes to render, edit the `scenes[]` array in [`src/main.cpp`](src/main.cpp). Built-in scenes are functions such as `cornell_box()`. JSON scenes are loaded with `scene("./input/neon_room.json", 2)`, where the second argument is the schema version.
+
+### Example JSON scene (v2)
+
+```json
+{
+  "name": "example",
+  "camera": {
+    "aspect_ratio": 1.777778, "image_width": 800,
+    "samples_per_pixel": 1000, "max_depth": 50,
+    "vfov": 40,
+    "look_from": {"x": 0, "y": 2, "z": 8},
+    "look_at":   {"x": 0, "y": 1, "z": 0}
+  },
+  "background": {"r": 0.7, "g": 0.8, "b": 1.0},
+  "materials": {
+    "ground": {"type": "checker_texture", "scale": 0.5, "color1": "#333333", "color2": "white"},
+    "glass":  {"type": "dielectric", "refraction_index": 1.5},
+    "light":  {"type": "diffuse_light", "emit": {"r": 8, "g": 8, "b": 8}}
+  },
+  "surfaces": [
+    {"shape": "quad", "q": {"x": -5, "y": 0, "z": -5}, "u": {"x": 10, "y": 0, "z": 0}, "v": {"x": 0, "y": 0, "z": 10}, "material": "ground"},
+    {"shape": "sphere", "center": {"x": 0, "y": 1, "z": 0}, "radius": 1, "material": "glass"},
+    {"shape": "disk", "center": {"x": 0, "y": 5, "z": 0}, "radius": 1.5, "u": {"x": 1, "y": 0, "z": 0}, "v": {"x": 0, "y": 0, "z": 1}, "material": "light"}
+  ],
+  "bvh": true
+}
+```
+
+## Possible next steps
+
+- Importance sampling and light sampling (PDFs and mixture densities, from *The Rest of Your Life*) to cut noise in scenes lit by small lights
+- Participating media (fog and smoke) and Perlin noise textures
+- Triangle mesh loading (OBJ) to render real models
+- Tile-based work scheduling and PNG/EXR output
