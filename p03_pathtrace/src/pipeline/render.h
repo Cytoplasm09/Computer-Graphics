@@ -5,6 +5,7 @@
 #ifndef RENDER_H
 #define RENDER_H
 
+#include <atomic>
 #include <chrono>
 #include <iomanip>
 #include <mutex>
@@ -34,16 +35,19 @@ public:
 
         // create the logging thread
         const int freq = 200;
-        std::thread([freq, this]() {
-            while (true) {
+        std::atomic<bool> done{false};
+        std::thread logger([freq, &done, this]() {
+            while (!done) {
                 auto next_time = stopwatch::now() + std::chrono::milliseconds(freq);
                 log_progress();
                 std::this_thread::sleep_until(next_time);
             }
-        }).detach();
+        });
 
-        // wait for all threads to finish
+        // wait for all threads to finish, then stop the logger
         for (auto &t : thread_list) if (t.joinable()) t.join();
+        done = true;
+        logger.join();
 
         log_progress();
         std::clog << "\rDone.                  \n" << "\033[?25h" << std::flush;
@@ -73,7 +77,7 @@ private:
             }
             // update thread's progress
             print.lock();
-            progress[thread] = y / cam.height();
+            progress[thread] = (y + 1) / cam.height();
             print.unlock();
         }
 
