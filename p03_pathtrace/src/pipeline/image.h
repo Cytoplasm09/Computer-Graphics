@@ -8,7 +8,6 @@
 #include <filesystem>
 #include <fstream>
 #include <vector>
-#include <bits/chrono.h>
 
 class image {
 public:

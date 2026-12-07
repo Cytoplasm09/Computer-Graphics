@@ -1,15 +1,8 @@
-# Project 00: Image
+# Image Compositing (V)
 
-This readme will serve as your submission for this [Project 00](https://gfx.cse.taylor.edu/courses/cos350/projects/P00_Image.md.html?scale).
+An image processing toolkit written in V: gradient generation, alpha compositing (*over*, blend and difference operators), chroma keying, and compositing images of different sizes at arbitrary offsets.
 
-Include all your generated images here and add some context.
-Your descriptions may be very short.
-
-Be sure to clearly indicate which images count toward the Elective, Creative Artifact, and/or Extra Credit.
-For each Elective / Extra Credit, provide some description of what you implemented, how you implemented it, how you know your implementation is correct, and so on.
-Demonstrate your Elective / Extra Credit with a good demo that showcases your feature clearly.
-
-See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to see how to include math, images, code, etc. in your submission.
+Run with `v run p00_image` from the repository root. Renders are written to `output/`.
 
 
 ## Render Gradient
@@ -51,7 +44,7 @@ See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to
 ## Render Algorithm 1
 ![](output/05_algorithm1.png)
 
-## Elective - Green Screen Composition
+## Chroma keying (green screen)
 Works by passing in a color (the key) and going through each pixel and each color channel and seeing if it is equal to the key +/- the tolerance. If it is within that range, return the same color but with an alpha of 0. That way the original color data is still intact.
 ### Green keyed out (tolerance=0.1)
 ![](output/06_green_screen_imgA_green.png)
@@ -66,30 +59,30 @@ Works by passing in a color (the key) and going through each pixel and each colo
 ![](output/06_green_screen_algorithm0_0.3.png)
 
 
-## Creative Arfifact
+## Putting it together: framed portrait
 ![](output/07_creative_artifact.png)
 
-This creative artifact is made firstly by blending the kitty.png image with a rendered gradient between blue and purple with a step of 265. Then I loaded in the frame and removed the white background using ```render_green_screen()```. Finally, I composited both of those together to create a nice framed picture with a cat.
+This image is made by first blending the kitty.png image with a rendered gradient between blue and purple with a step of 265. Then I loaded in the frame and removed the white background using ```render_green_screen()```. Finally, I composited both of those together to create a nice framed picture with a cat.
 
-If I had more time, I would have written a resizing function so that the frame fills the cat image. I felt that it would be cheating to do it using other software and already had enough extra credit.
+A natural next step would be an image resizing function, so the frame could be scaled to fit the photo exactly.
 
-## Extra Credit - Compositing Color over with alpha of c_bottom <1
+## *Over* compositing with a translucent bottom layer
 Shown in the Over Color Composing Section.
 Implemented this by simply running the linear interpolating equation on the alpha channel.
 
-## Extra Credit - Compositing different sized images
+## Compositing images of different sizes
 I did this by passing a top image starting offset ```point2i``` into the ```render_composite()``` function. That way you can move around the top image and locate it where ever you want.
 Then, when saving the output image, an if statements checks to see if x, y is in range of the offset or outside the top image, meaning the image should not go there, so a black transparent color is passed into the composition function.
 If x and y are past the offset, then take data from the top image, but subtract the offset from x and y so that it grabs pixels from the start of the top image.
 
-The creative artifact showcases this feature working with different sized images.
+The framed portrait above shows this feature working with different sized images.
 
 ### A over B with offset = {-200, -200}
 ![](output/08_extra_credit_negative_offset.png)
 ### A over B with offset = {100, 200}
 ![](output/08_extra_credit_positive_offset.png)
 
-## Reflections
+## Challenges and lessons learned
 
 I enjoyed this project and felt like I had plenty of freedom making all these function and having direct access to the gfx framework. 
 

@@ -78,11 +78,11 @@ private:
         if (data.isMember("ambient_light_name"))    cam.background        = parseColor(data["ambient_light_name"].asString());
 
         if (camJSON.isMember("frame")) {
-            Json::Value camJSON = camJSON["frame"];
-            if (camJSON.isMember("fov"))    cam.vfov        = camJSON["fov"].asDouble();
-            if (camJSON.isMember("eye"))    cam.look_from   = parseVector(camJSON["eye"]);
-            if (camJSON.isMember("target")) cam.look_at     = parseVector(camJSON["target"]);
-            if (camJSON.isMember("up"))     cam.vup         = parseVector(camJSON["up"]);
+            Json::Value frameJSON = camJSON["frame"];
+            if (frameJSON.isMember("fov"))    cam.vfov        = frameJSON["fov"].asDouble();
+            if (frameJSON.isMember("eye"))    cam.look_from   = parseVector(frameJSON["eye"]);
+            if (frameJSON.isMember("target")) cam.look_at     = parseVector(frameJSON["target"]);
+            if (frameJSON.isMember("up"))     cam.vup         = parseVector(frameJSON["up"]);
         }
 
         // create each surface and its material

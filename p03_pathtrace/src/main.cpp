@@ -285,18 +285,18 @@ int main() {
         // quads(),
         // more_shapes(),
         // simple_light(),
-        // scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/08_antialiased.json", 1),
-        // scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/09_refractions.json", 1),
-        // scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/10_multithreaded.json", 1),
-        //scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/11_creative_artifact.json",1),
+        // scene("../p02_raytrace/input/08_antialiased.json", 1),
+        // scene("../p02_raytrace/input/09_refractions.json", 1),
+        // scene("../p02_raytrace/input/10_multithreaded.json", 1),
+        //scene("../p02_raytrace/input/11_creative_artifact.json",1),
         //AI GENERATED scenes
         scene("./input/neon_room.json", 2),
         scene("./input/floating_pyramids.json", 2),
         scene("./input/ring_world.json", 2),
         scene("./input/glass_gallery.json", 2),
         scene("./input/metallic_forest.json", 2),
-        scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/10_multithreaded.json", 1),
-        scene("C:/Users/stonchev/Documents/IntelliJ/COS350/p02_raytrace/input/11_creative_artifact.json",1),
+        scene("../p02_raytrace/input/10_multithreaded.json", 1),
+        scene("../p02_raytrace/input/11_creative_artifact.json",1),
     };
 
 

@@ -1,18 +1,13 @@
-# Project 02: Raytrace
+# Ray Tracer (V)
 
-This readme will serve as your submission for this [Project 02](https://gfx.cse.taylor.edu/courses/cos350/projects/P02_Raytrace/v.md.html?scale).
+A Whitted-style ray tracer written in V. It loads JSON scene files and renders spheres and planes with Blinn-Phong shading, hard shadows, recursive reflections, refraction with Fresnel blending, supersampled antialiasing and multithreading.
 
-Include all your generated images here and add some context.
-Your descriptions may be very short.
+The scene files from this project can also be rendered by my [C++ path tracer](../p03_pathtrace), which shows the same scenes lit by global illumination.
 
-Be sure to clearly indicate which images count toward the Elective, Creative Artifact, and/or Extra Credit.
-For each Elective / Extra Credit, provide some description of what you implemented, how you implemented it, how you know your implementation is correct, and so on.
-Demonstrate your Elective / Extra Credit with a good demo that showcases your feature clearly.
-
-See [GitLab Flavored Markdown (GLFM)](https://docs.gitlab.com/user/markdown/) to see how to include math, images, code, etc. in your submission.
+Run with `v run p02_raytrace` from the repository root. Scenes live in [`input/`](input) and renders are written to [`output/`](output).
 
 
-## Generated Images
+## Feature progression
 
 ### Simple Sphere
 ![](output/00_sphere.png)
@@ -49,16 +44,16 @@ Reflections work by shooting a reflection ray that is just a reflection of the c
 
 The camera has a sample of 9, meaning that it shoots 9 rays through each pixel and averages the color, in order to remove sharp edges.
 
-### Refractions Elective - Balls on plane with a glass sphere in front (refractions)
+### Refraction: glass sphere in front of the scene
 ![](output/09_refractions.png)
 
 To make refractions, work I added a `n_index` variable to the `Material` struct to store the index of refraction and a `kt` variable to store the amount of light that goes through the object and refracts. This also represents opacity. The algorithm is pretty similar to reflections: if `kt` is non-zero compute all the variables needed for the refraction/transition ray and then recursively raytrace and scale it by the refraction amount/opacity. A difference is that I scale the already accumulated color by the opacity (without the reflected color) before adding this to show opacity. The only other difference is that I use the Fresnel equations to calculate the reflection to refraction ratio. Before adding the color to the `accum` color I scale both the refracted and reflected colors by the ratios that are calculated. The other thing I had to add was the `to and from` refraction index. I mostly assumed that the `from_index` is air, as I call the irradiance function in `raytrace.v` with a value of 1, which is the index for air, and then use the intersection material's index for the `to_index.` 
 
 This doesn't take care of the case of when light leaves a glass sphere, as the material's index is the both the `from_n` and the `to_n`. I didn't have an easy way to check if I was inside the shape in order to take care of that and set the `to_n` to air.
 
-The glass sphere looks pretty good, but it doesn't look totally right or natural. I don't know if this is because Snell's law isn't the most accurate or if there is a miscalculation in my transition rays. I also am not 100% confident on my Fresnel equations. They seem to work but I don't have a good way to be totally sure the image looks like It's supposed to. There is no reference images to compare to :(
+The glass sphere looks pretty good, but it doesn't look totally right or natural. I don't know if this is because Snell's law isn't the most accurate or if there is a miscalculation in my transition rays. I also am not 100% confident on my Fresnel equations. They seem to work but I don't have a good way to be totally sure the image looks like It's supposed to. There are no reference images to compare against.
 
-### Multi-threading Elective - Two reflective planes with a glass sphere in between
+### Multithreading: two reflective planes with a glass sphere in between
 ![](output/10_multithreaded.png)
 
 This scene is supposed to maximize reflections and refractions to show off the speed of multithreading (but it also looks cool).
@@ -79,10 +74,10 @@ Chunks: 18.33sec \
 Strips: 17.57sec \
 Interlaced: 17.03sec \
 
-### Creative Artifact
+### Original scene: glass orbs over water
 ![](output/11_creative_artifact.png)
 
-I got the idea for this when making the scene for multithreading. I messed up my coordinate frames, and it looked something like that, and I thought it looked really cool, almost felt like a cinematic still. I had one glass sphere but the planes were rotated the wrong way, so the sphere was cutting into one of the planes, and it almost looked like a water reflection, with the sphere being partway into the water.
+The idea for this scene came from building the multithreading scene. I messed up my coordinate frames, and it looked something like that, and I thought it looked really cool, almost felt like a cinematic still. I had one glass sphere but the planes were rotated the wrong way, so the sphere was cutting into one of the planes, and it almost looked like a water reflection, with the sphere being partway into the water.
 
 I thought it would look even cooler with a solid sphere inside the glass sphere, giving the spheres a sort of core. I then added a few more sphere with different colored cores and places them around the scene, some floating and some cut into the bottom plane. I colored the planes blue and cyan to create a nice gradient. 
 
